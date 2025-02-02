@@ -6,11 +6,13 @@ import {
   Output,
 } from '@angular/core';
 import { User } from '../../interfaces/users.interface';
+import { DeleteDashesPipe } from '../../pipes/delete-dashes.pipe';
+import { ShadowHoverDirective } from '../../directives/shadow-hover.directive';
 
 @Component({
   selector: 'app-user-card',
   standalone: true,
-  imports: [],
+  imports: [DeleteDashesPipe, ShadowHoverDirective],
   templateUrl: './user-card.component.html',
   styleUrl: './user-card.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

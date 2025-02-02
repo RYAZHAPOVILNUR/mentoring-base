@@ -17,11 +17,12 @@ import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { User } from '../interfaces/users.interface';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { SnackBarComponent } from '../snack-bar/snack-bar.component';
+import { MatTooltipModule } from '@angular/material/tooltip';
 
 @Component({
   selector: 'app-create-edit-user-form',
   standalone: true,
-  imports: [ReactiveFormsModule, MaterialModule],
+  imports: [ReactiveFormsModule, MaterialModule, MatTooltipModule],
   templateUrl: './create-edit-user-form.component.html',
   styleUrl: './create-edit-user-form.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -30,11 +31,13 @@ export class CreateEditUserFormComponent implements OnInit {
   readonly dialogRef = inject(MatDialogRef<CreateEditUserFormComponent>);
   readonly data = inject<User>(MAT_DIALOG_DATA);
   readonly _snackBar = inject(MatSnackBar);
+  isEdit = false;
 
   @Output() createUser = new EventEmitter();
 
   ngOnInit(): void {
     if (this.data) {
+      this.isEdit = true;
       this.createEditUserForm.patchValue(this.data);
     }
   }

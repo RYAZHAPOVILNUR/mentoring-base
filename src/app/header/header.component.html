@@ -8,6 +8,7 @@
                     <span class="navigation-top-item" routerLink="users">Пользователи</span>
                     <span class="navigation-top-item" routerLink="todos">Список задач</span>
                     <button (click)="isUpperCase()" type="button">Изменить размер</button>
+                    <span class="navigation-top-item">{{today | date: 'medium' }}</span>
                 </nav>
             </div>
             <div class="header-top-info">
@@ -18,7 +19,7 @@
                 <div class="heade-top-info-favourites">
                     <img src="/assets/favourite-icon.svg" alt="Favourite">
                 </div>
-                <div class="header-top-info-basket">
+                <div appColorHover class="header-top-info-basket">
                     <img src="/assets/basket-icon.svg" alt="Basket">
                     <span>Пусто</span>
                 </div>

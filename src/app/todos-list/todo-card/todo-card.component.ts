@@ -6,11 +6,12 @@ import {
   Output,
 } from '@angular/core';
 import { Todo } from '../../interfaces/todos.interface';
+import { SliceTextPipe } from '../../pipes/slice-text.pipe';
 
 @Component({
   selector: 'app-todo-card',
   standalone: true,
-  imports: [],
+  imports: [SliceTextPipe],
   templateUrl: './todo-card.component.html',
   styleUrl: './todo-card.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
