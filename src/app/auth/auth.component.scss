@@ -1,0 +1,46 @@
+.container {
+  width: 400px;
+  padding: 20px;
+  text-align: center;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+mat-card-header h1 {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #333;
+}
+
+.buttons-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+button {
+  width: 100%;
+  padding: 10px;
+  font-size: 16px;
+  border-radius: 8px;
+  transition: all 0.3s ease-in-out;
+}
+
+button[mat-button] {
+  background: #3f51b5;
+  color: white;
+}
+
+button[mat-button]:hover {
+  background: #303f9f;
+}
+
+button[mat-button]:nth-child(2) {
+  background: #e91e63;
+}
+
+button[mat-button]:nth-child(2):hover {
+  background: #c2185b;
+}
