@@ -1,5 +1,7 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, EventEmitter, inject, Input, Output } from '@angular/core';
 import { Todo } from '../../todos.interface';
+import { MatDialog } from '@angular/material/dialog';
+import { EditTodoDialogComponent } from '../edit-todo-dialog/edit-todo-dialog.component';
 
 @Component({
 	selector: 'app-todos-card',
@@ -10,18 +12,30 @@ import { Todo } from '../../todos.interface';
 	changeDetection: ChangeDetectionStrategy.OnPush
 })
 
-export class TodosCardComponent implements OnInit {
+export class TodosCardComponent {
 	@Input()
 	todo!: Todo;
 	
 	@Output()
 	deleteTodo = new EventEmitter();
 	
-	onDeleteTodo(todoId: number) {
-		this.deleteTodo.emit(todoId);
+	@Output()
+	editTodo = new EventEmitter();
+	
+	readonly dialog = inject(MatDialog);
+	
+	openDialog(): void {
+		const dialogRef = this.dialog.open(EditTodoDialogComponent, {
+			data: { todo: this.todo},
+		});
+		
+		dialogRef.afterClosed().subscribe(editResult => {
+			if (!editResult) return;
+			this.editTodo.emit(editResult);
+		})
 	}
 	
-	ngOnInit(): void {
-		
+	onDeleteTodo(todoId: number) {
+		this.deleteTodo.emit(todoId);
 	}
 }

@@ -6,4 +6,5 @@
 	<p>ЗАДАЧА ЗАВЕРШЕНА</p>
 	<div>{{todo.completed ? 'ДА' : 'НЕТ'}}</div>
 	<button class="card-button" type="button" (click)=onDeleteTodo(todo.id)>УДАЛИТЬ ЗАДАЧУ</button>
+	<button class="card-button" type="button" (click)="openDialog()">РЕДАКТИРОВАТЬ ЗАДАЧУ</button>
 </div>

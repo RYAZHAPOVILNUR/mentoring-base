@@ -1,10 +1,10 @@
-import { Injectable, OnInit } from "@angular/core";
+import { Injectable } from "@angular/core";
 import { BehaviorSubject } from "rxjs";
 import { User } from "./users.interface";
 
 @Injectable({providedIn: 'root'})
 
-export class UsersService implements OnInit {
+export class UsersService {
 	usersSubject = new BehaviorSubject<User[]>([]);
 	
 	setUsers(users: User[]) {
@@ -12,14 +12,16 @@ export class UsersService implements OnInit {
 	}
 	
 	editUser(editedUser: User) {
-		this.usersSubject.value.map(
-			user => {
-				if (user.id === editedUser.id) {
-					return editedUser
-				} else {
-					return user
+		this.usersSubject.next(
+			this.usersSubject.value.map(
+				user => {
+					if (user.id === editedUser.id) {
+						return editedUser
+					} else {
+						return user
+					}
 				}
-			}
+			)
 		)
 	}
 	
@@ -28,10 +30,14 @@ export class UsersService implements OnInit {
 			currentElement => currentElement.email === user.email
 		);
 		if (existingUser !== undefined) {
-			alert('Пользователь с таким Email уже зарегистрирован');
+			setTimeout(() => {
+				alert('Пользователь с таким Email уже зарегистрирован');
+			}, 500);
 		} else {
-			this.usersSubject.next([user, ...this.usersSubject.value])
-			alert('Новый пользователь зарегистрирован');
+			this.usersSubject.next([user, ...this.usersSubject.value]);
+			setTimeout(() => {
+				alert('Новый пользователь зарегистрирован');
+			}, 500);
 		}
 	}
 	
@@ -47,10 +53,6 @@ export class UsersService implements OnInit {
 				}
 			)
 		)
-		
-	}
-	
-	ngOnInit(): void {
 		
 	}
 }

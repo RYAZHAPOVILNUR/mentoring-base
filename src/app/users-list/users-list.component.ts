@@ -1,52 +1,75 @@
-import { AsyncPipe, NgFor } from "@angular/common";
-import { ChangeDetectionStrategy, Component, inject, OnInit } from "@angular/core";
-import { UserApiService } from "../users-api.service";
-import { UserCardComponent } from "./user-card/user-card.component";
-import { UsersService } from "../users.service";
-import { CreateUserFormComponent } from "../create-user-form/create-user-form.component";
-import { Observable } from "rxjs";
-import { User } from "../users.interface";
+import { AsyncPipe, NgFor } from '@angular/common';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { UserApiService } from '../users-api.service';
+import { UserCardComponent } from './user-card/user-card.component';
+import { UsersService } from '../users.service';
+import { Observable } from 'rxjs';
+import { User } from '../users.interface';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { CreateUserDialogComponent } from '../create-user-dialog/create-user-dialog.component';
+import { MatDialog } from '@angular/material/dialog';
 
-@Component ({
-	selector: 'app-users-list',
-	templateUrl: './users-list.component.html',
-	styleUrl: './users-list.component.scss',
-	standalone: true,
-	imports: [NgFor, UserCardComponent, AsyncPipe, CreateUserFormComponent],
-	changeDetection: ChangeDetectionStrategy.OnPush
+@Component({
+  selector: 'app-users-list',
+  templateUrl: './users-list.component.html',
+  styleUrl: './users-list.component.scss',
+  standalone: true,
+  imports: [
+    NgFor,
+    UserCardComponent,
+    AsyncPipe,
+    MatButtonModule,
+    MatIconModule,
+  ],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
+export class UsersListComponent {
+  readonly usersApiService = inject(UserApiService);
+  readonly usersService = inject(UsersService);
+  readonly dialog = inject(MatDialog);
 
-export class UsersListComponent implements OnInit {
-	readonly usersApiService = inject(UserApiService);
-	readonly usersService = inject(UsersService);
-	
-	users$: Observable<User[]>
-	constructor() {
-		this.users$ = this.usersService.usersSubject;
-		this.usersApiService.getUsers().subscribe(
-			(response: User[]) => {
-				this.usersService.setUsers(response);
-			}
-		)
-	}
-	
-	public deleteUser(id: number) {
-		this.usersService.deleteUser(id)
-	}
-	
-	public createUser(formData: User) {
-		this.usersService.createUser({
-			id: new Date().getTime(),
-			name: formData.name,
-			email: formData.email,
-			website: formData.website,
-			company: {
-				name: formData.name,
-			}
-		})
-	}
-	
-	ngOnInit(): void {
-		
-	}
+  users$: Observable<User[]>;
+  constructor() {
+    this.users$ = this.usersService.usersSubject;
+    this.usersApiService.getUsers().subscribe((response: User[]) => {
+      this.usersService.setUsers(response);
+    });
+  }
+
+  public deleteUser(id: number) {
+    this.usersService.deleteUser(id);
+  }
+
+  public editUser(user: User) {
+    this.usersService.editUser({
+      ...user,
+      company: {
+        name: user.company.name,
+      },
+    });
+  }
+
+  public createUser(formData: User) {
+    this.usersService.createUser({
+      id: new Date().getTime(),
+      name: formData.name,
+      email: formData.email,
+      website: formData.website,
+      company: {
+        name: formData.name,
+      },
+    });
+  }
+
+  openDialog(): void {
+    const dialogRef = this.dialog.open(CreateUserDialogComponent, {
+      data: { user: null },
+    });
+
+    dialogRef.afterClosed().subscribe((editResult) => {
+      if (!editResult) return;
+      this.createUser(editResult);
+    });
+  }
 }

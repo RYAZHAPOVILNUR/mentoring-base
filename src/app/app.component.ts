@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { headerComponent } from "./header/header.component";
 import { FooterComponent } from "./footer/footer.component";
@@ -24,7 +24,7 @@ const upperCaseMenuItems = menuItems.map(
   changeDetection:ChangeDetectionStrategy.OnPush
 })
 
-export class AppComponent implements OnInit {
+export class AppComponent {
   title = 'mentoring-first-project';
   
   readonly headerItem1 = 'Главная';
@@ -63,9 +63,5 @@ export class AppComponent implements OnInit {
     )
     
     this.isUpperCase = !this.isUpperCase
-  }
-  
-  ngOnInit(): void {
-    
   }
 }

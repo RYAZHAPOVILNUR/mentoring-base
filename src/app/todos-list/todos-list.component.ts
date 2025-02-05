@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { TodosApiService } from '../todos-api.service';
 import { AsyncPipe, NgFor } from '@angular/common';
 import { TodosCardComponent } from './todos-card/todos-card.component';
@@ -16,7 +16,7 @@ import { CreateTodoFormComponent } from "../create-todo-form/create-todo-form.co
 	changeDetection: ChangeDetectionStrategy.OnPush
 })
 
-export class TodosListComponent implements OnInit {
+export class TodosListComponent {
 	readonly todosApiService = inject(TodosApiService);
 	readonly todosService = inject(TodosService)
 	
@@ -34,6 +34,12 @@ export class TodosListComponent implements OnInit {
 		this.todosService.deleteTodo(id)
 	}
 	
+	public editTodo(todo: Todo) {
+		this.todosService.editTodo({
+			...todo, 
+		})
+	}
+	
 	public createTodo(formItem: Todo) {
 		this.todosService.createTodo({
 			id: new Date().getTime(),
@@ -41,9 +47,5 @@ export class TodosListComponent implements OnInit {
 			userId: formItem.userId,
 			completed: formItem.completed,
 		})
-	}
-	
-	ngOnInit(): void {
-		
 	}
 }

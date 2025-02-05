@@ -1,6 +1,12 @@
-<app-create-user-form (createUser)="createUser($event)"></app-create-user-form>
+<div class="card-container">
+	<button class="create-form-btn" mat-fab (click)="openDialog()" type="button">
+		<mat-icon>add</mat-icon>
+	</button>
+</div>
 <div class="card-container">
 	<div class="user-card" *ngFor="let user of users$ | async">
-		<app-user-card [user]="user" (deleteUser)="deleteUser($event)"></app-user-card>
+		<app-user-card [user]="user" (deleteUser)="deleteUser($event)" (editUser)="editUser($event)"></app-user-card>
 	</div>
 </div>
+
+

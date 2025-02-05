@@ -1,5 +1,5 @@
 import { NgFor, NgIf } from '@angular/common';
-import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 const newPages = [5, 4, 3, 2, 1];
 
@@ -12,12 +12,8 @@ const newPages = [5, 4, 3, 2, 1];
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 
-export class HomepageComponent implements OnInit {
+export class HomepageComponent {
   readonly newPages = newPages;
   
   isShowImage = true;
-  
-  ngOnInit(): void {
-    
-  }
 }

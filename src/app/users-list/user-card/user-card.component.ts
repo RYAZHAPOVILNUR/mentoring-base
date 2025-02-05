@@ -1,5 +1,8 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output, inject } from '@angular/core';
 import { User } from '../../users.interface';
+import { MatDialog } from '@angular/material/dialog';
+import { EditUserDialogComponent } from '../edit-user-dialog/edit-user-dialog.component';
+import {MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-user-card',
@@ -10,18 +13,37 @@ import { User } from '../../users.interface';
   changeDetection:ChangeDetectionStrategy.OnPush
 })
 
-export class UserCardComponent implements OnInit {
+export class UserCardComponent {
   @Input()
   user!: User;
   
   @Output()
   deleteUser = new EventEmitter();
   
-  onDeleteUser(userId: number) {
-    this.deleteUser.emit(userId);
+  @Output()
+  editUser = new EventEmitter();
+  
+  readonly dialog = inject(MatDialog);
+  readonly snackBar = inject(MatSnackBar);
+  
+  openDialog(): void {
+    const dialogRef = this.dialog.open(EditUserDialogComponent, {
+      data: { user: this.user },
+    });
+    
+    dialogRef.afterClosed().subscribe(editResult => {
+      if (!editResult) return;
+      this.editUser.emit(editResult);
+      this.snackBar.open('Пользователь изменён', 'Ok', {
+        duration: 2000,
+      })
+    });
   }
   
-  ngOnInit(): void {
-    
+  onDeleteUser(userId: number) {
+    this.deleteUser.emit(userId);
+    this.snackBar.open('Пользователь удалён', 'Оk', {
+      duration: 2000,
+    })
   }
 }
