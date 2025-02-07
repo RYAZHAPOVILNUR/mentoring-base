@@ -3,11 +3,12 @@ import { User } from '../../users.interface';
 import { MatDialog } from '@angular/material/dialog';
 import { EditUserDialogComponent } from '../edit-user-dialog/edit-user-dialog.component';
 import {MatSnackBar } from '@angular/material/snack-bar';
+import { RemoveDashesPipe } from '../../pipes/remove-dashes.pipe';
 
 @Component({
   selector: 'app-user-card',
   standalone: true,
-  imports: [],
+  imports: [RemoveDashesPipe],
   templateUrl: './user-card.component.html',
   styleUrl: './user-card.component.scss',
   changeDetection:ChangeDetectionStrategy.OnPush

@@ -2,11 +2,12 @@ import { ChangeDetectionStrategy, Component, EventEmitter, inject, Input, Output
 import { Todo } from '../../todos.interface';
 import { MatDialog } from '@angular/material/dialog';
 import { EditTodoDialogComponent } from '../edit-todo-dialog/edit-todo-dialog.component';
+import { SliceTextPipe } from '../../pipes/slice-text.pipe';
 
 @Component({
 	selector: 'app-todos-card',
 	standalone: true,
-	imports: [],
+	imports: [SliceTextPipe],
 	templateUrl: './todos-card.component.html',
 	styleUrl: './todos-card.component.scss',
 	changeDetection: ChangeDetectionStrategy.OnPush

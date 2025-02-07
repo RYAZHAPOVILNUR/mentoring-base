@@ -12,6 +12,7 @@
 				<button class="header-nav-item" type="button" (click)="changeMenuText()">Изменить текст</button>
 				<button class="header-nav-item" type="button" [routerLink]="'/users'">Админка</button>
 				<button class="header-nav-item" type="button" [routerLink]="'/todos'">ToDos</button>
+				<div class="header-nav-date">{{today | date:'medium' }}</div>
 			</div>
 		</nav>
 	</div>

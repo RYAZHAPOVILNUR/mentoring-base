@@ -1,4 +1,4 @@
-import { NgFor, NgIf } from "@angular/common";
+import { NgFor, NgIf, CommonModule } from "@angular/common";
 import { ChangeDetectionStrategy, Component } from "@angular/core";
 import { RouterLink } from "@angular/router";
 
@@ -13,13 +13,15 @@ const upperCaseMenuItems = menuItems.map(
 @Component ({
 	selector: 'app-header',
 	standalone: true,
-	imports: [NgIf, NgFor, RouterLink],
+	imports: [NgIf, NgFor, RouterLink, CommonModule],
 	templateUrl: 'header.component.html',
 	styleUrl: '../app.component.scss',
 	changeDetection: ChangeDetectionStrategy.OnPush
 })
 
 export class headerComponent {
+	today: Date = new Date();
+	
 	readonly headerItem1 = 'Главная';
 	
 	readonly headerItem2 = 'О комапании';
