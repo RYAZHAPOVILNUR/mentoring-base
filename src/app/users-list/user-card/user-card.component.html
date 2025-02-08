@@ -3,5 +3,9 @@
 <p>{{(user).website}}</p>
 <p>{{(user).company.name}}</p>
 <p>{{(user).phone | removeDashes}}</p>
-<button class="card-button" type="button" (click)="onDeleteUser(user.id)">УДАЛИТЬ ЮЗЕРА</button>
-<button class="card-button" type="button" (click)="openDialog()">РЕДАКТИРОВАТЬ ЮЗЕРА</button>
+<button mat-icon-button matTooltip="Удалить пользователя" color="primary" class="card-button" type="button" (click)="onDeleteUser(user.id)">
+	<mat-icon>delete</mat-icon>
+</button>
+<button mat-icon-button matTooltip="Редактировать пользователя" color="primary" class="card-button" type="button" (click)="openDialog()">
+	<mat-icon>edit</mat-icon>
+</button>

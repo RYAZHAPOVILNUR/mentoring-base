@@ -1,6 +1,7 @@
 import { NgFor, NgIf, CommonModule } from "@angular/common";
 import { ChangeDetectionStrategy, Component } from "@angular/core";
 import { RouterLink } from "@angular/router";
+import { ColorDirective } from "../directives/color.directive";
 
 const menuItems = ['Каталог', 'Стройматериалы', 'Интрументы', 'Электрика', 'Интерьер и одежда'];
 
@@ -13,7 +14,7 @@ const upperCaseMenuItems = menuItems.map(
 @Component ({
 	selector: 'app-header',
 	standalone: true,
-	imports: [NgIf, NgFor, RouterLink, CommonModule],
+	imports: [NgIf, NgFor, RouterLink, CommonModule, ColorDirective],
 	templateUrl: 'header.component.html',
 	styleUrl: '../app.component.scss',
 	changeDetection: ChangeDetectionStrategy.OnPush

@@ -25,7 +25,7 @@
 			<mat-error>Некорректное значение</mat-error>
 		</mat-form-field>
 		
-		<button class="add-form-btn" mat-stroked-button (click)="submitForm()" [disabled]="form.invalid" type="submit">Add user
+		<button class="add-form-btn" mat-stroked-button matTooltip="Добавить пользователя" (click)="submitForm()" [disabled]="form.invalid" type="submit">Add user
 			<mat-icon>add</mat-icon>
 		</button>
 	</form>

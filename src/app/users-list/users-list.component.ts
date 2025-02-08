@@ -9,6 +9,8 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { CreateUserDialogComponent } from '../create-user-dialog/create-user-dialog.component';
 import { MatDialog } from '@angular/material/dialog';
+import { HoverShadowDirective } from '../directives/hover-shadow.directive';
+import {MatTooltipModule} from '@angular/material/tooltip';
 
 @Component({
   selector: 'app-users-list',
@@ -21,6 +23,8 @@ import { MatDialog } from '@angular/material/dialog';
     AsyncPipe,
     MatButtonModule,
     MatIconModule,
+    HoverShadowDirective,
+    MatTooltipModule
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

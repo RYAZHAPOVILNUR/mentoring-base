@@ -24,7 +24,7 @@
 		<mat-error>Некорректное значение</mat-error>
 	</mat-form-field>
 	
-	<button mat-stroked-button [mat-dialog-close]="userWithUpdatedFields" [disabled]="form.invalid" type="button">Edit user
+	<button matTooltip="Редактировать" mat-stroked-button [mat-dialog-close]="userWithUpdatedFields" [disabled]="form.invalid" type="button">Edit user
 		<mat-icon>add</mat-icon>
 	</button>
 </form>

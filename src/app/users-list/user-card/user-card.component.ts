@@ -4,11 +4,14 @@ import { MatDialog } from '@angular/material/dialog';
 import { EditUserDialogComponent } from '../edit-user-dialog/edit-user-dialog.component';
 import {MatSnackBar } from '@angular/material/snack-bar';
 import { RemoveDashesPipe } from '../../pipes/remove-dashes.pipe';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import {MatTooltipModule} from '@angular/material/tooltip';
 
 @Component({
   selector: 'app-user-card',
   standalone: true,
-  imports: [RemoveDashesPipe],
+  imports: [RemoveDashesPipe, MatButtonModule, MatIconModule, MatTooltipModule],
   templateUrl: './user-card.component.html',
   styleUrl: './user-card.component.scss',
   changeDetection:ChangeDetectionStrategy.OnPush
