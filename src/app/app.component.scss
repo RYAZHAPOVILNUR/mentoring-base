@@ -13,6 +13,13 @@
   display: flex;
 }
 
+.nav-link {
+  margin: 0 10px;
+  text-decoration: none;
+  color: #F9FAFB;
+  cursor: pointer;
+}
+
 .header-right {
   display: flex;
   align-items: center;
@@ -58,7 +65,7 @@
 }
 
 .image-heart {
-  padding: 0 40px;
+  padding: 0 15px;
 }
 
 .btn-buy {
@@ -80,6 +87,19 @@
 
 .empty {
   color: #FFFFFF;
+}
+
+.header-container-button {
+  display: flex;
+  flex-direction: column;
+  margin-left: 20px;
+  justify-content: space-around;
+  height: 65px;
+}
+
+.btn-in {
+  border: 1px solid #f0ba4e;
+  cursor: pointer;
 }
 
 .top-bar {

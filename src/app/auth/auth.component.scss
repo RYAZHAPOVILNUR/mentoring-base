@@ -1,0 +1,12 @@
+.container {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+.container-btn {
+	display: flex;
+	justify-content: center;
+	flex-direction: column;
+	gap: 10px;
+}

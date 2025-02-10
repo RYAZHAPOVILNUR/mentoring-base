@@ -12,7 +12,11 @@
 				<button class="header-nav-item" type="button" (click)="changeMenuText()">Изменить текст</button>
 				<button class="header-nav-item" type="button" [routerLink]="'/users'">Админка</button>
 				<button class="header-nav-item" type="button" [routerLink]="'/todos'">ToDos</button>
-				<div class="header-nav-date">{{today | date:'medium' }}</div>
+				<div class="header-nav-date">
+					<span>{{today | date:'medium' }}</span>
+					<a class="nav-link" routerLink="/admin">admin</a>
+					<a class="nav-link" routerLink="/users">user</a>
+				</div>
 			</div>
 		</nav>
 	</div>
@@ -25,6 +29,10 @@
 				<img color class="image-buy" src="assets/cart.svg" alt="">
 				<span class="empty">Пусто</span>
 			</button>
+		</div>
+		<div class="header-container-button">
+			<button class="btn-in" type="button" (click)="openDialog()">Войти</button>
+			<button class="btn-in" type="button" (click)="logout()">Выйти</button>
 		</div>
 	</div>
 </div>
