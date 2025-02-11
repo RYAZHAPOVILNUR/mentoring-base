@@ -6,8 +6,6 @@ import {
   OnInit,
 } from '@angular/core';
 import { UserCardComponent } from './user-card/user-card.component';
-import { UsersApiService } from '../users-api.service';
-import { UsersService } from '../users.service';
 import { ReactiveFormsModule } from '@angular/forms';
 import { User } from '../interfaces/users.interface';
 import { CreateEditUserFormComponent } from '../create-edit-user-form/create-edit-user-form.component';
@@ -15,6 +13,9 @@ import { MatButton } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
 import { ConfirmDeletionComponent } from '../confirm-deletion/confirm-deletion.component';
 import { Subject, takeUntil } from 'rxjs';
+import { Store } from '@ngrx/store';
+import { loadUsers, UserActions } from './store/users.actions';
+import { selectUsers } from './store/users.selectors';
 
 @Component({
   selector: 'app-user-list',
@@ -31,22 +32,12 @@ import { Subject, takeUntil } from 'rxjs';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UserListComponent implements OnInit {
-  readonly usersApiService = inject(UsersApiService);
-  readonly usersService = inject(UsersService);
   readonly dialog = inject(MatDialog);
-  users$ = this.usersService.users$;
-  private readonly destroy$ = new Subject<void>();
+  private readonly store = inject(Store);
+  users$ = this.store.select(selectUsers);
 
   ngOnInit(): void {
-    this.usersApiService
-      .getUsers()
-      .pipe(takeUntil(this.destroy$))
-      .subscribe((users) => this.usersService.setUsers(users));
-  }
-
-  ngOnDestroy(): void {
-    this.destroy$.next();
-    this.destroy$.complete();
+    this.store.dispatch(loadUsers());
   }
 
   openCreateDialog() {
@@ -56,7 +47,7 @@ export class UserListComponent implements OnInit {
 
     dialogRef.afterClosed().subscribe((newUser) => {
       if (dialogRef.componentInstance.createEditUserForm.valid) {
-        this.usersService.createUser(newUser);
+        this.store.dispatch(UserActions.create({ user: newUser }));
       }
     });
   }
@@ -68,7 +59,7 @@ export class UserListComponent implements OnInit {
 
     dialogRef.afterClosed().subscribe((userChanged) => {
       if (dialogRef.componentInstance.createEditUserForm.valid) {
-        this.usersService.editUser(userChanged);
+        this.store.dispatch(UserActions.edit({ user: userChanged }));
       }
     });
   }
@@ -78,7 +69,7 @@ export class UserListComponent implements OnInit {
 
     dialogRef.afterClosed().subscribe((result) => {
       if (result === true) {
-        this.usersService.deleteUser(id);
+        this.store.dispatch(UserActions.delete({ id }));
       }
     });
   }
