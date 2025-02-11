@@ -11,6 +11,9 @@ import { CreateUserDialogComponent } from '../create-user-dialog/create-user-dia
 import { MatDialog } from '@angular/material/dialog';
 import { HoverShadowDirective } from '../directives/hover-shadow.directive';
 import {MatTooltipModule} from '@angular/material/tooltip';
+import { Store } from '@ngrx/store';
+import { UsersActions } from './store/users.actions';
+import { selectUsers } from './store/users.selectors';
 
 @Component({
   selector: 'app-users-list',
@@ -28,21 +31,26 @@ import {MatTooltipModule} from '@angular/material/tooltip';
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
+
 export class UsersListComponent {
   readonly usersApiService = inject(UserApiService);
   readonly usersService = inject(UsersService);
   readonly dialog = inject(MatDialog);
+  private readonly store = inject(Store);
+  public readonly users = this.store.select(selectUsers);
 
   users$: Observable<User[]>;
   constructor() {
     this.users$ = this.usersService.usersSubject;
     this.usersApiService.getUsers().subscribe((response: User[]) => {
       this.usersService.setUsers(response);
+      this.store.dispatch(UsersActions.set({users: response}));
     });
   }
 
   public deleteUser(id: number) {
     this.usersService.deleteUser(id);
+    this.store.dispatch(UsersActions.delete({id}));
   }
 
   public editUser(user: User) {
@@ -52,6 +60,7 @@ export class UsersListComponent {
         name: user.company.name,
       },
     });
+    this.store.dispatch(UsersActions.edit({user}));
   }
 
   public createUser(formData: User) {
@@ -65,6 +74,19 @@ export class UsersListComponent {
         name: formData.name,
       },
     });
+    this.store.dispatch(
+      UsersActions.create({
+        user: {
+          id: new Date().getTime(),
+          name: formData.name,
+          email: formData.email,
+          website: formData.website,
+          phone: formData.phone,
+          company: {
+            name: formData.name,
+          },
+        }
+      }))
   }
 
   openDialog(): void {
