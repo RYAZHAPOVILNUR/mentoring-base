@@ -1,95 +1,92 @@
-<!DOCTYPE html>
-<html>
-    <head>
-        <link href='https://fonts.googleapis.com/css?family=Inter' rel='stylesheet'>
-    </head>
-    <body class="body">
-        <div class="header">
-            <div class="header-left">
-                <div class="header-logo">
-                    <img src="assets/Frame.svg " alt="логотип сайта">            
-                </div>
-                <nav class="header-nav">
-                    <div class="header-nav-item">Главная</div>
-                    <div class="header-nav-item">О компании</div>
-                    <div class="header-nav-item">Каталог</div>
-                </nav>
+<head>
+    <link href='https://fonts.googleapis.com/css?family=Inter' rel='stylesheet'>
+</head>
+<body class="body">
+    <div class="header">
+        <div class="header-left">
+            <div class="header-logo">
+                <img src="assets/Frame.svg " alt="логотип сайта">            
             </div>
-            <div class="header-right">
-                <div class="phone-logo">
-                    <img src="assets\Phone-logo.svg" alt="phone-logo">
-                    </div>            
-                <div class="phone-number">+7 (965) 084-29-29</div>
-                <div class="fav-icon">
-                    <img src="assets\Fav-logo.svg" alt="fav-icon">
+            <nav class="header-nav">
+                <!-- <div class="header-nav-item" *ngFor="let item of headerItems">{{item}}</div> -->
+                 <div class="header-nav-item" routerLink="users">{{headerItem1}}</div>
+                 <div class="header-nav-item" routerLink="/">{{headerItem2}}</div>
+                 <div class="header-nav-item">{{headerItem3}}</div>
+            </nav>
+            <!-- <button (click)="changeMenuText()">Изменить текст</button> -->
+            <!-- <button (click)="isShowCatalog = !isShowCatalog">Скрыть/показать меню</button> -->
+        </div>
+        <div class="header-right">
+            <div class="phone-logo">
+                <img src="assets\Phone-logo.svg" alt="phone-logo">
+                </div>            
+            <div class="phone-number">+7 (965) 084-29-29</div>
+            <div class="fav-icon">
+                <img src="assets\Fav-logo.svg" alt="fav-icon">
+            </div>
+            <div class="cart-button">
+                <img src="assets\Cart-logo.svg" alt="cart-button">
+            </div>
+        </div>
+    </div>
+    <div class="subheader">
+        <div class="subheader-left">
+            <div class="menu-icon">
+                <img src="assets\menu-icon.svg" alt="menu-icon">
+            </div>
+            <nav class="subheader-nav">
+                <div class="subheader-nav-item">{{subheaderItem1}} </div>
+                <div class="subheader-nav-item">{{subheaderItem2}}</div>
+                <div class="subheader-nav-item">{{subheaderItem3}} </div>
+                <div class="subheader-nav-item">{{subheaderItem4}} </div>
+                <div class="subheader-nav-item">{{subheaderItem5}} </div>
+            </nav>
+        </div>
+        <div class="subheader-right">
+            <div class="search">
+                <input type="text" placeholder="Поиск, например Круг зачистной">
+                <div class="search-icon">
+                    <img src="\assets\Search-icon.svg" alt="searchicon">
                 </div>
-                <div class="cart-button">
-                    <img src="assets\Cart-logo.svg" alt="cart-button">
+                <div class="map-pin">
+                    <img src="assets\map-pin (2) 1.svg " alt="логотип сайта">            
+                </div>
+                <div class="city-name">Москва</div>
+            </div>
+        </div>
+    </div>
+    <div>
+        <img src="/assets/backg1.png" alt="background-large" style="width: 100%;">
+    </div>
+    <div class="content-container-main">
+        <div class="content-container">
+            <div class="item-info">
+                <img src="/assets/brick-logo.svg" alt="brick-logo">
+                <div class="item-info-text">
+                    <div>Большой ассортимент</div>
+                     <div><span class="grey">строительных материалов всегда в наличии</span></div>
+                </div>
+            </div>
+            <div class="item-info">
+                <img src="/assets/car-logo.svg" alt="car-logo">
+                <div class="item-info-text">
+                    <div>Доставка стройматериалов</div>
+                    <div><span class="grey">в течении четырех часов или в любое удобное время</span></div>
+                </div>
+            </div>
+            <div class="item-info">
+                <img src="/assets/good-quality.svg" alt="good-quality-logo">
+                <div class="item-info-text">
+                    <div><span class="grey">Многоуровневая </span>система</div>
+                    <div>управления качеством по стандарту <span class="grey">ISO 9001</span></div>
                 </div>
             </div>
         </div>
-        <div class="subheader">
-            <div class="subheader-left">
-                <div class="menu-icon">
-                    <img src="assets\menu-icon.svg" alt="menu-icon">
-                </div>
-                <nav class="subheader-nav">
-                    <div class="subheader-nav-item">Каталог</div>
-                    <div class="subheader-nav-item">Стройматериалы</div>
-                    <div class="subheader-nav-item">Инструменты</div>
-                    <div class="subheader-nav-item">Электрика</div>
-                    <div class="subheader-nav-item">Интерьер и одежда</div>
-                </nav>
+        <div class="item-cards">
+            <div class="item-cards__pagination">
+                <button class="item-cards__pagination-button active-button" *ngFor="let item of newPages">{{item}}</button>
             </div>
-            <div class="subheader-right">
-                <div class="search">
-                    <input type="text" placeholder="Поиск, например Круг зачистной">
-                    <div class="search-icon">
-                        <img src="\assets\Search-icon.svg" alt="search-icon">
-                    </div>
-                    <div class="map-pin">
-                        <img src="assets\map-pin (2) 1.svg " alt="логотип сайта">            
-                    </div>
-                    <div class="city-name">Москва</div>
-                </div>
-            </div>
-        </div>
-        <div>
-            <img src="/assets/backg1.png" alt="background-large" style="width: 100%;">
-        </div>
-        <div class="content-container-main">
-            <div class="content-container">
-                <div class="item-info">
-                    <img src="/assets/brick-logo.svg" alt="brick-logo">
-                    <div class="item-info-text">
-                        <div>Большой ассортимент</div>
-                        <div><span class="grey">строительных материалов всегда в наличии</span></div>
-                    </div>
-                </div>
-                <div class="item-info">
-                    <img src="/assets/car-logo.svg" alt="car-logo">
-                    <div class="item-info-text">
-                        <div>Доставка стройматериалов</div>
-                        <div><span class="grey">в течении четырех часов или в любое удобное время</span></div>
-                    </div>
-                </div>
-                <div class="item-info">
-                    <img src="/assets/good-quality.svg" alt="good-quality-logo">
-                    <div class="item-info-text">
-                        <div>Многоуровневая <span class="grey">система</span></div>
-                        <div><span class="grey">управления качеством по стандарту </span>ISO 9001</div>
-                    </div>
-                </div>
-            </div>
-            <div class="item-cards">
-                <div class="item-cards__pagination">
-                    <button class="item-cards__pagination-button active-button">1</button>
-                    <button class="item-cards__pagination-button">2</button>
-                    <button class="item-cards__pagination-button">3</button>
-                    <button class="item-cards__pagination-button">4</button>
-                    <button class="item-cards__pagination-button">5</button>
-                </div>
-            </div>    
+        </div>    
             <div class="item-cards__grid">
                 <div class="item-cards__grid-left">
                     <div class="item-cards__grid-left-text">Строительный отделочный инструмент</div>
@@ -101,12 +98,33 @@
                     </div>
                 </div>
                 <div class="item-cards__grid-right">
-                    <div class="item-cards__grid-right-block"></div>
-                    <div class="item-cards__grid-right-block"></div>
-                    <div class="item-cards__grid-right-block"></div>
-                    <div class="item-cards__grid-right-block"></div>
+                    <div class="item-cards__grid-right-block1">
+
+                    </div>
+                    <div class="item-cards__grid-right-block2"></div>
+                    <div class="item-cards__grid-right-block3"></div>
+                    <div class="item-cards__grid-right-block4"></div>
                 </div>
             </div>
+            <div class="pop-items">
+                <div class="pop-items-text">
+                    <div class="pop-items-text1">Популярные товары</div>
+                    <div class="pop-items-text2">Посмотреть все товары</div>
+                </div>
+                <div class="pop-item">
+                    
+                </div>
+            </div>
+            <div class="info-box">
+                <div class="info-box-text">
+                <div class="info-box-text1">Более 10 000 наименований</div>
+                <div class="info-box-text2">Инструмент для вашего бизнеса, разнообразных марок</div>
+                <div class="info-box-text3">Перейти в каталог</div>
+            </div>
+            <div class="info-box-img">
+                <img src="/assets/pngwing1.png" alt="pngwing1">
+            </div>
         </div>
-    </body>
-</html>
+    </div>
+</body>
+<router-outlet></router-outlet>

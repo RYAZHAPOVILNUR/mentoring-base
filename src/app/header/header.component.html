@@ -1,0 +1,14 @@
+<div class="header">
+    <div class="header-left">
+        <div class="header-logo">
+            <img src="assets/Frame.svg " alt="логотип сайта">            
+        </div>
+        <nav class="header-nav">
+            <!-- <div class="header-nav-item" *ngFor="let item of headerItems">{{item}}</div> -->
+             <div class="header-nav-item" routerLink="users">{{headerItem1}} </div>
+             <div class="header-nav-item" routerLink="/">{{headerItem2}} </div>
+             <div class="header-nav-item">{{headerItem3}} </div>
+        </nav>
+        <!-- <button (click)="changeMenuText()">Изменить текст</button> -->
+        <!-- <button (click)="isShowCatalog = !isShowCatalog">Скрыть/показать меню</button> -->
+    </div>
