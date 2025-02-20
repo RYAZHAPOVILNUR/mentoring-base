@@ -4,7 +4,7 @@ import { User } from "./users.interface";
 
 @Injectable ({providedIn: 'root'})
 
-export class UserApiService {
+export class UsersApiService {
 	readonly apiService = inject(HttpClient);
 	
 	getUsers() {

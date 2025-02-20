@@ -24,7 +24,7 @@ export const userReducer = createReducer(
 	})),
 	on(UsersActions.create, (state, payload) => ({
 		...state,
-		users: [...state.users, payload.user],
+		users: [payload.user, ...state.users],
 	})),
 	on(UsersActions.delete, (state, payload) => ({
 		...state,
