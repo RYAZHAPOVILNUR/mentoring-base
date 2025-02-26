@@ -2,6 +2,8 @@ import { NgFor,NgIf } from "@angular/common";
 import { isNgTemplate } from '@angular/compiler';
 import { HttpClient } from "@angular/common/http";
 import { Component, inject, Injectable, InjectionToken } from "@angular/core";
+import { UsersApiService } from "../users-api.service";
+import { UserCardComponent } from "./user-card/user-card.component";
 
 
 // const conResponse = (response: unknown) =>
@@ -11,23 +13,24 @@ import { Component, inject, Injectable, InjectionToken } from "@angular/core";
     templateUrl: './users-list.component.html',
     styleUrl: './users-list.component.scss',
     standalone: true,
-    imports: [NgFor]
+    imports: [NgFor, UserCardComponent]
 })
 
 
 export class UsersListComponent {
-    
-    readonly apiService = inject(HttpClient)
-    users:any = []
+    readonly usersApiService = inject(UsersApiService);
+    users: User[] = [];
 
     constructor(){
-        this.apiService.get('https://jsonplaceholder.typicode.com/users').subscribe(
-            
+        this.usersApiService.getUsers().subscribe(
             (response: any) => {
                 this.users = response;
+                console.log(this.users)
             }
-    
         )
+            
+    
+        
     }
 
     deleteUser (id: number) {

@@ -1,8 +1,7 @@
 import { NgFor, NgIf } from '@angular/common';
 import { isNgTemplate } from '@angular/compiler';
-import { Component } from '@angular/core';
+import { Component, isStandalone } from '@angular/core';
 import { RouterLink, RouterOutlet } from '@angular/router';
-
 
 
 // const func1 = (value: number) => console.log('value is:', value)
@@ -40,6 +39,8 @@ export class AppComponent {
   readonly headerItem2 = 'О компании';
 
   readonly headerItem3 = 'Каталог';
+
+  readonly headerItem4 = 'Пользователи';
 
   readonly subheaderItem1 = 'Каталог';
   

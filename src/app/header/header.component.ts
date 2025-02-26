@@ -2,13 +2,14 @@ import { NgFor, NgIf } from '@angular/common';
 import { isNgTemplate } from '@angular/compiler';
 import { Component } from '@angular/core';
 import { RouterLink, RouterOutlet } from '@angular/router';
+import { AppComponent } from '../app.component';
 
 
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, NgIf, NgFor, RouterLink] ,
+  imports: [RouterOutlet, NgIf, NgFor, RouterLink, AppComponent] ,
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss'
 })

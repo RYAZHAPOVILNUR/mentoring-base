@@ -1,8 +1,17 @@
+.titleUsers{
+    margin: auto;
+    max-width: 1320px;
+    text-align: center;
+    background-color: #F0BA4E;
+}
+
+
+
 .users-list-box{
     display: flex;
     flex-wrap: wrap;
     width: 1320px;
-    margin: 0 350px;
+    margin: auto;
 }
 .users-list{
     width: 200px;
@@ -21,5 +30,6 @@
     border: none;
     border-bottom: 1px;
     // background-color: white;
-    border-radius: 15px;
+    // border-radius: 15px;
+    background-color: #F0BA4E;
 }
