@@ -1,0 +1,122 @@
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 80px;
+    color: white;
+    background-color: #4B565E;
+    padding: 0 240px;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+}
+
+.header-logo {
+    margin-right: 20px;
+}
+
+.header-nav {
+    display: flex;
+}
+
+.header-nav-item-left {
+    margin-right: 20px;
+}
+
+.header-right {
+    display: flex;
+}
+
+.phone-logo {
+    margin-right: 5px;
+    margin-top: 10px;
+}
+
+.header-nav-item-right {
+    margin-right: 25px;
+    margin-top: 10px;
+}
+
+.buttonp1 {
+    border-radius: 20px;
+    border: 1px solid gold;
+    padding: 5px;
+    align-items: center;
+    display: flex;
+}
+.buttonp2 {
+    background-color: #4B565E;
+    color: white;
+    border: none;
+}
+
+.header2 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 50px;
+    color: black;
+    background-color: #F0BA4E;
+    padding: 0 240px;
+}
+
+.header2-left {
+    display: flex;
+    align-items: center;
+}
+
+.option-logo {
+    margin: -7px;
+}
+
+.header2-nav {
+    display: flex;
+}
+
+.header2-nav-item {
+    margin: 15px;
+}
+
+.search-c {
+    display: flex;
+    align-items: center;
+    background-color: #F0BA4E;
+    padding: 10px 15px;
+    border-radius: 5px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.search-c input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    font-size: 16px;
+    outline: none;
+    padding: 5px;
+    color: black;
+    border-bottom: 1px solid black;
+}
+
+.search-c input::placeholder {
+    color: black;
+    opacity: 0.7;
+}
+
+.search-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    margin-left: 10px;
+}
+
+.location {
+    font-size: 14xp;
+    margin-left: 15px;
+    display: flex;
+    align-items: center;
+    color: black;
+}
