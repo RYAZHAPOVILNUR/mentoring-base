@@ -1,63 +1,443 @@
 <div class="header">
-  <div class="header-left">
-    <div class="header-logo">
-      <img src="/assets/Frame.svg" alt="логотип сайта">
-    </div>
-    <nav class="header-nav">
-      <div class="header-nav-item">Главная</div>
-      <div class="header-nav-item">О компании</div>
-      <div class="header-nav-item">Каталог</div>
-    </nav>
-  </div>
-  <div class="header-right">
-    <div class="header-logo-rightfirst">
-      <img src="/assets/Phone.svg" alt="логотип трубка">
-    </div>
-    <nav class="header-nav">
-      <div class="header-nav-item">+7 (965) 084-29-29</div>
-    </nav>
-    <div class="header-logo-rightsecond">
-      <img src="/assets/Vector.svg" alt="логотип сердечко">
-    </div>
-    <button type="button" class="h-n-i">
-      <img src="/assets/Mask group.svg" alt=""/>
-      <span class="basket-text">Пусто</span>
-    </button>
-  </div>
+   <div class="header-container">
+       <div class="header-left">
+           <div class="header-logo">
+               <img src="/assets/Logo.svg" alt="Логотип сайта">
+           </div>
+           <nav class="header-nav">
+               <div class="header-nav-item">{{headerItem1}}</div>
+               <div class="header-nav-item">{{aboutCompany}}</div>
+               <div class="header-nav-item" *ngIf="isShowCatalog">{{headerItem3}}</div>
+           </nav>
+           <button (click)="isShowCatalog = !isShowCatalog">Скрыть/Показать каталог</button>
+           <button (click)="changeMenuText()">Изменить текст</button>
+       </div>
+       <div class="header-right">
+           <img src="/assets/Phone.svg" alt="">
+           <a class="phone-number" href="tel: +79650842929">+7 (965) 084-29-29</a>
+           <img class="heart" src="/assets/heart.svg" alt="">
+           <button class="cart">
+               <img class="img-cart" src="/assets/cart.svg" alt="">
+               <span class="empty">Пусто</span>
+           </button>
+       </div>
+   </div>
 </div>
 
-<div class="header2">
-  <div class="header2-left">
-    <nav class="header2-nav">
-      <div class="header2-nav-item">Каталог</div>
-      <div class="header2-nav-item">Стройматериалы</div>
-      <div class="header2-nav-item">Инструменты</div>
-      <div class="header2-nav-item">Электрика</div>
-      <div class="header2-nav-item">Интерьер и одежда</div>
-    </nav>
-  </div>
-  <div class="header2-right">
-    <form class="input_search">
-      <input
-      type="search"
-      class="header2-right-search"
-      placeholder="Поиск, например Круг зачистной">
-    </form>
-    <nav class="header2-nav">
-      <div class="header2-nav-item4">Джидда</div>
-    </nav>
-  </div>
+<div class="header-2">
+   <div class="header-container-2">
+       <div class="header-left-2">
+           <nav class="header-nav-2">
+               <div class="header-nav-item" *ngFor="let item of menuItems">{{item}}</div>
+           </nav>
+       </div>
+       <div class="header-right-2">
+           <form>
+               <input class="search" type="search" placeholder="Поиск, например Круг зачистной">
+           </form>
+           <div class="map">
+               <img src="/assets/map.svg" alt="">
+               <button class="country" type="menu">Москва</button>
+           </div>
+       </div>
+   </div>
 </div>
-<div>
-  <img src="/assets/баннер.png" alt="background-large" style="width: 100%;">
+
+<button (click)="isShowMan = !isShowMan">Показать/Скрыть мужика</button>
+<div *ngIf="isShowMan">
+    <img src="/assets/banner.png" alt="" style="width: 100%;">{{isShowMan}}</div>
+<div class="content-container">
+    <div class="info-card">
+        <div class="info-card-block">
+            <div class="info-card-logo">
+                <img src="/assets/wall.svg" alt="">
+            </div>
+            <div class="info-card-text">Большой ассортимент
+                строительных материалов всегда в наличии
+            </div>
+        </div>
+        <div class="info-card-block">
+            <div class="info-card-logo">
+                <img src="/assets/car.svg" alt="">
+            </div>
+            <div class="info-card-text">Доставка стройматериалов
+                в течении четырех часов или в любое удобное время
+            </div>
+        </div>
+        <div class="info-card-block">
+            <div class="info-card-logo">
+                <img src="/assets/like.svg" alt="">
+            </div>
+            <div class="info-card-text">Многоуровневая система управления качеством по стандарту ISO 9001</div>
+        </div>
+    </div>
+    <div class="item-cards">
+        <div class="item-cards__pagination">
+           <button class="item-cards__pagination-button active-button" *ngFor="let item of newPages">{{item}}</button>
+        </div>
+        <div class="item-cards__grid">
+            <div class="item-cards__grid-left">
+                <span class="item-cards__grid-left-text">
+                    Строительный отделочный инструмент
+                </span>
+                <div class="item-cards__grid-left-action">
+                    <span class="item-cards__grid-left-action-text">Перейти в каталог</span>
+                    <a class="item-cards__grid-left-action-link" href="#">
+                        <img src="/assets/Frame_20.svg" alt="">
+                    </a>
+                </div>
+            </div>
+            <div class="item-cards__grid-right">
+                <div class="item-cards__grid-right-block image-1">
+                    <span class="item-cards__grid-right-block-text block-text-right">
+                        Эмали
+                    </span>
+                    <div class="item-cards__grid-left-action">
+                        <span class="item-cards__grid-left-action-text">Перейти в каталог</span>
+                        <a class="item-cards__grid-left-action-link" href="#">
+                            <img src="/assets/Frame_20.svg" alt="">
+                        </a>
+                    </div>
+                </div>
+                <div class="item-cards__grid-right-block image-2">
+                    <span class="item-cards__grid-right-block-text">
+                        Лакокрасочные материалы
+                    </span>
+                    <div class="item-cards__grid-left-action left-action">
+                        <span class="item-cards__grid-left-action-text">Перейти в каталог</span>
+                        <a class="item-cards__grid-left-action-link" href="#">
+                            <img src="/assets/Frame_20.svg" alt="">
+                        </a>
+                    </div>
+                </div>
+                <div class="item-cards__grid-right-block image-3">
+                    <span class="item-cards__grid-right-block-text">
+                        Пены, клеи и герметики
+                    </span>
+                    <div class="item-cards__grid-left-action left-action">
+                        <span class="item-cards__grid-left-action-text">Перейти в каталог</span>
+                        <a class="item-cards__grid-left-action-link" href="#">
+                            <img src="/assets/Frame_20.svg" alt="">
+                        </a>
+                    </div>
+                </div>
+                <div class="item-cards__grid-right-block image-4">
+                    <span class="item-cards__grid-right-block-text block-text-width">
+                        Розетки и выключатели
+                    </span>
+                    <div class="item-cards__grid-left-action">
+                        <span class="item-cards__grid-left-action-text">Перейти в каталог</span>
+                        <a class="item-cards__grid-left-action-link" href="#">
+                            <img src="/assets/Frame_20.svg" alt="">
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+<!-- первый блок с товарами-дисками -->
+    <div class="item-products">
+        <div class="item-products-header">
+            <div class="item-popular">Популярные товары</div>
+            <div class="item-all-products">Посмотреть все товары</div>
+        </div>
+        <div class="item-cards__products">
+
+            <div class="item-cards__products-block">
+                <div class="half-card">
+                    <div class="top-disk">
+                        <div>
+                            <img src="/assets/image_13.png" alt="percentimage">
+                        </div>
+                        <div>
+                            <img src="/assets/heart2.png" alt="heartimage">
+                        </div>
+                    </div>
+                </div>
+                <div class="product-name">Круг зачистной 125х6х22</div>
+                <div class="product-article">Артикул 00004</div>
+                <div>
+                    <div class="product-price">Цена за штуку</div>
+                    <div class="price">
+                      <div class="price-old">52 руб.</div>
+                      <div class="price-new">48 руб.</div>
+                    </div>
+                </div>
+                <div class="quantity">
+                    <div>
+                      <div class="quantity-controls">Количество</div>
+                      <div class="quantity-number">- 1 +</div>
+                    </div>
+                    <div class="product-add-to-cart">В корзину</div>
+                </div>
+            </div>
+
+            <div class="item-cards__products-block">
+                <div class="half-card">
+                    <div class="top-disk">
+                        <div>
+                            <img src="/assets/image_13.png" alt="percentimage">
+                        </div>
+                        <div>
+                            <img src="/assets/heart2.png" alt="heartimage">
+                        </div>
+                    </div>
+                </div>
+                <div class="product-name">Круг зачистной 125х6х22</div>
+                <div class="product-article">Артикул 00004</div>
+                <div>
+                    <div class="product-price">Цена за штуку</div>
+                    <div class="price">
+                      <div class="price-old">52 руб.</div>
+                      <div class="price-new">48 руб.</div>
+                    </div>
+                </div>
+                <div class="quantity">
+                    <div>
+                      <div class="quantity-controls">Количество</div>
+                      <div class="quantity-number">- 1 +</div>
+                    </div>
+                    <div class="product-add-to-cart">В корзину</div>
+                </div>
+            </div>
+
+            <div class="item-cards__products-block">
+                <div class="half-card">
+                    <div class="top-disk">
+                        <div>
+                            <img src="/assets/new.png" alt="new-items">
+                            <img src="/assets/image_13.png" alt="percentimage">
+                        </div>
+                        <div>
+                            <img src="/assets/heart2.png" alt="heartimage">
+                        </div>
+                    </div>
+                </div>
+                <div class="product-name">Круг зачистной 125х6х22</div>
+                <div class="product-article">Артикул 00004</div>
+                <div>
+                    <div class="product-price">Цена за штуку</div>
+                    <div class="price">
+                      <div class="price-old">52 руб.</div>
+                      <div class="price-new">48 руб.</div>
+                    </div>
+                </div>
+                <div class="quantity">
+                    <div>
+                      <div class="quantity-controls">Количество</div>
+                      <div class="quantity-number">- 1 +</div>
+                    </div>
+                    <div class="product-add-to-cart">В корзину</div>
+                </div>
+            </div>
+
+            <div class="item-cards__products-block">
+                <div class="half-card">
+                    <div class="top-disk">
+                        <div>
+                            <img src="/assets/new.png" alt="new-items">
+                            <img src="/assets/image_13.png" alt="percentimage">
+                        </div>
+                        <div>
+                            <img src="/assets/heart2.png" alt="heartimage">
+                        </div>
+                    </div>
+                </div>
+                <div class="product-name">Круг зачистной 125х6х22</div>
+                <div class="product-article">Артикул 00004</div>
+                <div>
+                    <div class="product-price">Цена за штуку</div>
+                    <div class="price">
+                      <div class="price-old">52 руб.</div>
+                      <div class="price-new">48 руб.</div>
+                    </div>
+                </div>
+                <div class="quantity">
+                    <div>
+                      <div class="quantity-controls">Количество</div>
+                      <div class="quantity-number">- 1 +</div>
+                    </div>
+                    <div class="product-add-to-cart">В корзину</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<!-- catalog -->
+    <div class="catalog">
+        <div class="catalog-text">Более 10 000 наименований</div>
+        <div class="catalog-text2">Инструмент для вашего бизнеса, разнообразных марок</div>
+        <div class="catalog-text3">Перейти в каталог</div>
+    </div>
+<!-- второй блок с товарами -->
+    <div class="item-products">
+        <div class="item-products-header">
+            <div class="item-popular">Популярные товары</div>
+            <div class="item-all-products">Посмотреть все товары</div>
+        </div>
+
+        <div class="item-cards__products">
+
+            <div class="item-cards__products-block">
+                <div class="half-card">
+                    <div class="top-disk">
+                        <div>
+                            <img src="/assets/image_13.png" alt="new-items">
+                        </div>
+                        <div>
+                            <img src="/assets/heart2.png" alt="heartimage">
+                        </div>
+                    </div>
+                </div>
+                <div class="product-name">Круг зачистной 125х6х22</div>
+                <div class="product-article">Артикул 00004</div>
+                <div>
+                    <div class="product-price">Цена за штуку</div>
+                    <div class="price">
+                      <div class="price-old">52 руб.</div>
+                      <div class="price-new">48 руб.</div>
+                    </div>
+                </div>
+                <div class="quantity">
+                    <div>
+                      <div class="quantity-controls">Количество</div>
+                      <div class="quantity-number">- 1 +</div>
+                    </div>
+                    <div class="product-add-to-cart">В корзину</div>
+                </div>
+            </div>
+
+            <div class="item-cards__products-block">
+                <div class="half-card">
+                    <div class="top-disk">
+                        <div>
+                            <img src="/assets/image_13.png" alt="new-items">
+                        </div>
+                        <div>
+                            <img src="/assets/heart2.png" alt="heartimage">
+                        </div>
+                    </div>
+                </div>
+                <div class="product-name">Круг зачистной 125х6х22</div>
+                <div class="product-article">Артикул 00004</div>
+                <div>
+                    <div class="product-price">Цена за штуку</div>
+                    <div class="price">
+                      <div class="price-old">52 руб.</div>
+                      <div class="price-new">48 руб.</div>
+                    </div>
+                </div>
+                <div class="quantity">
+                    <div>
+                      <div class="quantity-controls">Количество</div>
+                      <div class="quantity-number">- 1 +</div>
+                    </div>
+                    <div class="product-add-to-cart">В корзину</div>
+                </div>
+            </div>
+
+            <div class="item-cards__products-block">
+                <div class="half-card">
+                    <div class="top-disk">
+                        <div>
+                            <img src="/assets/image_13.png" alt="new-items">
+                        </div>
+                        <div>
+                            <img src="/assets/heart2.png" alt="heartimage">
+                        </div>
+                    </div>
+                </div>
+                <div class="product-name">Круг зачистной 125х6х22</div>
+                <div class="product-article">Артикул 00004</div>
+                <div>
+                    <div class="product-price">Цена за штуку</div>
+                    <div class="price">
+                      <div class="price-old">52 руб.</div>
+                      <div class="price-new">48 руб.</div>
+                    </div>
+                </div>
+                <div class="quantity">
+                    <div>
+                      <div class="quantity-controls">Количество</div>
+                      <div class="quantity-number">- 1 +</div>
+                    </div>
+                    <div class="product-add-to-cart">В корзину</div>
+                </div>
+            </div>
+
+            <div class="item-cards__products-block">
+                <div class="half-card">
+                    <div class="top-disk">
+                        <div>
+                            <img src="/assets/image_13.png" alt="new-items">
+                        </div>
+                        <div>
+                            <img src="/assets/heart2.png" alt="heartimage">
+                        </div>
+                    </div>
+                </div>
+                <div class="product-name">Круг зачистной 125х6х22</div>
+                <div class="product-article">Артикул 00004</div>
+                <div>
+                    <div class="product-price">Цена за штуку</div>
+                    <div class="price">
+                      <div class="price-old">52 руб.</div>
+                      <div class="price-new">48 руб.</div>
+                    </div>
+                </div>
+                <div class="quantity">
+                    <div>
+                      <div class="quantity-controls">Количество</div>
+                      <div class="quantity-number">- 1 +</div>
+                    </div>
+                    <div class="product-add-to-cart">В корзину</div>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
-<div class="item-cards">
-  <div class="item-cards__pagination">
-    <button class="item-cards__pagination-button">1</button>
-    <button class="item-cards__pagination-button">2</button>
-    <button class="item-cards__pagination-button">3</button>
-    <button class="item-cards__pagination-button">4</button>
-    <button class="item-cards__pagination-button">5</button>
-  </div>
-  <div class="item-cards__grid">456</div>
-</div>
+
+<footer class="footer">
+    <div class="footer-container">
+        <!-- Контактная информация -->
+        <div class="footer-info">
+            <div class="logo">EGE</div>
+            <div class="contact">
+                <p><i class="icon-phone"></i> Контактный телефон</p>
+                <p>+7 (812) 309-09-34</p>
+                <p>+7 (965) 084-29-09</p>
+            </div>
+            <div class="email">
+                <p><i class="icon-email"></i> Электронная почта</p>
+                <p>tustin78mail.ru</p>
+                <p>infotustin.ru</p>
+            </div>
+        </div>
+
+        <!-- Форма подписки -->
+        <div class="footer-subscribe">
+            <h3>Остались вопросы?</h3>
+            <p>Узнавайте первыми о скидках, предложениях и событиях еженедельно в своем почтовом ящике. Отпишитесь в любое время одним щелчком мыши.</p>
+            <form class="subscribe-form">
+                <input type="email" placeholder="Введите свою почту">
+                <button type="submit">Отправить</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Нижнее меню -->
+    <div class="footer-bottom">
+        <nav class="footer-menu">
+            <a href="#">Главная</a>
+            <a href="#">О компании</a>
+            <a href="#">Каталог</a>
+        </nav>
+        <div class="social-icons">
+            <a href="#">📘</a>
+            <a href="#">▶️</a>
+            <a href="#">📸</a>
+            <a href="#">💬</a>
+        </div>
+        <p class="copyright">© 2021-2022, EGE</p>
+    </div>
+</footer>
