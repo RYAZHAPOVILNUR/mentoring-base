@@ -4,6 +4,7 @@ import { UsersApiService } from "../user-api.service";
 import { UserCardComponent } from "./user-card/user-card.component";
 import { UsersService } from "../users.service";
 import { CreatUserFormComponent } from "../create-user-form/create-user-form.component";
+import { MatSnackBar } from "@angular/material/snack-bar";
 
 export interface User {
     id: number;
@@ -49,6 +50,7 @@ export interface CreateUser1 {
 export class UsersListComponent {
     readonly usersApiService = inject(UsersApiService);
     readonly usersService = inject(UsersService);
+    private _snackBar = inject(MatSnackBar);
 
     constructor() {
         this.usersApiService.getUsers().subscribe(
@@ -63,6 +65,15 @@ export class UsersListComponent {
 
     deleteUser(id: number) {
         this.usersService.deleteUsers(id);
+    }
+
+    editUser(user: any) {
+        this.usersService.editUser({
+            ...user,
+            company: {
+                name: user.companyName,
+            },
+        });
     }
 
     public createUser (formData: CreateUser1) {

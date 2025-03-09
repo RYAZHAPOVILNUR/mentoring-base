@@ -4,5 +4,6 @@
     <p> {{user.email}}</p>
     <p> {{user.website}}</p>
     <p> {{user.company.name}}</p>
-    <button class="userButton" (click)="onDeleteUser(user.id)">УДАЛИТЬ ЮЗЕРА</button>
+    <button class="userButton" (click)="openDeleteDialog()">delete</button>
+    <button class="userButton" (click)="openDialog()">edit</button>
 </div>

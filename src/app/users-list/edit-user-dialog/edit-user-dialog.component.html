@@ -1,0 +1,32 @@
+
+<form style="margin: 30px; display: flex; flex-direction: column;" [formGroup]="form">
+    <p>Name</p>
+    <mat-form-field class="input1">
+        <mat-label>Введите имя пользователя</mat-label>
+        <input matInput formControlName = 'name'>
+        <mat-error>Не корректное значение</mat-error>
+    </mat-form-field>
+    <p>Email</p>
+    <mat-form-field class="input1">
+        <mat-label>Email</mat-label>
+        <input matInput formControlName = 'email'>
+        <mat-error>Не корректное значение</mat-error>
+    </mat-form-field>
+    <p>Website</p>
+    <mat-form-field class="input1">
+        <mat-label>Website</mat-label>
+        <input matInput formControlName = 'website'>
+        <mat-error>Не корректное значение</mat-error>
+    </mat-form-field>
+    <p>Company Name</p>
+    <mat-form-field class="input1">
+        <mat-label>Company Name</mat-label>
+        <input matInput formControlName = 'companyName'>
+        <mat-error>Не корректное значение</mat-error>
+    </mat-form-field>
+    <button type="submit"  class="button1" matIconSuffix mat-raised-button 
+    [disabled]="form.invalid" [mat-dialog-close]="userWithUpdatedFields">
+        <mat-icon>add</mat-icon>
+        Редактировать
+    </button>
+</form>
