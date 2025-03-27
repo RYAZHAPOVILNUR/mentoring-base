@@ -5,11 +5,13 @@
               <img src="/assets/Frame.svg" alt="Логотип сайта">
           </div>
           <nav class="header-nav">
-              <div class="header-nav-item">Главная</div>
-              <div class="header-nav-item">О компании</div>
-              <div class="header-nav-item">Каталог</div>
+              <div class="header-nav-item">{{headerItem1}}</div>
+              <div class="header-nav-item">{{aboutCompany}}</div>
+              <div class="header-nav-item" *ngIf = 'isShowCatalog'>{{headerItem3}}</div>
           </nav>
-      </div>
+          <button (click)="isShowCatalog = !isShowCatalog">Скрыть/Показать каталог</button>
+          <button (click)="changeMenuText()">Изменить текст</button>
+        </div>
       <div class="header-right">
           <img src="/assets/Phone.svg" alt="">
           <a class="phone-number" href="tel: +79650842929">+7 (965) 084-29-29</a>
@@ -25,13 +27,8 @@
 <div class="header-2">
   <div class="header-container-2">
       <div class="header-left-2"> 
-          <nav class="header-nav-2">
-              <div class="header-nav-2-item">Каталог</div>
-              <div class="header-nav-2-item">Стройматериалы</div>
-              <div class="header-nav-2-item">Инструменты</div>
-              <div class="header-nav-2-item">Электрика</div>
-              <div class="header-nav-2-item">Интерьер и одежда</div>
-          </nav>
+          <nav class="header-nav-2"></nav>
+          <div class="header-nav-item" *ngFor="let item of menuItems">{{item}}</div>
       </div>
       <div class="header-right-2">
           <form> 
@@ -45,8 +42,10 @@
   </div>
 </div>
 
+<button (click)="isShowImg = !isShowImg">Скрыть/Показать картинку</button>
+
 <div>
-  <img src="/assets/banner.png" alt="background-large" style="width: 100%;">
+  <img *ngIf="isShowImg" src="/assets/banner.png" alt="background-large" style="width: 100%;">
 </div>
 
 <div class="content-container">
@@ -76,11 +75,11 @@
   </div>
   <div class="item-cards">
       <div class="item-cards__pagination">
-         <button class="item-cards__pagination-button active-button">1</button>
-         <button class="item-cards__pagination-button">2</button>
-         <button class="item-cards__pagination-button">3</button>
-         <button class="item-cards__pagination-button">4</button>
-         <button class="item-cards__pagination-button">5</button>
+        <button 
+            *ngFor="let item of newPages" 
+            class="item-cards__pagination-button active button">
+            {{item}}
+        </button>
       </div>
       <div class="item-cards__grid">
           <div class="item-cards__grid-left">
