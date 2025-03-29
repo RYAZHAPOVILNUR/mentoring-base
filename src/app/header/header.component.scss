@@ -1,0 +1,88 @@
+@import "normalize";
+
+.header {
+  background-color: #4b565e;
+}
+
+.header-main {
+  height: 80px;
+  display: flex;
+  justify-content: space-between;
+  color: #ffffff;
+  align-items: center;
+  font-family: Inter;
+
+  &-menu-left {
+    display: flex;
+    align-items: center;
+
+    &-item {
+      display: flex;
+      padding-right: 20px;
+
+      &-logo {
+        width: 61px;
+        height: 40px;
+        margin-right: 30px;
+      }
+    }
+  }
+}
+
+.navigation{
+  display: flex;
+}
+
+.header-menu-right {
+  display: flex;
+  align-items: center;
+
+  &-item {
+    padding-right: 35px;
+  }
+}
+
+.shopping-cart {
+  background-color: #4b565e;
+  border-color: #f0ba4e;
+  border-radius: 50px;
+  border-style: solid;
+  width: 126px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  padding-left: 20px;
+  color: white;
+}
+
+.basket {
+  padding-right: 10px;
+}
+
+.wrapper-lowbar-menu-item{
+  @include clear-button;
+
+  display: flex;
+  flex-direction: row;
+  gap: 5px;
+}
+
+.lowbar {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background-color: #f0ba4e;
+  height: 48px;
+  color: #4b565e;
+
+  &-menu {
+    display: flex;
+    align-items: center;
+
+    &-item {
+      @include clear-button;
+
+      padding-right: 20px;
+    }
+  }
+}

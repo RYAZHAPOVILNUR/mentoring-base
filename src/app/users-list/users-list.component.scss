@@ -1,0 +1,47 @@
+@import "normalize";
+
+.content{
+
+}
+
+.users-wrapper{
+display: flex;
+  flex-wrap: wrap;
+  gap:20px;
+  width: 1320px;
+  margin: 0 auto;
+  &-cards{
+    width: 250px;
+    height: 300px;
+    padding: 20px;
+    box-shadow: 0px 20px 50px 0px #12112714;
+  }
+}
+
+.info{
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 19px;
+
+  &-filler{
+    margin-top: 3px;
+    margin-bottom: 7px;
+    display: block;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 19px;
+    color: #a1a0a0;
+    padding-bottom: 5px;
+  }
+}
+
+.delete-btn{
+  @include clear-button;
+
+  width: 135px;
+  height: 47px;
+  gap: 10px;
+  border-radius: 54px;
+  copacity: 0px;
+  border: 1px solid #f0ba4e;
+}

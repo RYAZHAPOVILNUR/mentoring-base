@@ -1,16 +1,8 @@
-// @ts-ignore
 
 import {NgFor, NgIf} from '@angular/common';
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
-
-// const names = ['Angular', 'React', 'Vue', 'JS', 'Cplusplus', 'Ruby'];
-//
-// const upperCaseNames = names.map(
-//   (name) => {
-//     return name.toUpperCase();
-//   })
-// console.log(upperCaseNames)
+import {AppHeaderComponent} from "./header/header.component";
+import { RouterLink, RouterOutlet} from "@angular/router";
 
 const myString:string = 'О компании';
 
@@ -22,27 +14,16 @@ const newString = (getString(myString));
 
 const newPages = [5,4,3,2,1];
 
-// isUpperCase = true;
-//
-// changeMenuText() {
-//   this.menuItems = upperCaseMenuItems.map(
-//     item => this.isUpperCase ? item.toLowerCase() : item.toUpperCase()
-//   )
-//   this.isUpperCase = !this.isUpperCase
-// }
-//
-// const upperCaseHeaderItems = headerItems.map((item) => item.toUpperCase())
-
-
 
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, NgIf, NgFor],
+  imports: [RouterOutlet, NgIf, NgFor, AppHeaderComponent, RouterOutlet, RouterLink],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
 })
+
 export class AppComponent {
 
    headerAddonItem1 = ' Каталог ';
@@ -60,11 +41,6 @@ export class AppComponent {
   isUpperCase = true;
 
   changeMenuText() {
-    this.headerAddonItems = this.headerAddonItems.map(
-      (item) => this.isUpperCase ? item.toLowerCase() : item.toUpperCase()
-    );
-
-    this.isUpperCase = !this.isUpperCase
   }
 
   title = 'mentoring-first-project';
@@ -80,6 +56,8 @@ export class AppComponent {
   readonly headerItem3 = 'Каталог';
 
   readonly newString = newString;
+
+  readonly headerItem4 = 'Пользователи';
 
   protected readonly newPages = newPages;
 }
