@@ -1,0 +1,44 @@
+<div class="header">
+    <div class="header-container">
+        <div class="header-left">
+            <div class="header-logo">
+                <img src="/assets/Frame.svg" alt="Логотип сайта">
+            </div>
+            <nav class="header-nav">
+                <div class="header-nav-item" routerLink="/">{{headerItem1}}</div>
+                <div class="header-nav-item">{{aboutCompany}}</div>
+                <div class="header-nav-item" *ngIf = 'isShowCatalog'>{{headerItem3}}</div>
+            </nav>
+            <button (click)="isShowCatalog = !isShowCatalog" class="cart">Скрыть/Показать каталог</button>
+            <button (click)="changeMenuText()" class="cart">Изменить текст</button>
+        </div>
+        <button routerLink="/users" class="cart"> Пользователи </button>
+        <div class="header-right">
+            <img src="/assets/Phone.svg" alt="">
+            <a class="phone-number" href="tel: +79650842929">+7 (965) 084-29-29</a>
+            <img class="heart" src="/assets/Heart.svg" alt="">
+            <button class="cart">
+                <img class="img-cart" src="/assets/cart.svg" alt="">
+                <span class="empty">Пусто</span>
+            </button>
+        </div>
+    </div>
+</div>
+  
+<div class="header-2">
+    <div class="header-container-2">
+        <div class="header-left-2"> 
+            <nav class="header-nav-2"></nav>
+            <div class="header-nav-item" *ngFor="let item of menuItems">{{item}}</div>
+        </div>
+        <div class="header-right-2">
+            <form> 
+                <input class="search" type="search" placeholder="Поиск, например Круг зачистной">
+            </form>
+            <div class="map">
+                <img src="/assets/map-pin.svg" alt="">
+                <button class="country" type="menu">Москва</button>
+            </div>
+        </div>
+    </div>
+</div>
