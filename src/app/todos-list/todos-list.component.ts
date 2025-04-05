@@ -1,7 +1,8 @@
-import { NgFor } from "@angular/common";
-import { Component, inject } from "@angular/core";
+import { AsyncPipe, NgFor } from "@angular/common";
+import { ChangeDetectionStrategy, Component, inject } from "@angular/core";
 import { TodosApiService } from "../todos-api.service"; // Импортируем TodoCardComponent
 import { TodoCardComponent } from "./todo-card/todo-card.component";
+import { TodosService } from "../todos.service";
 
 
 export interface Todo {
@@ -17,10 +18,13 @@ export interface Todo {
     templateUrl: './todos-list.component.html',
     styleUrl: './todos-list.component.scss',
     standalone: true,
-    imports: [NgFor, TodoCardComponent],
+    imports: [NgFor, TodoCardComponent, AsyncPipe],
+    changeDetection: ChangeDetectionStrategy.OnPush,
 })
 
 export class TodosListComponent {
+
+    readonly todosService = inject(TodosService)
 
     readonly todosApiService = inject(TodosApiService)
     todos: Todo[] = [];
