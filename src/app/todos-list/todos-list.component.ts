@@ -24,27 +24,22 @@ export interface Todo {
 
 export class TodosListComponent {
 
-    readonly todosService = inject(TodosService)
-
     readonly todosApiService = inject(TodosApiService)
-    todos: Todo[] = [];
+
+    readonly todosService = inject(TodosService)
 
     constructor() {
 
         this.todosApiService.getTodos().subscribe(
-            (response: any) => {this.todos = response}
-        );  
+            (response: any) => {
+                this.todosService.setUsers(response);
+            });
+
+        this.todosService.todos$.subscribe(
+        )    
     }
 
-        deleteTodo(id: any) {
-            this.todos = this.todos.filter(
-                todo => {
-                    if (id === todo.id) {
-                        return false
-                    } else {
-                        return true;
-                    }
-                }
-            )
-        }
+    deleteTodo(id: number) {
+        this.todosService.deleteTodo(id);
+    }
 }        
