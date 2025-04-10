@@ -26,6 +26,13 @@ export interface User {
     }
 }
 
+export interface CreateUser {
+    id: number;
+    name: string;
+    email: string;
+    website: string;
+    companyName: string;
+}
 
 
 @Component({
@@ -52,16 +59,14 @@ export class UsersListComponent {
                 this.usersService.setUsers(response);
             });
 
-        this.usersService.users$.subscribe(
-            // users => console.log(users)
-        )    
+        // this.usersService.users$.subscribe()    
     }
 
     deleteUser(id: number) {
         this.usersService.deleteUser(id);
     }
 
-    public createUser(formDate: any) {
+    public createUser(formDate: CreateUser) {
         this.usersService.createUser ({
             id: new Date().getTime(),
             name: formDate.name,

@@ -31,9 +31,20 @@ export class TodosService {
     }
     
     createTodo(user: Todo) {
-        this.todosSubject$.next(
-            [...this.todosSubject$.value, user]
+
+        const existingTodo = this.todosSubject$.value.find(
+            currentElement => currentElement.title === user.title
         )
+
+        if (existingTodo !== undefined) {
+            alert('ТАКОЙ TITLE УЖЕ ЗАРЕГИСТРИРОВАН')
+        } else {
+            this.todosSubject$.next([...this.todosSubject$.value, user]);
+            alert('НОВЫЙ TITLE УСПЕШНО ДОБАВЛЕН')
+        }
+
+
+        // this.todosSubject$.next([...this.todosSubject$.value, user])
      }
 
     deleteTodo(id: number) {

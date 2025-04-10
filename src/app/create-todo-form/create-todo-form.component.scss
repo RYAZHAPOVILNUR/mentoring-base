@@ -1,0 +1,19 @@
+.shag {
+    display: flex;
+    flex-direction: column;
+    width: 200px;
+    margin: 30px 30px 30px 0px;
+}
+
+.butto {
+    width: 150px;
+    display: flex;
+    margin: 10px;
+    align-items: center;
+    padding: 8px 16px;
+    gap: 10px;
+    border-width: 1px;
+    border-radius: 50px;
+    border: 2px solid greenyellow;
+    background: transparent;
+}

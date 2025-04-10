@@ -1,14 +1,14 @@
 <div style="width: 200px; height: 250px; border: 1px solid black; margin: 5px; padding: 10px;">
-    <p>ТЕКСТ ЗАДАЧИ</p>
+    <p>Текст задачи:</p>
     <div>
         {{todo.title}}
     </div>
 
-    <p>АВТОР ЗАДАЧИ</p>
+    <p>Автор задачи:</p>
     <div>{{todo.userId}}</div>
 
-    <p>ЗАДАЧА ЗАВЕРШЕНА:</p>
-    <div>{{todo.complited ? 'ДА' : 'НЕТ'}}</div>
+    <p>Задача решена:</p>
+    <div>{{todo.complited ? 'Да' : 'Нет'}}</div>
 
-    <button (click)="onDeleteTodo(todo.id)">УДАЛИТЬ ЗАДАЧУ</button>
+    <button (click)="onDeleteTodo(todo.id)">Удалить задачу</button>
 </div>
