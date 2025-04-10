@@ -1,0 +1,12 @@
+<h1>CREATE TODO FORM</h1>
+<div class="shag">
+    <form [formGroup]="form" (ngSubmit)="submitForm()">
+        <p>Текст задачи:</p>
+        <input type="text" formControlName="title">
+        <p>Автор задачи:</p>
+        <input type="text" formControlName="userId">
+        <p>Задача решена:</p>
+        <input type="text" formControlName="complited">
+        <button class="butto" [disabled]="form.invalid">CREATE TODO</button>
+    </form>
+</div>
