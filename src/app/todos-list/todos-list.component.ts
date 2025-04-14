@@ -14,7 +14,6 @@ export interface Todo {
 }
 
 
-
 @Component({
     selector: 'app-todos-list',
     templateUrl: './todos-list.component.html',
@@ -30,17 +29,10 @@ export class TodosListComponent {
     readonly todosService = inject(TodosService)
 
     constructor() {
-
         this.todosApiService.getTodos().subscribe(
             (response: any) => {
                 this.todosService.setUsers(response);
-            });
-
-        // this.todosService.todos$.subscribe((todos) => console.log(todos)) 
-
-
-        
-        
+            });            
     }
 
     deleteTodo(id: number) {

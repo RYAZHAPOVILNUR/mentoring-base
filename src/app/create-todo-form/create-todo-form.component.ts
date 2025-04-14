@@ -1,6 +1,12 @@
-import { NgIf } from "@angular/common";
 import { Component, EventEmitter, Output } from "@angular/core";
 import { AbstractControl, FormControl, FormGroup, ReactiveFormsModule, ValidatorFn, Validators, ValidationErrors } from "@angular/forms";
+import { MatButtonModule } from "@angular/material/button";
+import { MatFormFieldModule } from "@angular/material/form-field";
+import { MatInputModule } from "@angular/material/input";
+import { MatIconModule } from "@angular/material/icon";
+import { MatSelectModule } from '@angular/material/select';
+import { NgIf } from "@angular/common";
+
 
 
 export function completeValidator(): ValidatorFn {
@@ -16,9 +22,9 @@ export function completeValidator(): ValidatorFn {
 @Component({
     selector: 'app-create-todo-form',
     templateUrl: "./create-todo-form.component.html",
-    styleUrl: './create-todo-form.component.scss',
+    styleUrls: ['./create-todo-form.component.scss'],
     standalone: true,
-    imports: [ReactiveFormsModule],
+    imports: [ReactiveFormsModule, MatButtonModule, MatInputModule, MatFormFieldModule, MatIconModule, MatSelectModule, NgIf],
 })
 
 export class CreateTodoFormService {
@@ -29,7 +35,7 @@ export class CreateTodoFormService {
     public form = new FormGroup({
         title: new FormControl('', [Validators.required, Validators.minLength(3)]),
         userId: new FormControl('', [Validators.required]),
-        complited: new FormControl('', [Validators.required, completeValidator]),
+        complited: new FormControl('', [Validators.required, completeValidator()]),
     })
 
     private getCompletedValue(): boolean {
@@ -39,9 +45,5 @@ export class CreateTodoFormService {
         else return false;   
     }
 
-    public submitForm(): void {
-
-        this.createTodo.emit(this.form.value)
-        this.form.reset();
-    }
+    public submitForm(): void { this.createTodo.emit(this.form.value);this.form.reset()}
 }

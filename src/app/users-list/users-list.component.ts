@@ -1,4 +1,4 @@
-import { AsyncPipe, formatDate, NgFor } from "@angular/common";
+import { AsyncPipe, NgFor } from "@angular/common";
 import { ChangeDetectionStrategy, Component, inject } from "@angular/core";
 import { UsersApiService } from "../users-api.service";
 import { UserCardComponent } from "./user-card/user-card.component";
@@ -50,16 +50,12 @@ export class UsersListComponent {
 
     readonly usersService = inject(UsersService)
 
-    // users = this.usersService.users;
-
     constructor() {
 
         this.usersApiService.getUsers().subscribe(
             (response: any) => {
                 this.usersService.setUsers(response);
-            });
-
-        // this.usersService.users$.subscribe()    
+            })   
     }
 
     deleteUser(id: number) {
