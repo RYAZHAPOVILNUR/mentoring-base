@@ -1,0 +1,22 @@
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;;
+}
+
+.q {
+    width: 500px;
+}
+
+.butto {
+    width: 500px;
+    display: flex;
+    margin: 10px;
+    align-items: center;
+    padding: 8px 16px;
+    gap: 10px;
+    border-width: 1px;
+    border-radius: 50px;
+    border: 2px solid black;
+    color: black;
+}

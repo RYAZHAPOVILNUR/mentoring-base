@@ -1,0 +1,14 @@
+<div class="card">
+    <p>Текст задачи:</p>
+    <div>
+        {{todo.title}}
+    </div>
+
+    <p>Автор задачи:</p>
+    <div>{{todo.userId}}</div>
+
+    <p>Задача решена:</p>
+    <div>{{todo.completed ? 'Да' : 'Нет'}}</div>
+
+    <button (click)="onDeleteTodo(todo.id)" class="button">Удалить задачу</button>
+</div>

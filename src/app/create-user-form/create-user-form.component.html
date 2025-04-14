@@ -1,0 +1,33 @@
+<h2>Create user form</h2>
+
+<form class="form" [formGroup]="form">
+
+    <mat-form-field class="q">
+        <mat-label>Введите имя пользователя</mat-label>
+        <input matInput formControlName="name">
+        <mat-error>Некорректное значение</mat-error>
+    </mat-form-field>
+
+    <mat-form-field class="q">
+        <mat-label>Введите email</mat-label>
+        <input matInput formControlName="email">
+        <mat-error>Некорректное значение</mat-error>
+    </mat-form-field>
+
+    <mat-form-field class="q">
+        <mat-label>Введите website</mat-label>
+        <input matInput formControlName="website">
+        <mat-error>Некорректное значение</mat-error>
+    </mat-form-field>
+
+    <mat-form-field class="q">
+        <mat-label>Введите имя компании</mat-label>
+        <input matInput formControlName="companyName">
+        <mat-error>Некорректное значение</mat-error>
+    </mat-form-field>
+
+    <button type="submit" (click)="submitForm()" matIconSuffix mat-raised-button [disabled]="form.invalid" class="butto">Add User
+        <mat-icon>add</mat-icon>
+    </button>
+
+</form>

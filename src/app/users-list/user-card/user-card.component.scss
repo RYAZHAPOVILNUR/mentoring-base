@@ -1,0 +1,19 @@
+.cardd {
+    width: 200px; 
+    height: 200px; 
+    border: 1px solid black; 
+    margin: 5px; 
+    padding: 10px;
+}
+
+.button {
+    display: flex;
+    margin: 10px;
+    align-items: center;
+    padding: 8px 16px;
+    gap: 10px;
+    border-width: 1px;
+    border-radius: 50px;
+    border: 2px solid #F0BA4E;
+    background: transparent;
+}
