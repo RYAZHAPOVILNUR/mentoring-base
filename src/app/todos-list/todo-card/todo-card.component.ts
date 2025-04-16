@@ -1,6 +1,5 @@
-import { NgFor } from "@angular/common";
 import { Component, EventEmitter, Input, Output } from "@angular/core";
-import { Todo } from "../todos-list.component";
+import { Todo } from "../../todos.interface";
 
 @Component({
     selector: 'app-todo-card',
@@ -11,13 +10,15 @@ import { Todo } from "../todos-list.component";
 })
 
 export class TodoCardComponent {
+
     @Input()
-    todo!: Todo
+    todo!: Todo;
 
     @Output()
     deleteTodo = new EventEmitter();
 
     onDeleteTodo(todoId: number) {
         this.deleteTodo.emit(todoId);
-    }
+    };
+
 }

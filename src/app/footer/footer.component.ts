@@ -8,4 +8,4 @@ import { Component } from "@angular/core";
     imports: [],
 })
 
-export class FooterComponent {}
+export class FooterComponent { }

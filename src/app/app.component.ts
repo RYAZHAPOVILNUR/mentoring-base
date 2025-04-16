@@ -3,7 +3,6 @@ import { RouterOutlet } from '@angular/router';
 import { HeaderComponent } from './header/header.component';
 import { FooterComponent } from './footer/footer.component';
 
-
 @Component({
   selector: 'app-root',
   standalone: true,
@@ -12,5 +11,4 @@ import { FooterComponent } from './footer/footer.component';
   styleUrl: './app.component.scss'
 })
 
-
-export class AppComponent {title = 'git bash'}
+export class AppComponent { title = 'git bash' }

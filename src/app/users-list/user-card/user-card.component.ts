@@ -1,5 +1,7 @@
-import { Component, EventEmitter, Input, Output } from "@angular/core";
-import { User } from "../users-list.component";
+import { Component, EventEmitter, inject, Input, Output } from "@angular/core";
+import { User } from "../../users.interface"; 
+import { MatDialog } from '@angular/material/dialog';
+import { EditUserDialogComponent } from "../edit-user-dialog/edit-user-dialog.component";
 
 @Component({
     selector: 'app-user-card',
@@ -10,13 +12,32 @@ import { User } from "../users-list.component";
 })
 
 export class UserCardComponent {
+
     @Input()
-    user!: User
+    user!: User;
 
     @Output()
     deleteUser = new EventEmitter();
 
+    @Output()
+    editUser = new EventEmitter();
+
+    readonly dialog = inject(MatDialog);
+
+    openDialog(): void {
+        const dialogRef = this.dialog.open(EditUserDialogComponent, {
+            data: { user: this.user },
+        });
+    
+        dialogRef.afterClosed().subscribe((editResult) => {
+            if (editResult) {
+                this.editUser.emit(editResult);
+            }
+        });
+    };
+
     onDeleteUser(userId: number) {
         this.deleteUser.emit(userId);
-    }
+    };
+
 }

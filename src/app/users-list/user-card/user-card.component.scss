@@ -1,12 +1,24 @@
 .cardd {
     width: 200px; 
-    height: 200px; 
-    border: 1px solid black; 
+    height: 260px; 
+    border: 1px solid #000000; 
     margin: 5px; 
     padding: 10px;
 }
 
-.button {
+.buttonDelete {
+    display: flex;
+    margin: 10px;
+    align-items: center;
+    padding: 8px 16px;
+    gap: 10px;
+    border-width: 1px;
+    border-radius: 50px;
+    border: 2px solid #000000;
+    background: transparent;
+}
+
+.buttonEdit {
     display: flex;
     margin: 10px;
     align-items: center;

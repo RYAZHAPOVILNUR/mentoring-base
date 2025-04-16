@@ -1,11 +1,9 @@
 import { Injectable } from "@angular/core";
-import { User } from "./users-list/users-list.component";
+import { User } from "./users.interface";
 import { BehaviorSubject } from "rxjs";
-
 
 @Injectable({
     providedIn: 'root',
-
 })
 
 export class UsersService {
@@ -13,11 +11,9 @@ export class UsersService {
     private usersSubject$ = new BehaviorSubject<User[]>([]);
     users$ = this.usersSubject$.asObservable();
 
-    
-
     setUsers(users: User[]) {
-        this.usersSubject$.next(users);
-    }
+        this.usersSubject$.next(users)
+    };
 
     editUser(editedUser: User) {
         this.usersSubject$.next(
@@ -31,7 +27,7 @@ export class UsersService {
                 }
             )
         )
-    }
+    };
     
     createUser(user: User) {
         const existingUser = this.usersSubject$.value.find(
@@ -44,7 +40,7 @@ export class UsersService {
             this.usersSubject$.next([...this.usersSubject$.value, user]);
             alert('НОВЫЙ USER УСПЕШНО ДОБАВЛЕН');
         }
-    }
+    };
 
     deleteUser(id: number) {
         this.usersSubject$.next(
@@ -58,7 +54,6 @@ export class UsersService {
                 }
             )
         )
-     }
+    };
     
-
 }

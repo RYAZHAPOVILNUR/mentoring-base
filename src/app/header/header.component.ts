@@ -1,6 +1,6 @@
 import { Component } from "@angular/core"; 
 import { NgFor, NgIf } from '@angular/common';
-import { RouterLink, RouterOutlet } from '@angular/router';
+import { RouterLink } from '@angular/router';
 
 
 const menuItems = ['Каталог', 'Стройматериалы', 'Инструменты', 'Электрика', 'Интерьер и одежда']
@@ -38,7 +38,7 @@ changeMenuText() {
     item => this.isUpperCase ? item.toLowerCase () : item.toUpperCase()
   );
     this.isUpperCase = !this.isUpperCase;
-    }
+    };
 
     menuItems = upperCaseMenuItems;
 
@@ -50,4 +50,5 @@ changeMenuText() {
     readonly header2Item3 ='Инструменты';
     readonly header2Item4 ='Электрика';
     readonly header2Item5 ='Интерьер и одежда';
+
 }        

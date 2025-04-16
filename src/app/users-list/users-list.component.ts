@@ -4,36 +4,7 @@ import { UsersApiService } from "../users-api.service";
 import { UserCardComponent } from "./user-card/user-card.component";
 import { UsersService } from "../users.service";
 import { CreateUserFormComponent } from "../create-user-form/create-user-form.component";
-
-export interface User {
-    id: number;
-    name: string;
-    username?: string;
-    email: string;
-    address?: {
-      street: string;
-      suite: string;
-      city: string;
-      zipcode: string;
-      geo: {
-        lat: string;
-        lng: string;
-        }
-    }
-    website: string;
-    company: {
-        name: string;
-    }
-}
-
-export interface CreateUser {
-    id: number;
-    name: string;
-    email: string;
-    website: string;
-    companyName: string;
-}
-
+import { CreateUser } from "../users.interface";
 
 @Component({
     selector: 'app-users-list',
@@ -54,13 +25,22 @@ export class UsersListComponent {
 
         this.usersApiService.getUsers().subscribe(
             (response: any) => {
-                this.usersService.setUsers(response);
+                this.usersService.setUsers(response)
             })   
-    }
+    };
 
     deleteUser(id: number) {
-        this.usersService.deleteUser(id);
-    }
+        this.usersService.deleteUser(id)
+    };
+
+    editUser(user: any) {
+        this.usersService.editUser({
+            ...user,
+            company: {
+                name: user.companyName,
+            },
+        })
+    };
 
     public createUser(formDate: CreateUser) {
         this.usersService.createUser ({
@@ -71,6 +51,7 @@ export class UsersListComponent {
             company: {
                 name: formDate.companyName
             }
-        });
-    }
+        })
+    };
+
 }

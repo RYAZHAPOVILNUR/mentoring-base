@@ -4,15 +4,7 @@ import { TodosApiService } from "../todos-api.service";
 import { TodoCardComponent } from "./todo-card/todo-card.component";
 import { TodosService } from "../todos.service";
 import { CreateTodoFormService } from "../create-todo-form/create-todo-form.component";
-
-
-export interface Todo {
-    userId: number;
-    id: number;
-    title: string;
-    completed: boolean;
-}
-
+import { Todo } from "../todos.interface";
 
 @Component({
     selector: 'app-todos-list',
@@ -33,11 +25,11 @@ export class TodosListComponent {
             (response: any) => {
                 this.todosService.setUsers(response);
             });            
-    }
+    };
 
     deleteTodo(id: number) {
         this.todosService.deleteTodo(id); 
-    }
+    };
 
     public createTodo(formData: Todo) {
         this.todosService.createTodo({
@@ -45,7 +37,7 @@ export class TodosListComponent {
             title: formData.title,
             userId: formData.userId,
             completed: formData.completed,
-
         })
-    }
+    };
+
 }        

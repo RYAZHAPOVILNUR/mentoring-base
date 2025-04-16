@@ -1,5 +1,5 @@
 import { Injectable } from "@angular/core";
-import { Todo } from "./todos-list/todos-list.component";
+import { Todo } from "./todos.interface";
 import { BehaviorSubject } from "rxjs";
 
 @Injectable({
@@ -14,7 +14,7 @@ export class TodosService {
 
     setUsers(user: Todo[]) {
         this.todosSubject$.next(user);
-    }
+    };
 
     editTodo(editedTodo: Todo) {
         this.todosSubject$.next(
@@ -28,7 +28,7 @@ export class TodosService {
                 }
             )
         )
-    }
+    };
     
     createTodo(user: Todo) {
 
@@ -42,10 +42,7 @@ export class TodosService {
             this.todosSubject$.next([...this.todosSubject$.value, user]);
             alert('НОВЫЙ TITLE УСПЕШНО ДОБАВЛЕН')
         }
-
-
-        // this.todosSubject$.next([...this.todosSubject$.value, user])
-     }
+    };
 
     deleteTodo(id: number) {
         this.todosSubject$.next(
@@ -59,7 +56,6 @@ export class TodosService {
                 }
             )
         )
-     }
+    };
     
-
 }
