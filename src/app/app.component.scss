@@ -1,0 +1,154 @@
+.header {
+    background-color: #4B565E;
+    height: 80px;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    padding: 0px 240px;
+    align-items: center;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+}
+
+.header-nav {
+    display: flex;
+}
+
+.header-nav-item {
+    margin-right: 30px;
+    cursor: pointer;
+}
+
+.header-nav-item:last-child {
+    margin-right: 0;
+  }
+
+.header-logo {
+    margin-right: 40px;
+}
+  
+
+.header-cart-button {
+    background-color:#4B565E
+}
+
+.header-phone {
+    align-items: center;
+    position: relative;
+    top: 2px;             
+}
+
+.header-cart {
+    display: flex;
+    align-items: center;
+    background-color: #4B565E; 
+    border: 1px solid #f0ba4e;
+    border-radius: 20px;
+    padding: 7px 15px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.header-cart:hover {
+    background-color: #3e474d;
+}
+
+.header-cart-icon {
+    width: 30px;
+    height: 25px;
+    margin-right: 8px;
+}
+
+.header-cart-text {
+    color: white;
+}
+
+
+.sub-header {
+    display: flex;
+    align-items: center;
+    background-color: #f0ba4e;
+    height: 48px;
+    padding: 0px 240px;
+}
+
+.sub-header-left {
+    display: flex;
+    align-items: center;
+}
+
+.sub-header-right {
+    display: flex;
+    align-items: center;
+}
+
+.sub-header-nav {
+    display: flex;
+    align-items: center;
+}
+
+.sub-header-nav-item {
+    margin-right: 24px;
+    font-size: 14px;
+    line-height: 1;
+    color: #3e474d;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+.sub-header-nav-item:last-child {
+    margin-right: 0;
+  }
+
+  .sub-header-menu-icon {
+    height: 15px;
+    margin-right: 10px;
+  }
+
+  .sub-header-search {
+    display: flex;
+    align-items: flex-end;
+    border-bottom: 1px solid #4B565E;
+    padding-bottom: 2px;
+    margin-left: 200px;
+  }
+
+  .sub-header-search input {
+    width: 300px;
+    height: 28px;
+    background-color: #f0ba4e;
+    border: none;
+    outline: none;
+  }
+
+  .sub-header-search input::placeholder {
+    color: #4B565E;
+    opacity: 1;
+  }
+  
+  .sub-header-location {
+    display: flex;
+    align-items: center;
+    margin-left: 16px;
+    cursor: pointer;
+  }
+  
+  .sub-header-location-icon {
+    width: 16px;
+    height: 16px;
+    margin-right: 8px;
+  }
+  
+  .sub-header-location-text {
+    font-size: 14px;
+    color: white
+  }
+  
