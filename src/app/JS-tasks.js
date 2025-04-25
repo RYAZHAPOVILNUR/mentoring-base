@@ -267,3 +267,4 @@ const lowCaseUserNames = users.map(user => {
   return {username: user.username.toLowerCase()};
 });
 console.log(lowCaseUserNames);
+

@@ -2,14 +2,7 @@
 <div class="content">КОМПОНЕТ СПИСКА ЮЗЕРОВ</div>
 <div class="users-wrapper">
 <div class="users-wrapper-cards" *ngFor="let item of users">
-  <span class="info">Имя сотрудника:</span>
-  <p class="info-filler">{{$any(item).name}}</p>
-  <span class="info">Email-адрес:</span>
-  <p class="info-filler">{{$any(item).email}}</p>
-  <span class="info">Ссылка на портфолио:</span>
-  <p class="info-filler">{{$any(item).website}}</p>
-  <span class="info">Дочерняя компания:</span>
-  <p class="info-filler">{{$any(item).company.name}}</p>
+<app-user-card [user]="item"></app-user-card>
   <button class="delete-btn" (click)="deleteUser(item.id)">Удалить юзера</button>
 </div>
 </div>

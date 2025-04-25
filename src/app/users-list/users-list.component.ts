@@ -2,6 +2,8 @@ import {Component, inject} from "@angular/core";
 import {HttpClient} from "@angular/common/http";
 import {NgForOf} from "@angular/common";
 import {RouterOutlet} from "@angular/router";
+import {UsersApiService} from "../users-api.service";
+import {UserCardComponent} from "./user-card/user-card.component";
 
 export interface User{
   id: number,
@@ -29,22 +31,23 @@ export interface User{
 
 
 @Component({
-  selector: 'app-users-list',
-  templateUrl: './users-list.component.html',
-  standalone: true,
   imports: [
     NgForOf,
-    RouterOutlet
+    RouterOutlet,
+    UserCardComponent
   ],
-  styleUrl: "./users-list.component.scss"
+  selector: 'app-users-list',
+  standalone: true,
+  styleUrl: "./users-list.component.scss",
+  templateUrl: './users-list.component.html'
 })
 export class UsersListComponent{
-  readonly apiService = inject(HttpClient);
+  readonly usersApiService = inject(UsersApiService);
   users:any = [];
 
 
   constructor() {
-    this.apiService.get('https://jsonplaceholder.typicode.com/users').subscribe(
+    this.usersApiService.getUsers().subscribe(
       (response:any) => {
         this.users = response;
         console.log('USERS: ', this.users);
