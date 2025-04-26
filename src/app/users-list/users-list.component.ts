@@ -4,54 +4,58 @@ import { UsersApiService } from "../users-api.service";
 import { UserCardComponent } from "./user-card/user-card.component";
 import { UsersService } from "../users.service";
 import { CreateUserFormComponent } from "../create-user-form/create-user-form.component";
-import { CreateUser } from "../users.interface";
+import { CreateUser, User } from "../users.interface";
+import { MatButtonModule } from "@angular/material/button";
+import { MatIconModule } from "@angular/material/icon";
+import { MatDialogModule } from "@angular/material/dialog";
 
 @Component({
     selector: 'app-users-list',
     templateUrl: './users-list.component.html',
     styleUrl: './users-list.component.scss',
     standalone: true,
-    imports: [NgFor, UserCardComponent, AsyncPipe, CreateUserFormComponent],
+    imports: [  NgFor,
+                UserCardComponent,
+                AsyncPipe,
+                CreateUserFormComponent, 
+                MatButtonModule,
+                MatIconModule,
+                MatDialogModule, 
+    ],
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 
 export class UsersListComponent {
 
-    readonly usersApiService = inject(UsersApiService)
+    readonly usersApiService = inject(UsersApiService);
 
-    readonly usersService = inject(UsersService)
+    readonly usersService = inject(UsersService);
 
     constructor() {
+        this.usersApiService.getUsers().subscribe((response) => {
+            this.usersService.setUsers(response)
+        })   
+    }
 
-        this.usersApiService.getUsers().subscribe(
-            (response: any) => {
-                this.usersService.setUsers(response)
-            })   
-    };
-
-    deleteUser(id: number) {
+    public deleteUser(id: number): void {
         this.usersService.deleteUser(id)
-    };
+    }
 
-    editUser(user: any) {
-        this.usersService.editUser({
-            ...user,
-            company: {
-                name: user.companyName,
-            },
-        })
-    };
+    public editUser(user: User): void {
+        this.usersService.editUser(user)   
+    }
 
-    public createUser(formDate: CreateUser) {
+
+    public createUser(user: CreateUser): void {
         this.usersService.createUser ({
             id: new Date().getTime(),
-            name: formDate.name,
-            email: formDate.email,
-            website: formDate.website,
+            name: user.name,
+            email: user.email,
+            website: user.website,
             company: {
-                name: formDate.companyName
+                name: user.company.name
             }
         })
-    };
+    }
 
 }

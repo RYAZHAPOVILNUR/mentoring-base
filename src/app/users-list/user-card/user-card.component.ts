@@ -1,43 +1,73 @@
-import { Component, EventEmitter, inject, Input, Output } from "@angular/core";
+import { ChangeDetectionStrategy, Component, EventEmitter, inject, Input, Output } from "@angular/core";
 import { User } from "../../users.interface"; 
 import { MatDialog } from '@angular/material/dialog';
+import { MatDialogModule } from '@angular/material/dialog';
 import { EditUserDialogComponent } from "../edit-user-dialog/edit-user-dialog.component";
+import { DeleteUserDialogComponent } from "../delete-user-dialog/delete-user-dialog.component";
+import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
+import { MatIcon } from "@angular/material/icon";
+import {MatCardModule} from '@angular/material/card';
+import { MatButtonModule } from "@angular/material/button";
 
 @Component({
     selector: 'app-user-card',
     templateUrl: './user-card.component.html',
     styleUrl: './user-card.component.scss',
     standalone: true,
-    imports: [],
+    imports: [  MatDialogModule, 
+                MatSnackBarModule, 
+                MatIcon, 
+                MatCardModule, 
+                MatButtonModule ],
+    changeDetection: ChangeDetectionStrategy.OnPush,
 })
 
 export class UserCardComponent {
 
     @Input()
-    user!: User;
+    public user!: User
 
     @Output()
-    deleteUser = new EventEmitter();
+    public deleteUser = new EventEmitter<number>()
 
     @Output()
-    editUser = new EventEmitter();
+    public editUser = new EventEmitter<User>()
 
     readonly dialog = inject(MatDialog);
 
+    private snackBar = inject(MatSnackBar);
+
+    public openDeleteDialog(): void {
+        const dialogRef = this.dialog.open(DeleteUserDialogComponent, {
+         width: '600px',
+         data: {user: this.user}
+       })
+   
+       dialogRef.afterClosed().subscribe((result: boolean | undefined) => {
+            if (result) {
+                this.deleteUser.emit(this.user.id)
+                this.snackBar.open('User deleted', 'Ok', {
+                    duration: 3000
+                })
+            }
+            else {
+                this.snackBar.open('Deletion cancelled', 'Ok', {
+                    duration: 3000
+                })
+            }
+        })
+    }
+
     openDialog(): void {
         const dialogRef = this.dialog.open(EditUserDialogComponent, {
-            data: { user: this.user },
-        });
+            data: { user: this.user }
+        })
     
         dialogRef.afterClosed().subscribe((editResult) => {
             if (editResult) {
-                this.editUser.emit(editResult);
+                this.editUser.emit(editResult)
             }
-        });
-    };
-
-    onDeleteUser(userId: number) {
-        this.deleteUser.emit(userId);
-    };
+        })
+    }
 
 }

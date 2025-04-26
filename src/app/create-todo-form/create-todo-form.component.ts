@@ -1,18 +1,16 @@
-import { Component, EventEmitter, Output } from "@angular/core";
+import { Component, EventEmitter, inject, Input, Output } from "@angular/core";
 import { AbstractControl, 
-         FormControl, 
-         FormGroup, 
          ReactiveFormsModule, 
-         ValidatorFn, 
-         Validators, 
-         ValidationErrors 
-        } from "@angular/forms";
+         ValidatorFn,  
+         ValidationErrors } from "@angular/forms";
 import { MatButtonModule } from "@angular/material/button";
 import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatInputModule } from "@angular/material/input";
 import { MatIconModule } from "@angular/material/icon";
 import { MatSelectModule } from '@angular/material/select';
-import { NgIf } from "@angular/common";
+import { MatDialog } from "@angular/material/dialog";
+import { CreateTodoDialogComponent } from "../todos-list/create-todo-dialog/create-todo-dialog.component";
+import { Todo } from "../todos.interface";
 
 
 
@@ -31,31 +29,35 @@ export function completeValidator(): ValidatorFn {
     templateUrl: "./create-todo-form.component.html",
     styleUrls: ['./create-todo-form.component.scss'],
     standalone: true,
-    imports: [ReactiveFormsModule, 
-              MatButtonModule, 
-              MatInputModule, 
-              MatFormFieldModule, 
-              MatIconModule, 
-              MatSelectModule, 
-              NgIf],
+    imports: [  ReactiveFormsModule, 
+                MatButtonModule, 
+                MatInputModule, 
+                MatFormFieldModule, 
+                MatIconModule, 
+                MatSelectModule,
+            ],
 })
 
 export class CreateTodoFormService {
 
-    @Output()
-    createTodo = new EventEmitter();
+    @Input()
+    todo!: Todo;
 
-    public form = new FormGroup({
-        title: new FormControl('', [Validators.required, Validators.minLength(3)]),
-        userId: new FormControl('', [Validators.required]),
-        complited: new FormControl('', [Validators.required, completeValidator()]),
-    });
+    @Output() 
+    public createTodo = new EventEmitter<Todo>();
 
-    private getCompletedValue(): boolean {
-        const value = this.form.get('complited')?.value!.trim().toLowerCase();
-        if (value === 'да') return true; else return false;   
-    };
+    readonly dialog = inject(MatDialog)
 
-    public submitForm(): void { this.createTodo.emit(this.form.value);this.form.reset()};
+    openDialog(): void {
+        const dialogRef = this.dialog.open(CreateTodoDialogComponent, {
+            data: { todo: this.todo},
+        });
+
+        dialogRef.afterClosed().subscribe((createResult: Todo | null) => {
+            if (createResult) {
+                this.createTodo.emit(createResult);
+            }
+        });
+    }
 
 }

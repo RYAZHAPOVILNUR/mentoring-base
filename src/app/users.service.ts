@@ -9,29 +9,26 @@ import { BehaviorSubject } from "rxjs";
 export class UsersService {
 
     private usersSubject$ = new BehaviorSubject<User[]>([]);
+
     users$ = this.usersSubject$.asObservable();
 
-    setUsers(users: User[]) {
+    setUsers(users: User[]): void {
         this.usersSubject$.next(users)
     };
 
-    editUser(editedUser: User) {
+    editUser(editedUser: User): void {
         this.usersSubject$.next(
             this.usersSubject$.value.map(
                 user => {
-                    if (user.id === editedUser.id) {
-                        return editedUser
-                    } else {
-                        return user
-                    }
+                    return user.id === editedUser.id ? editedUser : user;
                 }
             )
         )
     };
     
-    createUser(user: User) {
-        const existingUser = this.usersSubject$.value.find(
-            (currentElement) => currentElement.email === user.email
+    createUser(user: User): void {
+        const existingUser: User | undefined = this.usersSubject$.value.find(
+            (currentElement: User) => currentElement.email === user.email
         )
 
         if (existingUser !== undefined) {
@@ -42,15 +39,11 @@ export class UsersService {
         }
     };
 
-    deleteUser(id: number) {
+    deleteUser(id: number): void {
         this.usersSubject$.next(
             this.usersSubject$.value.filter(
-                item => {
-                    if (id === item.id) {
-                        return false
-                    } else {
-                        return true
-                    }
+                (item: User) => {
+                    return id === item.id ? false : true;
                 }
             )
         )

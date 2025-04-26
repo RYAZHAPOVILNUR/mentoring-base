@@ -1,8 +1,19 @@
-<div class="cardd">        
-    <p>{{user.name}}</p>
-    <p>{{user.email}}</p>
-    <p>{{user.website}}</p>
-    <p>{{user.company.name}}</p>
-    <button (click)=onDeleteUser(user.id) class="buttonDelete">Удалить юзера</button>
-    <button (click)=openDialog() class="buttonEdit">Редактировать юзера</button>
-</div>   
+<mat-card appearance="outlined" class="card">
+  <mat-card-header>
+    <mat-card-subtitle>Name:</mat-card-subtitle>
+    <mat-card-title>{{user.name}}</mat-card-title>
+    <mat-card-subtitle>Email:</mat-card-subtitle>
+    <mat-card-title>{{user.email}}</mat-card-title>
+    <mat-card-subtitle>Website:</mat-card-subtitle>
+    <mat-card-title>{{user.website}}</mat-card-title>
+    <mat-card-subtitle>Company:</mat-card-subtitle>
+    <mat-card-title>{{user.company.name}}</mat-card-title>
+  </mat-card-header>
+  <mat-card-actions align="end">
+    <div class="btn-container">
+      <button (click)="openDeleteDialog()" class="button"><mat-icon>delete</mat-icon></button>
+      <button (click)="openDialog()" class="button"><mat-icon>edit</mat-icon></button>
+    </div>
+  </mat-card-actions>
+</mat-card>
+  

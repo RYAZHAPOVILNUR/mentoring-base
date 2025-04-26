@@ -10,11 +10,12 @@ import { BehaviorSubject } from "rxjs";
 export class TodosService {
 
     private todosSubject$ = new BehaviorSubject<Todo[]>([]);
-    todos$ = this.todosSubject$.asObservable();
 
-    setUsers(user: Todo[]) {
-        this.todosSubject$.next(user);
-    };
+    public todos$ = this.todosSubject$.asObservable();
+
+    setTodos(todos: Todo[]) {
+        this.todosSubject$.next(todos.slice(0, 10))
+    }
 
     editTodo(editedTodo: Todo) {
         this.todosSubject$.next(
@@ -28,7 +29,7 @@ export class TodosService {
                 }
             )
         )
-    };
+    }
     
     createTodo(user: Todo) {
 
@@ -39,23 +40,19 @@ export class TodosService {
         if (existingTodo !== undefined) {
             alert('ТАКОЙ TITLE УЖЕ ЗАРЕГИСТРИРОВАН')
         } else {
-            this.todosSubject$.next([...this.todosSubject$.value, user]);
+            this.todosSubject$.next([...this.todosSubject$.value, user])
             alert('НОВЫЙ TITLE УСПЕШНО ДОБАВЛЕН')
         }
-    };
+    }
 
     deleteTodo(id: number) {
         this.todosSubject$.next(
             this.todosSubject$.value.filter(
                 item => {
-                    if (id === item.id) {
-                        return false
-                    } else {
-                        return true
-                    }
+                    return id === item.id ? false : true;
                 }
             )
         )
-    };
+    }
     
 }

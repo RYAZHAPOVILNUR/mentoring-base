@@ -1,31 +1,23 @@
-.cardd {
-    width: 200px; 
-    height: 260px; 
-    border: 1px solid #000000; 
-    margin: 5px; 
-    padding: 10px;
+.card {
+    margin: 20px;
+    padding: 10px 10px;
 }
 
-.buttonDelete {
+.btn-container {
+    display: flex;
+    justify-content: end;
+    padding: 0 16px;
+    width: 300px;
+}
+
+.button {
     display: flex;
     margin: 10px;
     align-items: center;
-    padding: 8px 16px;
+    padding: 16px 16px;
     gap: 10px;
     border-width: 1px;
     border-radius: 50px;
-    border: 2px solid #000000;
-    background: transparent;
-}
-
-.buttonEdit {
-    display: flex;
-    margin: 10px;
-    align-items: center;
-    padding: 8px 16px;
-    gap: 10px;
-    border-width: 1px;
-    border-radius: 50px;
-    border: 2px solid #F0BA4E;
-    background: transparent;
+    background-color: #1976d2;
+    color: white;
 }

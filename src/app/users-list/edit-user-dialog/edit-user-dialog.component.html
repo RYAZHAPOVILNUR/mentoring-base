@@ -1,33 +1,32 @@
 <h1>{{data.user.name}}</h1>
 
 <form class="form" [formGroup]="form">
-
-    <mat-form-field class="q">
-        <mat-label>Введите имя пользователя</mat-label>
+    <mat-form-field class="form-field">
+        <mat-label>Enter name</mat-label>
         <input matInput formControlName="name">
-        <mat-error>Некорректное значение</mat-error>
+        <mat-error>Incorrect value</mat-error>
     </mat-form-field>
 
-    <mat-form-field class="q">
-        <mat-label>Введите email</mat-label>
+    <mat-form-field class="form-field">
+        <mat-label>Enter email</mat-label>
         <input matInput formControlName="email">
-        <mat-error>Некорректное значение</mat-error>
+        <mat-error>Incorrect value</mat-error>
     </mat-form-field>
 
-    <mat-form-field class="q">
-        <mat-label>Введите website</mat-label>
+    <mat-form-field class="form-field">
+        <mat-label>Enter website</mat-label>
         <input matInput formControlName="website">
-        <mat-error>Некорректное значение</mat-error>
+        <mat-error>Incorrect value</mat-error>
     </mat-form-field>
 
-    <mat-form-field class="q">
-        <mat-label>Введите имя компании</mat-label>
-        <input matInput formControlName="companyName">
-        <mat-error>Некорректное значение</mat-error>
+    <mat-form-field class="form-field" formGroupName="company">
+        <mat-label>Enter company name</mat-label>
+        <input matInput formControlName="name">
+        <mat-error>Incorrect value</mat-error>
     </mat-form-field>
 
-    <button type="submit" matIconSuffix mat-raised-button [disabled]="form.invalid" [mat-dialog-close]="userWithUpdatedFields" class="butto">Edit User
+    <button type="submit" matIconSuffix mat-raised-button [disabled]="form.invalid" [mat-dialog-close]="userWithUpdatedFields" class="button">
+        Edit User
         <mat-icon>add</mat-icon>
     </button>
-
 </form>

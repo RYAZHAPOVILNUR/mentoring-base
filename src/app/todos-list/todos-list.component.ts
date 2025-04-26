@@ -20,18 +20,21 @@ export class TodosListComponent {
     readonly todosApiService = inject(TodosApiService)
     readonly todosService = inject(TodosService)
 
-    constructor() {
-        this.todosApiService.getTodos().subscribe(
-            (response: any) => {
-                this.todosService.setUsers(response);
-            });            
+    constructor() {  
+        this.todosApiService.getTodos().subscribe((response) => {
+            this.todosService.setTodos(response);
+        });              
     };
 
-    deleteTodo(id: number) {
+    deleteTodo(id: number): void {
         this.todosService.deleteTodo(id); 
     };
 
-    public createTodo(formData: Todo) {
+    public editTodo(user: Todo): void {
+            this.todosService.editTodo(user)   
+        }
+
+    public createTodo(formData: Todo): void {
         this.todosService.createTodo({
             id: new Date().getTime(),
             title: formData.title,

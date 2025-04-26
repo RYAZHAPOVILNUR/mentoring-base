@@ -12,7 +12,6 @@ const newPages = [5, 4, 3, 2, 1]
     imports: [ RouterOutlet, NgIf, NgFor ],
 })
 
-
 export class HomeComponent {
 
     isShowImg = true;
@@ -20,4 +19,3 @@ export class HomeComponent {
     readonly newPages = newPages;
     
 }
-

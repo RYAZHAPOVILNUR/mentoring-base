@@ -1,24 +1,68 @@
-import { Component, EventEmitter, Input, Output } from "@angular/core";
+import { ChangeDetectionStrategy, Component, EventEmitter, inject, Input, Output } from "@angular/core";
 import { Todo } from "../../todos.interface";
+import { MatIcon } from "@angular/material/icon";
+import { MatCardModule } from "@angular/material/card";
+import { MatButtonModule } from "@angular/material/button";
+import { MatDialog } from "@angular/material/dialog";
+import { MatSnackBar } from "@angular/material/snack-bar";
+import { DeleteTodoDialogComponent } from "../delete-todo-dialog/delete-todo-dialog.component";
+import { EditTodoDialogComponent } from "../edit-todo-dialog/edit-todo-dialog.component";
 
 @Component({
     selector: 'app-todo-card',
     templateUrl: './todo-card.component.html',
     styleUrl: './todo-card.component.scss',
     standalone: true,
-    imports: [],
+    imports: [ MatIcon, MatCardModule, MatButtonModule ],
+    changeDetection: ChangeDetectionStrategy.OnPush,
 })
 
 export class TodoCardComponent {
 
     @Input()
-    todo!: Todo;
-
+    public todo!: Todo
+    
     @Output()
-    deleteTodo = new EventEmitter();
-
-    onDeleteTodo(todoId: number) {
-        this.deleteTodo.emit(todoId);
-    };
+    public deleteTodo = new EventEmitter<number>()
+    
+    @Output()
+    public editTodo = new EventEmitter<Todo>()
+    
+    readonly dialog = inject(MatDialog);
+    
+    private snackBar = inject(MatSnackBar);
+    
+    public openDeleteDialog(): void {
+        const dialogRef = this.dialog.open(DeleteTodoDialogComponent, {
+            width: '600px',
+            data: {user: this.todo}
+        })
+       
+        dialogRef.afterClosed().subscribe((result: boolean | undefined) => {
+            if (result) {
+                this.deleteTodo.emit(this.todo.id)
+                this.snackBar.open('Todo deleted', 'Ok', {
+                        duration: 3000
+                })
+            }
+            else {
+                this.snackBar.open('Deletion cancelled', 'Ok', {
+                    duration: 3000
+                })
+            }
+        })
+    }
+    
+    openDialog(): void {
+        const dialogRef = this.dialog.open(EditTodoDialogComponent, {
+            data: { user: this.todo }
+        })
+        
+        dialogRef.afterClosed().subscribe((editResult) => {
+            if (editResult) {
+                this.editTodo.emit(editResult)
+            }
+        })
+    }
 
 }

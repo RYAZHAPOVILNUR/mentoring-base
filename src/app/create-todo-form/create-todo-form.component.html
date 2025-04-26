@@ -1,32 +1,3 @@
-<h2>Create Todo form</h2>
-
-<form class="form" [formGroup]="form">
-
-        <mat-form-field class="form-field">
-            <mat-label>Название задачи</mat-label>
-            <input matInput formControlName="title">
-            <mat-error>Некорректное название задачи</mat-error>
-        </mat-form-field>
-
-        <mat-form-field class="form-field">
-            <mat-label>Автор задачи</mat-label>
-            <input matInput formControlName="userId">
-            <mat-error>Некорректное значение</mat-error>
-        </mat-form-field>
-    
-        <mat-form-field class="form-field">
-            <mat-label>Задача завершена?</mat-label>
-            <mat-select formControlName="complited">
-                <mat-option value="да">Да</mat-option>
-                <mat-option value="нет">Нет</mat-option>
-            </mat-select>
-            <mat-error *ngIf="form.get('complited')?.hasError('invalidComplete')">Некорректное значение</mat-error>
-           
-        </mat-form-field>
-
-        <button class="butto" type="submit" (click)="submitForm()" mat-raised-button [disabled]="form.invalid">
-            Add Todo
-            <mat-icon>add</mat-icon>
-        </button>
-
-</form>
+<div class="container">
+    <button class="top-right-button" (click)="openDialog()"><mat-icon> add </mat-icon> Add Todo </button>
+</div>
