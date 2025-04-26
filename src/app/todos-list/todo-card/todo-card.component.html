@@ -1,0 +1,16 @@
+<mat-card appearance="outlined" class="card">
+  <mat-card-header>
+    <mat-card-subtitle>Text:</mat-card-subtitle>
+    <mat-card-title>{{todo.title}}</mat-card-title>
+    <mat-card-subtitle>Author:</mat-card-subtitle>
+    <mat-card-title>{{todo.userId}}</mat-card-title>
+    <mat-card-subtitle>Task solved</mat-card-subtitle>
+    <mat-card-title>{{todo.completed ? 'Yes' : 'No'}}</mat-card-title>
+  </mat-card-header>
+  <mat-card-actions align="end">
+    <div class="btn-container">
+      <button (click)="openDeleteDialog()" class="button"><mat-icon>delete</mat-icon></button>
+      <button (click)="openDialog()" class="button"><mat-icon>edit</mat-icon></button>
+    </div>
+  </mat-card-actions>
+</mat-card>
