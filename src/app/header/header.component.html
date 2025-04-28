@@ -1,0 +1,50 @@
+<div class="header">
+    <div class="header-container">
+        <div class="header-left">
+            <div class="header-logo">
+                <img src="/assets/Frame.svg" alt="Logo">
+            </div>
+            <nav class="header-nav">
+                 <button class="cart" routerLink="/">{{headerItem1}}</button>
+                <div class="header-nav-item">{{aboutCompany}}</div>
+                <div class="header-nav-item" *ngIf = 'isShowCatalog'>{{headerItem3}}</div>
+            </nav>
+            <button (click)="isShowCatalog = !isShowCatalog" class="cart">Hide/Show directory</button>
+            <button (click)="changeMenuText()" class="cart">Change text</button>
+        </div>
+        <button routerLink="/users" class="cart"> Users </button>
+        <button routerLink="/todos" class="cart"> Todos </button>
+        <div class="header-right">
+            <img src="/assets/Phone.svg" alt="">
+            <a class="phone-number" [href]="'tel:' + ( phoneNumber | phoneFormat)">{{ phoneNumber | phoneFormat }}</a>
+            <img class="heart" src="/assets/Heart.svg" alt="">
+            <button class="cart">
+                <img class="img-cart" src="/assets/cart.svg" alt="">
+                <span class="empty">Empty</span>
+            </button>
+
+            <div class="current-date">
+                {{ today | date: 'medium' }}
+            </div>
+
+        </div>
+    </div>
+</div>
+  
+<div class="header-2">
+    <div class="header-container-2">
+        <div class="header-left-2"> 
+            <nav class="header-nav-2"></nav>
+            <div class="header-nav-item" *ngFor="let item of menuItems">{{item}}</div>
+        </div>
+        <div class="header-right-2">
+            <form> 
+                <input class="search" type="search" placeholder="Search, for example Circle cleaning">
+            </form>
+            <div class="map">
+                <img src="/assets/map-pin.svg" alt="">
+                <button class="country" type="menu">Jeddah</button>
+            </div>
+        </div>
+    </div>
+</div>

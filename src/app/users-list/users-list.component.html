@@ -1,0 +1,7 @@
+<app-create-user-form (createUser)="createUser($event)"></app-create-user-form>
+
+<div class="list">
+   <div *ngFor="let item of usersService.users$ | async">
+      <app-user-card [user]="item" (deleteUser)="deleteUser($event)" (editUser)="editUser($event)"></app-user-card>
+   </div>
+</div>
