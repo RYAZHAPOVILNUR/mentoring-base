@@ -1,7 +1,18 @@
 import { Component, inject } from '@angular/core';
-import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import { 
+  FormControl, 
+  FormGroup, 
+  FormsModule, 
+  ReactiveFormsModule, 
+  Validators 
+} from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
-import { MAT_DIALOG_DATA, MatDialogClose, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
+import { 
+  MAT_DIALOG_DATA, 
+  MatDialogClose, 
+  MatDialogModule, 
+  MatDialogRef 
+} from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
@@ -11,23 +22,24 @@ import { MatSelectModule } from '@angular/material/select';
 @Component({
   selector: 'app-create-todo-dialog',
   standalone: true,
-  imports: [  ReactiveFormsModule, 
-              MatButtonModule, 
-              MatInputModule, 
-              MatFormFieldModule, 
-              MatIconModule,
-              MatDialogModule,
-              MatDialogClose, 
-              FormsModule,
-              MatSelectModule,
-            ],
+  imports: [
+    ReactiveFormsModule,
+    MatButtonModule,
+    MatInputModule,
+    MatFormFieldModule,
+    MatIconModule,
+    MatDialogModule,
+    MatDialogClose, 
+    FormsModule,
+    MatSelectModule,
+  ],
   templateUrl: './create-todo-dialog.component.html',
   styleUrl: './create-todo-dialog.component.scss'
 })
 
 export class CreateTodoDialogComponent {
 
- todo = {
+  todo = {
     title: '',
     userId: '',
     completed: '',

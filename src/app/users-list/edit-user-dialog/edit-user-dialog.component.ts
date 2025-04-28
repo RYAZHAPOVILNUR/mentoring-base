@@ -12,13 +12,14 @@ import { User } from "../../users.interface";
     templateUrl: './edit-user-dialog.component.html',
     styleUrl: './edit-user-dialog.component.scss',
     standalone: true,
-    imports: [ ReactiveFormsModule,  
-               MatFormFieldModule, 
-               MatInputModule, 
-               MatButtonModule,
-               MatIconModule,
-               MatDialogClose,
-             ],
+    imports: [ 
+        ReactiveFormsModule,  
+        MatFormFieldModule, 
+        MatInputModule, 
+        MatButtonModule,
+        MatIconModule,
+        MatDialogClose,
+    ],
 })
 
 export class EditUserDialogComponent { 

@@ -14,12 +14,13 @@ import { User } from "../users.interface";
     templateUrl: './create-user-form.component.html',
     styleUrl: './create-user-form.component.scss',
     standalone: true,
-    imports: [  ReactiveFormsModule, 
-                MatButtonModule, 
-                MatInputModule, 
-                MatFormFieldModule, 
-                MatIconModule,
-                MatDialogModule,
+    imports: [  
+        ReactiveFormsModule, 
+        MatButtonModule, 
+        MatInputModule, 
+        MatFormFieldModule, 
+        MatIconModule,
+        MatDialogModule,
     ]
 })
 

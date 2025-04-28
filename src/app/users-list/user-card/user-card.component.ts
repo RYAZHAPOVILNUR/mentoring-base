@@ -1,4 +1,11 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, inject, Input, Output } from "@angular/core";
+import { 
+    ChangeDetectionStrategy, 
+    Component, 
+    EventEmitter, 
+    inject, 
+    Input, 
+    Output 
+} from "@angular/core";
 import { User } from "../../users.interface"; 
 import { MatDialog } from '@angular/material/dialog';
 import { MatDialogModule } from '@angular/material/dialog';
@@ -6,19 +13,24 @@ import { EditUserDialogComponent } from "../edit-user-dialog/edit-user-dialog.co
 import { DeleteUserDialogComponent } from "../delete-user-dialog/delete-user-dialog.component";
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatIcon } from "@angular/material/icon";
-import {MatCardModule} from '@angular/material/card';
+import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from "@angular/material/button";
+import { CustomUpperCasePipe } from "../../pipes/custom-upper-case.pipe";
+
 
 @Component({
     selector: 'app-user-card',
     templateUrl: './user-card.component.html',
     styleUrl: './user-card.component.scss',
     standalone: true,
-    imports: [  MatDialogModule, 
-                MatSnackBarModule, 
-                MatIcon, 
-                MatCardModule, 
-                MatButtonModule ],
+    imports: [
+        MatDialogModule,
+        MatSnackBarModule,
+        MatIcon,
+        MatCardModule,
+        MatButtonModule,
+        CustomUpperCasePipe,
+    ],
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 
@@ -41,9 +53,9 @@ export class UserCardComponent {
         const dialogRef = this.dialog.open(DeleteUserDialogComponent, {
          width: '600px',
          data: {user: this.user}
-       })
+        })
    
-       dialogRef.afterClosed().subscribe((result: boolean | undefined) => {
+        dialogRef.afterClosed().subscribe((result: boolean | undefined) => {
             if (result) {
                 this.deleteUser.emit(this.user.id)
                 this.snackBar.open('User deleted', 'Ok', {

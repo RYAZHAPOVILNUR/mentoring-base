@@ -6,7 +6,7 @@ import { MatButtonModule } from '@angular/material/button';
 @Component({
   selector: 'app-delete-user-dialog',
   standalone: true,
-  imports: [MatDialogModule, MatButtonModule ],
+  imports: [ MatDialogModule, MatButtonModule ],
   templateUrl: './delete-user-dialog.component.html',
   styleUrl: './delete-user-dialog.component.scss'
 })

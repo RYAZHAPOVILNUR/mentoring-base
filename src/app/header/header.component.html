@@ -16,12 +16,17 @@
         <button routerLink="/todos" class="cart"> Todos </button>
         <div class="header-right">
             <img src="/assets/Phone.svg" alt="">
-            <a class="phone-number" href="tel: +79650842929">+966 (55) 084-29-29</a>
+            <a class="phone-number" [href]="'tel:' + ( phoneNumber | phoneFormat)">{{ phoneNumber | phoneFormat }}</a>
             <img class="heart" src="/assets/Heart.svg" alt="">
             <button class="cart">
                 <img class="img-cart" src="/assets/cart.svg" alt="">
                 <span class="empty">Empty</span>
             </button>
+
+            <div class="current-date">
+                {{ today | date: 'medium' }}
+            </div>
+
         </div>
     </div>
 </div>

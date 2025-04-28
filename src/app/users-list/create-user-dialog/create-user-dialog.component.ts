@@ -1,7 +1,18 @@
 import { Component, inject } from '@angular/core';
-import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import {
+  FormControl, 
+  FormGroup, 
+  FormsModule, 
+  ReactiveFormsModule, 
+  Validators 
+} from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
-import { MAT_DIALOG_DATA, MatDialogClose, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
+import { 
+  MAT_DIALOG_DATA, 
+  MatDialogClose, 
+  MatDialogModule, 
+  MatDialogRef 
+} from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
@@ -13,15 +24,16 @@ import { User } from '../../users.interface';
 @Component({
   selector: 'app-create-user-dialog',
   standalone: true,
-  imports: [  ReactiveFormsModule, 
-              MatButtonModule, 
-              MatInputModule, 
-              MatFormFieldModule, 
-              MatIconModule,
-              MatDialogModule,
-              MatDialogClose, 
-              FormsModule,
-            ],
+  imports: [  
+    ReactiveFormsModule, 
+    MatButtonModule, 
+    MatInputModule, 
+    MatFormFieldModule, 
+    MatIconModule,
+    MatDialogModule,
+    MatDialogClose, 
+    FormsModule,
+  ],
   templateUrl: './create-user-dialog.component.html',
   styleUrl: './create-user-dialog.component.scss'
 })

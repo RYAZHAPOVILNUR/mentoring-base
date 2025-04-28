@@ -1,4 +1,10 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, inject, Input, Output } from "@angular/core";
+import { 
+    ChangeDetectionStrategy,
+    Component, EventEmitter, 
+    inject, 
+    Input, 
+    Output 
+} from "@angular/core";
 import { Todo } from "../../todos.interface";
 import { MatIcon } from "@angular/material/icon";
 import { MatCardModule } from "@angular/material/card";
@@ -7,13 +13,19 @@ import { MatDialog } from "@angular/material/dialog";
 import { MatSnackBar } from "@angular/material/snack-bar";
 import { DeleteTodoDialogComponent } from "../delete-todo-dialog/delete-todo-dialog.component";
 import { EditTodoDialogComponent } from "../edit-todo-dialog/edit-todo-dialog.component";
+import { TruncatePipe } from "../../pipes/truncate.pipe";
 
 @Component({
     selector: 'app-todo-card',
     templateUrl: './todo-card.component.html',
     styleUrl: './todo-card.component.scss',
     standalone: true,
-    imports: [ MatIcon, MatCardModule, MatButtonModule ],
+    imports: [
+        MatIcon, 
+        MatCardModule, 
+        MatButtonModule, 
+        TruncatePipe
+    ],
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 

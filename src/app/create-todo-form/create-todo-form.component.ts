@@ -1,8 +1,16 @@
-import { Component, EventEmitter, inject, Input, Output } from "@angular/core";
-import { AbstractControl, 
-         ReactiveFormsModule, 
-         ValidatorFn,  
-         ValidationErrors } from "@angular/forms";
+import { 
+    Component, 
+    EventEmitter, 
+    inject, 
+    Input, 
+    Output 
+} from "@angular/core";
+import { 
+    AbstractControl, 
+    ReactiveFormsModule, 
+    ValidatorFn,  
+    ValidationErrors 
+} from "@angular/forms";
 import { MatButtonModule } from "@angular/material/button";
 import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatInputModule } from "@angular/material/input";
@@ -29,13 +37,14 @@ export function completeValidator(): ValidatorFn {
     templateUrl: "./create-todo-form.component.html",
     styleUrls: ['./create-todo-form.component.scss'],
     standalone: true,
-    imports: [  ReactiveFormsModule, 
-                MatButtonModule, 
-                MatInputModule, 
-                MatFormFieldModule, 
-                MatIconModule, 
-                MatSelectModule,
-            ],
+    imports: [  
+        ReactiveFormsModule, 
+        MatButtonModule, 
+        MatInputModule, 
+        MatFormFieldModule, 
+        MatIconModule, 
+        MatSelectModule,
+    ],
 })
 
 export class CreateTodoFormService {

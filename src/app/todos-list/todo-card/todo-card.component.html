@@ -1,11 +1,11 @@
 <mat-card appearance="outlined" class="card">
   <mat-card-header>
     <mat-card-subtitle>Text:</mat-card-subtitle>
-    <mat-card-title>{{todo.title}}</mat-card-title>
+    <mat-card-title>{{ todo.title | truncate }}</mat-card-title>
     <mat-card-subtitle>Author:</mat-card-subtitle>
-    <mat-card-title>{{todo.userId}}</mat-card-title>
+    <mat-card-title>{{ todo.userId }}</mat-card-title>
     <mat-card-subtitle>Task solved</mat-card-subtitle>
-    <mat-card-title>{{todo.completed ? 'Yes' : 'No'}}</mat-card-title>
+    <mat-card-title>{{ todo.completed ? 'Yes' : 'No' }}</mat-card-title>
   </mat-card-header>
   <mat-card-actions align="end">
     <div class="btn-container">

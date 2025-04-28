@@ -11,7 +11,12 @@ import { Todo } from "../todos.interface";
     templateUrl: './todos-list.component.html',
     styleUrl: './todos-list.component.scss',
     standalone: true,
-    imports: [NgFor, TodoCardComponent, AsyncPipe, CreateTodoFormService],
+    imports: [
+        NgFor, 
+        TodoCardComponent, 
+        AsyncPipe, 
+        CreateTodoFormService
+    ],
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 
@@ -31,8 +36,8 @@ export class TodosListComponent {
     };
 
     public editTodo(user: Todo): void {
-            this.todosService.editTodo(user)   
-        }
+        this.todosService.editTodo(user)   
+    }
 
     public createTodo(formData: Todo): void {
         this.todosService.createTodo({
@@ -43,4 +48,4 @@ export class TodosListComponent {
         })
     };
 
-}        
+} 

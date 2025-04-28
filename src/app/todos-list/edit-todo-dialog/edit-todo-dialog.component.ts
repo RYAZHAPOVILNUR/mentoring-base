@@ -9,23 +9,25 @@ import { Todo } from '../../todos.interface';
 import { MatSelectModule } from '@angular/material/select';
 
 @Component({
-  selector: 'app-edit-todo-dialog',
-  standalone: true,
-  imports: [  ReactiveFormsModule,  
-              MatFormFieldModule, 
-              MatInputModule,
-              MatButtonModule,
-              MatIconModule,
-              MatDialogClose,
-              MatDialogModule,
-              MatSelectModule
-            ],
-  templateUrl: './edit-todo-dialog.component.html',
-  styleUrl: './edit-todo-dialog.component.scss'
+    selector: 'app-edit-todo-dialog',
+    standalone: true,
+    imports: [  
+        ReactiveFormsModule,  
+        MatFormFieldModule, 
+        MatInputModule,
+        MatButtonModule,
+        MatIconModule,
+        MatDialogClose,
+        MatDialogModule,
+        MatSelectModule
+    ],
+    templateUrl: './edit-todo-dialog.component.html',
+    styleUrl: './edit-todo-dialog.component.scss'
 })
+
 export class EditTodoDialogComponent {
 
-readonly data = inject<{ user: Todo }>(MAT_DIALOG_DATA);
+    readonly data = inject<{ user: Todo }>(MAT_DIALOG_DATA);
 
     public form = new FormGroup({
         title: new FormControl(this.data.user.title),       
