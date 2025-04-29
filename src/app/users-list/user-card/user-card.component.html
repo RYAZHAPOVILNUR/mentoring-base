@@ -1,0 +1,11 @@
+<div>
+<span class="info">Имя сотрудника:</span>
+<p class="info-filler">{{ user.name }}</p>
+<span class="info">Email-адрес:</span>
+<p class="info-filler">{{ user.email }}</p>
+<span class="info">Ссылка на портфолио:</span>
+<p class="info-filler">{{ user.website }}</p>
+<span class="info">Дочерняя компания:</span>
+<p class="info-filler">{{ user.company.name }}</p>
+<button class="delete-btn" (click)="onDeleteUser(user.id)">Удалить юзера</button>
+</div>

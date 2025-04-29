@@ -1,0 +1,7 @@
+<router-outlet></router-outlet>
+<div class="content">КОМПОНЕТ СПИСКА ЮЗЕРОВ</div>
+<div class="users-wrapper">
+  <div class="users-wrapper-cards" *ngFor="let user of users">
+    <app-user-card [user]="user" (deleteUser)="deleteUser($event)"></app-user-card>
+  </div>
+</div>
