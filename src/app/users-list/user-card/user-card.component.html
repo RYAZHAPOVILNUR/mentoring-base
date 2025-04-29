@@ -1,13 +1,13 @@
 <mat-card appearance="outlined" class="card">
   <mat-card-header>
     <mat-card-subtitle>Name:</mat-card-subtitle>
-    <mat-card-title>{{ user.name | customUpperCasePipe }}</mat-card-title>
+    <mat-card-title red>{{ user.name | customUpperCasePipe }}</mat-card-title>
     <mat-card-subtitle>Email:</mat-card-subtitle>
-    <mat-card-title>{{ user.email | customUpperCasePipe }}</mat-card-title>
+    <mat-card-title red>{{ user.email | customUpperCasePipe }}</mat-card-title>
     <mat-card-subtitle>Website:</mat-card-subtitle>
-    <mat-card-title>{{ user.website | customUpperCasePipe }}</mat-card-title>
+    <mat-card-title red>{{ user.website | customUpperCasePipe }}</mat-card-title>
     <mat-card-subtitle>Company:</mat-card-subtitle>
-    <mat-card-title>{{user.company.name | customUpperCasePipe }}</mat-card-title>
+    <mat-card-title red>{{user.company.name | customUpperCasePipe }}</mat-card-title>
   </mat-card-header>
   <mat-card-actions align="end">
     <div class="btn-container">

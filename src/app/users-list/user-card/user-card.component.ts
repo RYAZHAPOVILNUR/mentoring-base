@@ -16,6 +16,7 @@ import { MatIcon } from "@angular/material/icon";
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from "@angular/material/button";
 import { CustomUpperCasePipe } from "../../pipes/custom-upper-case.pipe";
+import { RedDirective } from "../../directives/red.directive";
 
 
 @Component({
@@ -30,6 +31,7 @@ import { CustomUpperCasePipe } from "../../pipes/custom-upper-case.pipe";
         MatCardModule,
         MatButtonModule,
         CustomUpperCasePipe,
+        RedDirective,
     ],
     changeDetection: ChangeDetectionStrategy.OnPush,
 })

@@ -25,7 +25,9 @@
         <mat-error>Incorrect value</mat-error>
     </mat-form-field>
 
-    <button type="submit" matIconSuffix mat-raised-button [disabled]="form.invalid" [mat-dialog-close]="userWithUpdatedFields" class="button">
+    <button type="submit" matIconSuffix mat-raised-button [disabled]="form.invalid" 
+        [mat-dialog-close]="userWithUpdatedFields" class="button" 
+        matTooltip="Edit user data">
         Edit User
         <mat-icon>add</mat-icon>
     </button>

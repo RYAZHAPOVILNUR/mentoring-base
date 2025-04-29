@@ -2,6 +2,7 @@ import { Component } from "@angular/core";
 import { CommonModule, NgFor, NgIf } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { PhoneFormatPipe } from "../pipes/phone-format.pipe";
+import { RedDirective } from "../directives/red.directive";
 
 
 const menuItems = ['Catalog', 'Building materials', 'Tools', 'Electrics', 'Interior & clothing']
@@ -24,7 +25,14 @@ const aboutCompany = getMenuItem('About the company');
     templateUrl: './header.component.html',
     styleUrl: './header.component.scss',
     standalone: true,
-    imports: [NgIf, NgFor, RouterLink, CommonModule, PhoneFormatPipe],
+    imports: [
+      NgIf, 
+      NgFor, 
+      RouterLink, 
+      CommonModule, 
+      PhoneFormatPipe, 
+      RedDirective,
+    ],
 })
    
 export class HeaderComponent {

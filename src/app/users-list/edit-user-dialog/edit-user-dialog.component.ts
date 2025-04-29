@@ -6,6 +6,7 @@ import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatIconModule } from "@angular/material/icon";
 import { MatInputModule } from "@angular/material/input";
 import { User } from "../../users.interface";
+import { MatTooltipModule } from  '@angular/material/tooltip';
 
 @Component({
     selector: 'app-edit-user-dialog',
@@ -19,6 +20,7 @@ import { User } from "../../users.interface";
         MatButtonModule,
         MatIconModule,
         MatDialogClose,
+        MatTooltipModule
     ],
 })
 
