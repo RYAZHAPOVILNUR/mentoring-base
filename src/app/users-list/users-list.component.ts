@@ -4,6 +4,7 @@ import {NgForOf} from "@angular/common";
 import {RouterOutlet} from "@angular/router";
 import {UsersApiService} from "../users-api.service";
 import {UserCardComponent} from "./user-card/user-card.component";
+import {TodosComponent} from "../todos/todos.component";
 
 export interface User{
   id: number,
@@ -34,16 +35,18 @@ export interface User{
   imports: [
     NgForOf,
     RouterOutlet,
-    UserCardComponent
+    UserCardComponent,
+    TodosComponent
   ],
   selector: 'app-users-list',
   standalone: true,
   styleUrl: "./users-list.component.scss",
   templateUrl: './users-list.component.html'
 })
+
 export class UsersListComponent{
   readonly usersApiService = inject(UsersApiService);
-  users:any = [];
+  users: User [] = [];
 
 
   constructor() {
@@ -57,8 +60,13 @@ export class UsersListComponent{
 
   deleteUser (id:number) {
     this.users = this.users.filter(
-      // @ts-ignore
-      item => item.id !== id
+      item => {
+        if (id === item.id){
+          return false
+        } else {
+          return true;
+        }
+      }
     )
   }
 }

@@ -1,0 +1,20 @@
+.content{
+  display: flex;
+  justify-content: center
+}
+
+.todos-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  width: 1320px;
+  margin: 0 auto;
+  &-cards{
+    width: 250px;
+    height: 300px;
+    padding: 20px;
+    box-shadow: 0px 20px 50px 0px #12112714;
+  }
+}
+
+

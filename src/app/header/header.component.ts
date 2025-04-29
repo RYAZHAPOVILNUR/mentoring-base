@@ -63,6 +63,8 @@ export class AppHeaderComponent {
 
   readonly headerItem4 = 'Пользователи';
 
+  readonly headerItem5 = 'Задачи';
+
   readonly newString = newString;
 
   protected readonly newPages = newPages;
