@@ -6,8 +6,13 @@
             </div>
             <nav class="header-nav">
                  <button class="cart" routerLink="/">{{headerItem1}}</button>
-                <div class="header-nav-item">{{aboutCompany}}</div>
-                <div class="header-nav-item" *ngIf = 'isShowCatalog'>{{headerItem3}}</div>
+                 <button routerLink="/admin" class="cart"> Admin </button>
+                 <div>
+                    <button (click)="openDialog()" class="btn-admin">Enter</button>
+                    <button (click)="logout()" class="btn-admin">Exit</button>
+                </div>
+                <!-- <div class="header-nav-item">{{aboutCompany}}</div> -->
+                <!-- <div class="header-nav-item" *ngIf = 'isShowCatalog'>{{headerItem3}}</div> -->
             </nav>
             <button (click)="isShowCatalog = !isShowCatalog" class="cart">Hide/Show directory</button>
             <button (click)="changeMenuText()" class="cart">Change text</button>
