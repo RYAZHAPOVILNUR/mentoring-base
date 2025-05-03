@@ -18,7 +18,7 @@ export class TodoCardComponent {
     this.deleteTodo.emit(id)
   }
 
-  getStatusText(completed: boolean): string{ // мы создали метод класса, в параметре указали имя переменной и тип данных
+  getStatusText(completed: boolean): string{
     return completed
       ? ' Выполнена'
       : 'Не выполнена'

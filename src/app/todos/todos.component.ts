@@ -1,9 +1,10 @@
 import {Component, inject, Input} from "@angular/core";
-import {NgForOf} from "@angular/common";
+import {AsyncPipe, NgForOf} from "@angular/common";
 import {RouterOutlet} from "@angular/router";
 import {UserCardComponent} from "../users-list/user-card/user-card.component";
 import {TodosApiService} from "../todos-api.service";
 import {TodoCardComponent} from "./todo-card/todo-card.component";
+import {TodosService} from "../todos.service";
 
 export interface Todo {
   userId: number,
@@ -18,37 +19,29 @@ export interface Todo {
     NgForOf,
     RouterOutlet,
     UserCardComponent,
-    TodoCardComponent
+    TodoCardComponent,
+    AsyncPipe
   ],
   selector: 'app-todos-list',
   standalone: true,
   styleUrl: "todos.component.scss",
   templateUrl: 'todos.component.html'
-}) // тут мы создали компонент и подключили его составные части?
+})
 
 export class TodosComponent{
   readonly todosApiService = inject(TodosApiService);
-  todos: Todo [] = []; // вот тут не понятно
+  readonly todosService = inject(TodosService);
 
   constructor(){
     this.todosApiService.getTodos().subscribe(
       (response:any) => {
-        this.todos = response;
-        console.log('TODOS', this.todos)
+        this.todosService.setTodos(response);
       }
     )
   }
 
-  deleteTodo(id:any) { //почему указали тип any, а не число?
-    this.todos = this.todos.filter(
-      todo => {
-        if (id === todo.id){
-          return false;
-        } else {
-          return true;
-        }
-      }
-    )
+  deleteTodo(id:number) {
+    this.todosService.deleteTodo(id);
   }
 }
 

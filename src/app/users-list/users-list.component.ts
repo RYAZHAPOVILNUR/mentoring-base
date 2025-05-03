@@ -1,10 +1,11 @@
-import {Component, inject} from "@angular/core";
+import {ChangeDetectionStrategy, Component, inject} from "@angular/core";
 import {HttpClient} from "@angular/common/http";
-import {NgForOf} from "@angular/common";
+import {AsyncPipe, NgForOf} from "@angular/common";
 import {RouterOutlet} from "@angular/router";
 import {UsersApiService} from "../users-api.service";
 import {UserCardComponent} from "./user-card/user-card.component";
 import {TodosComponent} from "../todos/todos.component";
+import {UsersService} from "../users.service";
 
 export interface User{
   id: number,
@@ -36,37 +37,30 @@ export interface User{
     NgForOf,
     RouterOutlet,
     UserCardComponent,
-    TodosComponent
+    TodosComponent,
+    AsyncPipe
   ],
   selector: 'app-users-list',
   standalone: true,
   styleUrl: "./users-list.component.scss",
-  templateUrl: './users-list.component.html'
+  templateUrl: './users-list.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 
-export class UsersListComponent{
+export class UsersListComponent {
   readonly usersApiService = inject(UsersApiService);
-  users: User [] = [];
-
+  readonly usersService = inject(UsersService);
 
   constructor() {
     this.usersApiService.getUsers().subscribe(
-      (response:any) => {
-        this.users = response;
-        console.log('USERS: ', this.users);
+      (response: any) => {
+        this.usersService.setUsers(response);
       }
     )
   }
 
-  deleteUser (id:number) {
-    this.users = this.users.filter(
-      item => {
-        if (id === item.id){
-          return false
-        } else {
-          return true;
-        }
-      }
-    )
+
+  deleteUser(id: number) {
+    this.usersService.deleteUser(id);
   }
 }
