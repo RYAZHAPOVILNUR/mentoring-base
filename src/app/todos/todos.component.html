@@ -1,0 +1,6 @@
+<div class="content"><b>Компонет Списка Задач</b></div>
+<div class="todos-wrapper">
+  <div class="todos-wrapper-cards" *ngFor="let todo of todosService.todosSubject  | async">
+    <todo-card [todo]="todo" (deleteTodo)="deleteTodo($event)"></todo-card>
+  </div>
+</div>
