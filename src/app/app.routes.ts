@@ -16,6 +16,4 @@ export const routes: Routes = [
 
     { path: 'admin', component: AdminComponent, canActivate: [authGuard] },
 
-    // { path: '', redirectTo: '/', pathMatch: 'full' }
-
 ];

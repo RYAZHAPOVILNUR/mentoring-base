@@ -39,16 +39,10 @@ import { MatSelectModule } from '@angular/material/select';
 
 export class CreateTodoDialogComponent {
 
-  todo = {
-    title: '',
-    userId: '',
-    completed: '',
-  };
+  private dialogRef = inject(MatDialogRef<CreateTodoDialogComponent>);
 
-  constructor(private dialogRef: MatDialogRef<CreateTodoDialogComponent>) {}
-
-  save() {
-    this.dialogRef.close(this.todo);
+  save(formValue: Todo) {
+    this.dialogRef.close(formValue);
   }
 
   readonly data = inject<Todo>(MAT_DIALOG_DATA);

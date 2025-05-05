@@ -18,9 +18,6 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { User } from '../../users.interface';
 
-
-
-
 @Component({
   selector: 'app-create-user-dialog',
   standalone: true,
@@ -40,19 +37,19 @@ import { User } from '../../users.interface';
 
 export class CreateUserDialogComponent {
 
-  user = {
-    name: '',
-    email: '',
-    website: '',
-    company: {
-      name: '',
-    }
-  };
+  // user = {
+  //   name: '',
+  //   email: '',
+  //   website: '',
+  //   company: {
+  //     name: '',
+  //   }
+  // };
 
-  constructor(private dialogRef: MatDialogRef<CreateUserDialogComponent>) {}
+  constructor(private dialogRef: MatDialogRef<CreateUserDialogComponent>) { }
 
-  save() {
-    this.dialogRef.close(this.user);
+  save(formValue: User) {
+    this.dialogRef.close(formValue);
   }
 
   readonly data = inject<User>(MAT_DIALOG_DATA);
@@ -67,10 +64,7 @@ export class CreateUserDialogComponent {
   })
 
   get userWithUpdateFields() {
-    return  {
-      ...this.form.value,
-      id: this.data.id,
-    }
+    return  {...this.form.value, id: this.data.id }
   }
 
 }

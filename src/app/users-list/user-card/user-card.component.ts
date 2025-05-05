@@ -73,9 +73,11 @@ export class UserCardComponent {
     }
 
     openDialog(): void {
-        const dialogRef = this.dialog.open(EditUserDialogComponent, {
-            data: { user: this.user }
-        })
+        const dialogRef = this.dialog.open<EditUserDialogComponent, { user: User }, User>(
+            EditUserDialogComponent, {
+                data: { user: this.user }
+            }
+        );
     
         dialogRef.afterClosed().subscribe((editResult) => {
             if (editResult) {

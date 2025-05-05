@@ -13,7 +13,7 @@ export interface IUser {
 
 export class UserService {
 
-  private readonly userSubject$ = new BehaviorSubject<IUser | null>(null);
+  private readonly userSubject$: BehaviorSubject<IUser | null> = new BehaviorSubject<IUser | null>(null);
   public readonly user$ = this.userSubject$.asObservable();
 
   private user: IUser = {

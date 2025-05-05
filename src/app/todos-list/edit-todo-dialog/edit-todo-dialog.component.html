@@ -1,17 +1,14 @@
 <form class="form" [formGroup]="form">
-
     <mat-form-field class="form-field">
         <mat-label>Enter title</mat-label>
         <input matInput formControlName="title">
         <mat-error>Incorrect value</mat-error>
     </mat-form-field>
-
     <mat-form-field class="form-field">
         <mat-label>Enter author</mat-label>
         <input matInput formControlName="userId">
         <mat-error>Incorrect value</mat-error>
     </mat-form-field>
-
     <mat-form-field class="form-field">
         <mat-label>Task solved?</mat-label>
         <mat-select formControlName="completed">
@@ -20,9 +17,7 @@
         </mat-select>
         <mat-error *ngIf="form.get('completed')?.hasError('invalidComplete')">Incorrect value</mat-error>  
     </mat-form-field>
-
-    <button class="button" type="submit" [disabled]="form.invalid" [mat-dialog-close]="todoWithUpdatedFields">
-        Edit
-        <mat-icon>edit</mat-icon>
-    </button>   
+    <button class="button" type="submit" [disabled]="form.invalid"
+        [mat-dialog-close]="todoWithUpdatedFields">Edit<mat-icon>edit</mat-icon>
+    </button>      
 </form>
