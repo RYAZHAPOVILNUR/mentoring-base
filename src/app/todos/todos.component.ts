@@ -34,7 +34,7 @@ export class TodosComponent{
 
   constructor(){
     this.todosApiService.getTodos().subscribe(
-      (response:any) => {
+      (response:Todo[]) => {
         this.todosService.setTodos(response);
       }
     )

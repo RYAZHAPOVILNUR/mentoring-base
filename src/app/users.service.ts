@@ -14,7 +14,7 @@ export class UsersService{
   editUser(editedUser: User) {
     this.usersSubject.next(
       this.usersSubject.value.map(
-        user => {
+        (user:User):User => {
           if (user.id === editedUser.id) {
             return editedUser;
           } else {
@@ -34,7 +34,7 @@ export class UsersService{
   deleteUser(id: number) {
     this.usersSubject.next(
       this.usersSubject.value.filter(
-        item => {
+        (item:User):boolean => {
           if (id === item.id) {
             return false
           } else {
