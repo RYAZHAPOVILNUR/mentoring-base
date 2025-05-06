@@ -1,17 +1,17 @@
 import { createSelector } from "@ngrx/store";
 import { User } from "../../users.interface";
 
-interface UserState {
+interface UsersState {
     users: User[];
 }
 
 interface AppState {
-    users: UserState;
+    users: UsersState;
 }
 
 export const selectUsersfeature = (state: AppState) => state.users;
 
 export const selectUsers = createSelector(
     selectUsersfeature,
-    (state: UserState) => state.users
+    (state: UsersState) => state.users
 );

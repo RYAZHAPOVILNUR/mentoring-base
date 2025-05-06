@@ -21,8 +21,15 @@
     </mat-form-field>
     <mat-dialog-actions>
         <button class="button" mat-button mat-dialog-close>Cancel<mat-icon> cancel </mat-icon></button>
-        <button class="button" type="submit" matIconSuffix mat-raised-button [disabled]="form.invalid" 
-            [mat-dialog-close]="todoWithUpdateFields">Add<mat-icon>add</mat-icon>
+        <button 
+            class="button" 
+            type="submit" 
+            matIconSuffix 
+            mat-raised-button 
+            [disabled]="form.invalid" 
+            [mat-dialog-close]="todoWithUpdateFields">
+            Add
+            <mat-icon>add</mat-icon>
         </button>   
     </mat-dialog-actions>
 </form>

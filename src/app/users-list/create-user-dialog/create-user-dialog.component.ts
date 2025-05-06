@@ -37,15 +37,6 @@ import { User } from '../../users.interface';
 
 export class CreateUserDialogComponent {
 
-  // user = {
-  //   name: '',
-  //   email: '',
-  //   website: '',
-  //   company: {
-  //     name: '',
-  //   }
-  // };
-
   constructor(private dialogRef: MatDialogRef<CreateUserDialogComponent>) { }
 
   save(formValue: User) {

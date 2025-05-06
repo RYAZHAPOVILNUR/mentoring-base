@@ -3,28 +3,35 @@ import { TodosActions } from "./todo.actions";
 import { Todo } from "../../todos.interface";
 
 
-const initialState: { todos: Todo[] } = {
+// const initialState: { todos: Todo[] } = {
+//     todos: [],
+// };
+
+export interface TodosState {
+    todos: Todo[];
+}
+
+const initialState: TodosState = {
     todos: [],
-};
+}
 
 export const todoReduser = createReducer(
     initialState,
-    on(TodosActions.set, (state, payload) => ({
+    on(TodosActions.set, (state, { todos }) => ({
         ...state,
-        todos: payload.todos,
+        todos,
     })),
-    on(TodosActions.edit, (state, payload) => ({
+    on(TodosActions.edit, (state, { todo }) => ({
         ...state,
-        todos: state.todos.map((todo) => 
-            todo.id === payload.todo.id ? payload.todo : todo
-        ),
+        todos: state.todos.map((t) => 
+           (t.id === todo.id ? todo : t)),
     })),
-    on(TodosActions.create, (state, payload) => ({
+    on(TodosActions.create, (state, { todo }) => ({
         ...state,
-        todos: [...state.todos, payload.todo],
+        todos: [...state.todos, todo],
     })),
-    on(TodosActions.delete, (state, payload) => ({
+    on(TodosActions.delete, (state, { id }) => ({
         ...state,
-        todos: state.todos.filter((todo) => todo.id !== payload.id),
+        todos: state.todos.filter((t) => t.id !== id),
     }))
 );

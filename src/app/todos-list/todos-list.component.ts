@@ -28,7 +28,7 @@ export class TodosListComponent {
     readonly todosApiService = inject(TodosApiService)
     private readonly store = inject(Store);
     public readonly todos$ = this.store.select(selectTodos).pipe(
-        map((todos) => todos.slice(0, 10))
+        map((todos) => todos)
     );
 
     constructor() {  

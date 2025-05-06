@@ -8,6 +8,7 @@ import { provideStore } from '@ngrx/store';
 import { userReducer } from './users-list/store/users.reducer';
 import { provideStoreDevtools } from '@ngrx/store-devtools';
 import { todoReduser } from './todos-list/store/todos.reduser';
+import { provideEffects } from '@ngrx/effects';
 
 export const appConfig: ApplicationConfig = {
 
@@ -17,10 +18,11 @@ export const appConfig: ApplicationConfig = {
     provideAnimations(),
     provideAnimationsAsync(),
     provideStore({
-      users: userReducer,
-      todos: todoReduser,
+        users: userReducer,
+        todos: todoReduser,
     }),
-    provideStoreDevtools({ maxAge: 25, logOnly: !isDevMode() })
-  ],
+    provideStoreDevtools({ maxAge: 25, logOnly: !isDevMode() }),
+    provideEffects()
+],
 
 }

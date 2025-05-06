@@ -2,28 +2,35 @@ import { createReducer, on } from "@ngrx/store";
 import { UsersAction } from "./user.action";
 import { User } from "../../users.interface";
 
-const initialState: { users: User[] } = {
+// const initialState: { users: User[] } = {
+//     users: [],
+// };
+
+export interface UsersState {
+    users: User[];
+  }
+  
+  const initialState: UsersState = {
     users: [],
-};
+  };
 
 export const userReducer = createReducer(
     initialState,
-    on(UsersAction.set, (state, payload) => ({
+    on(UsersAction.set, (state, { users }) => ({
         ...state,
-        users: payload.users, 
+        users, 
     })),
-    on(UsersAction.edit, (state, payload) => ({
+    on(UsersAction.edit, (state, { user }) => ({
         ...state,
-        users: state.users.map((user) =>
-            user.id === payload.user.id ? payload.user : user
-        ),
+        users: state.users.map((u) =>
+            (u.id === user.id ? user : u)),
     })),
-    on(UsersAction.create, (state, payload) => ({
+    on(UsersAction.create, (state, { user }) => ({
         ...state,
-        users: [...state.users, payload.user],
+        users: [...state.users, user],
     })),
-    on(UsersAction.delete, (state, payload) => ({
+    on(UsersAction.delete, (state, { id }) => ({
         ...state,
-        users: state.users.filter((user) => user.id !== payload.id),
+        users: state.users.filter((u) => u.id !== id),
     }))
 );
