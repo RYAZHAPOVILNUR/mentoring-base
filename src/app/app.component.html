@@ -8,8 +8,10 @@
         <nav class="header-nav">
           <a href="#" class="header-nav-item">{{headerItem1}}</a>
           <a href="#" class="header-nav-item">{{headerItem2}}</a>
-          <a href="#" class="header-nav-item">{{headerItem3}}</a>
+          <a href="#" class="header-nav-item" *ngIf="isShowCatalog">{{headerItem3}}</a>
         </nav>
+        <button (click)="isShowCatalog = !isShowCatalog">Скрыть/Показать каталог</button>
+        <button (click)="changeMenuText()">Изменить текст</button>
       </div>
       <div class="header-right">
         <a href="tel:+74950842929" class="header-nav-item">
@@ -34,11 +36,7 @@
         <button class="bar-left-item">
           <img src="/assets/light.svg" alt="light-icon"/>
         </button>
-        <button class="bar-left-item">{{header2Item1}}</button>
-        <button class="bar-left-item">{{header2Item2}}</button>
-        <button class="bar-left-item">{{header2Item3}}</button>
-        <button class="bar-left-item">{{header2Item4}}</button>
-        <button class="bar-left-item">{{header2Item5}}</button>
+        <button class="bar-left-item" *ngFor="let item of menuItems">{{item}}</button>
       </div>
 
       <div class="top-bar-right">
@@ -56,7 +54,8 @@
       </div>
     </div>
   </div>
-  <div>
+  <button (click)="isShowImg = !isShowImg">Скрыть/показать изображение</button>
+  <div *ngIf="isShowImg">
     <img src="assets/rectangle.png" alt="picture" class="background-image">
   </div>
 </div>
@@ -80,11 +79,7 @@
 
   <div class="item-cards">
     <div class="item-cards__pagination">
-      <button class="item-cards__pagination-button active-button">1</button>
-      <button class="item-cards__pagination-button">2</button>
-      <button class="item-cards__pagination-button">3</button>
-      <button class="item-cards__pagination-button">4</button>
-      <button class="item-cards__pagination-button">5</button>
+      <button class="item-cards__pagination-button active-button" *ngFor="let item of newPages">{{item}}</button>
     </div>
       <div class="item-cards__grid">
         <div class="item-cards__grid-left">
