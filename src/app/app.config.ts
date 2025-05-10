@@ -18,11 +18,11 @@ export const appConfig: ApplicationConfig = {
     provideAnimations(),
     provideAnimationsAsync(),
     provideStore({
-        users: userReducer,
-        todos: todoReduser,
+      users: userReducer,
+      todos: todoReduser,
     }),
     provideStoreDevtools({ maxAge: 25, logOnly: !isDevMode() }),
     provideEffects()
-],
+  ],
 
 }

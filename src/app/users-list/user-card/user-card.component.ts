@@ -18,7 +18,6 @@ import { MatButtonModule } from "@angular/material/button";
 import { CustomUpperCasePipe } from "../../pipes/custom-upper-case.pipe";
 import { RedDirective } from "../../directives/red.directive";
 
-
 @Component({
     selector: 'app-user-card',
     templateUrl: './user-card.component.html',

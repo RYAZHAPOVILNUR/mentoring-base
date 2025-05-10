@@ -23,12 +23,12 @@ export class UserService {
   }
   
   logIsAdmin(): void {
-    this.userSubject$.next({...this.user, isAdmin: true})
+    this.userSubject$.next({ ...this.user, isAdmin: true })
     console.log('Вошли как админ', this.userSubject$.value)
   }
 
   logIsUser(): void {
-    this.userSubject$.next({...this.user, isAdmin: false})
+    this.userSubject$.next({ ...this.user, isAdmin: false })
     console.log('Вошли как юзер', this.userSubject$.value)
   }
 

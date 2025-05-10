@@ -8,7 +8,6 @@ import { MatDialog, MatDialogModule } from "@angular/material/dialog";
 import { CreateUserDialogComponent } from "../users-list/create-user-dialog/create-user-dialog.component";
 import { User } from "../users.interface";
 
-
 @Component({
     selector: 'app-create-user-form',
     templateUrl: './create-user-form.component.html',

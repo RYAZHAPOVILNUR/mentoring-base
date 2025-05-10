@@ -20,8 +20,6 @@ import { MatDialog } from "@angular/material/dialog";
 import { CreateTodoDialogComponent } from "../todos-list/create-todo-dialog/create-todo-dialog.component";
 import { Todo } from "../todos.interface";
 
-
-
 export function completeValidator(): ValidatorFn {
     return (control: AbstractControl): ValidationErrors | null => {
         const value = control.value?.trim().toLowerCase();
