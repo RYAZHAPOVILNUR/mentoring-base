@@ -6,6 +6,7 @@ import {TodosApiService} from "../todos-api.service";
 import {TodoCardComponent} from "./todo-card/todo-card.component";
 import {TodosService} from "../todos.service";
 import {createTodoFormComponent} from "../create-todo-form/create-todo-form.component";
+import {MatSlideToggleModule} from "@angular/material/slide-toggle";
 
 export interface Todo {
   userId: number,
@@ -22,7 +23,8 @@ export interface Todo {
     UserCardComponent,
     TodoCardComponent,
     AsyncPipe,
-    createTodoFormComponent
+    createTodoFormComponent,
+    MatSlideToggleModule,
   ],
   selector: 'app-todos-list',
   standalone: true,

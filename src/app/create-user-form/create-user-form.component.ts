@@ -1,9 +1,10 @@
 import {Component, EventEmitter, Output} from "@angular/core";
 import {FormControl, FormGroup, ReactiveFormsModule, Validators} from "@angular/forms";
 import {CommonModule} from "@angular/common";
+import {MatSlideToggleModule} from "@angular/material/slide-toggle";
 
 @Component({
-  imports:[CommonModule , ReactiveFormsModule,],
+  imports:[CommonModule , ReactiveFormsModule,MatSlideToggleModule],
   selector: 'app-create-user-form',
   templateUrl: './create-user-form.component.html',
   styleUrls: ['./create-user-form.component.scss'],
@@ -11,7 +12,7 @@ import {CommonModule} from "@angular/common";
 })
 export class CreateUserFormComponent {
   @Output()
-  createUser = new EventEmitter();
+  createUser:EventEmitter<any> = new EventEmitter();
 
 
   public form = new FormGroup({

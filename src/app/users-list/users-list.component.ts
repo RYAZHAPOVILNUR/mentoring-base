@@ -6,6 +6,7 @@ import {UserCardComponent} from "./user-card/user-card.component";
 import {TodosComponent} from "../todos/todos.component";
 import {UsersService} from "../users.service";
 import {CreateUserFormComponent} from "../create-user-form/create-user-form.component";
+import {MatSlideToggleModule} from "@angular/material/slide-toggle";
 
 export interface User{
   id: number,
@@ -39,7 +40,8 @@ export interface User{
     UserCardComponent,
     TodosComponent,
     AsyncPipe,
-    CreateUserFormComponent
+    CreateUserFormComponent,
+    MatSlideToggleModule,
   ],
   selector: 'app-users-list',
   standalone: true,
@@ -53,12 +55,6 @@ export class UsersListComponent {
   readonly usersService = inject(UsersService);
 
   constructor() {
-    this.usersApiService.getUsers().subscribe(
-      (response:User[]) => {
-        this.usersService.setUsers(response);
-      });
-
-
 
     this.usersService.users$.subscribe(users => console.log(users))
   }
@@ -66,7 +62,7 @@ export class UsersListComponent {
     this.usersService.deleteUser(id);
   }
 
-  public createUser(formData: any) {
+  public createUser(formData: any):void {
     this.usersService.createUser({
       id: new Date().getTime(),
       name: formData.name,
@@ -76,6 +72,5 @@ export class UsersListComponent {
         name: formData.companyName,
       }
     });
-    console.log('Данные формы: ', event);
   }
 }

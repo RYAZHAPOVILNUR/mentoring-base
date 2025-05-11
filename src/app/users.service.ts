@@ -1,6 +1,7 @@
 import {Injectable} from "@angular/core";
 import {User} from "./users-list/users-list.component";
 import {BehaviorSubject} from "rxjs";
+import {FormControl} from "@angular/forms";
 
 @Injectable({providedIn: 'root'})
 export class UsersService{
@@ -25,7 +26,7 @@ export class UsersService{
     )
   }
 
-  createUser(user: User) {
+    createUser(user: { website: any; name: any; company: { name: FormControl<null> }; id: number; email: any }) {
 
     const userIsExisting = this.usersSubject$.value.find(
       currentElement => currentElement.email === user.email

@@ -3,6 +3,7 @@ import {NgFor, NgIf} from '@angular/common';
 import { Component } from '@angular/core';
 import {AppHeaderComponent} from "./header/header.component";
 import { RouterLink, RouterOutlet} from "@angular/router";
+import {MatSlideToggleModule} from "@angular/material/slide-toggle";
 
 const myString:string = 'О компании';
 
@@ -19,7 +20,7 @@ const newPages = [5,4,3,2,1];
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, NgIf, NgFor, AppHeaderComponent, RouterOutlet, RouterLink],
+  imports: [RouterOutlet, NgIf, NgFor, AppHeaderComponent, RouterOutlet, RouterLink,MatSlideToggleModule],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
 })
