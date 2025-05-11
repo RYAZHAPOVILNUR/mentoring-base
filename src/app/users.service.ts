@@ -4,16 +4,16 @@ import {BehaviorSubject} from "rxjs";
 
 @Injectable({providedIn: 'root'})
 export class UsersService{
-  usersSubject = new BehaviorSubject<User[]>([])
-  users: User[] = [];
+  usersSubject$ = new BehaviorSubject<User[]>([])
+  users$  = this.usersSubject$.asObservable()
 
   setUsers(users: User[]) {
-    this.usersSubject.next(users);
+    this.usersSubject$.next(users);
   }
 
   editUser(editedUser: User) {
-    this.usersSubject.next(
-      this.usersSubject.value.map(
+    this.usersSubject$.next(
+      this.usersSubject$.value.map(
         (user:User):User => {
           if (user.id === editedUser.id) {
             return editedUser;
@@ -26,14 +26,23 @@ export class UsersService{
   }
 
   createUser(user: User) {
-      this.usersSubject.next(
-        [...this.usersSubject.value, user]
+
+    const userIsExisting = this.usersSubject$.value.find(
+      currentElement => currentElement.email === user.email
+    )
+
+    if (userIsExisting !== undefined) {
+      alert('Этот адрес электронной почты уже используется');
+    } else {
+      this.usersSubject$.next(
+        [...this.usersSubject$.value, user]
       )
+    }
   }
 
   deleteUser(id: number) {
-    this.usersSubject.next(
-      this.usersSubject.value.filter(
+    this.usersSubject$.next(
+      this.usersSubject$.value.filter(
         (item:User):boolean => {
           if (id === item.id) {
             return false

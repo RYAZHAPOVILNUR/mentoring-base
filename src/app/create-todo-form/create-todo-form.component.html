@@ -1,0 +1,21 @@
+<h1>CREATE TODO FORM</h1>
+<div>
+  <form class="form" [formGroup]="form" (ngSubmit)="submitForm()">
+    <p>Автор задачи:</p>
+    <input type="text" class="form-input" formControlName="userId">
+<!--    <p>Номер задачи:</p>-->
+<!--    <input type="text" class="form-input" formControlName="id">-->
+    <p>Текст задачи:</p>
+    <input type="text" class="form-input" formControlName="title">
+<!--    <p>Статус задачи:</p>-->
+<!--    <input type="text" class="form-input" formControlName="completed">-->
+    <label class="form-input" style="margin-top: 15px">
+      Выполнена:
+      <select formControlName="completed">
+        <option [ngValue]="true">Да</option>
+        <option [ngValue]="false">Нет</option>
+      </select>
+    </label>
+    <button class="form-btn" [disabled]="form.invalid"> СОЗДАТЬ ЗАДАЧУ </button>
+  </form>
+</div>

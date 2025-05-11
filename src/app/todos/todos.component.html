@@ -1,3 +1,4 @@
+<app-create-todo-form (createTodo)="createTodo($event)"></app-create-todo-form>
 <div class="content"><b>Компонет Списка Задач</b></div>
 <div class="todos-wrapper">
   <div class="todos-wrapper-cards" *ngFor="let todo of todosService.todo$  | async">

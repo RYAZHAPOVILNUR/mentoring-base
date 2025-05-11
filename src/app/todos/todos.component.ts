@@ -5,6 +5,7 @@ import {UserCardComponent} from "../users-list/user-card/user-card.component";
 import {TodosApiService} from "../todos-api.service";
 import {TodoCardComponent} from "./todo-card/todo-card.component";
 import {TodosService} from "../todos.service";
+import {createTodoFormComponent} from "../create-todo-form/create-todo-form.component";
 
 export interface Todo {
   userId: number,
@@ -20,7 +21,8 @@ export interface Todo {
     RouterOutlet,
     UserCardComponent,
     TodoCardComponent,
-    AsyncPipe
+    AsyncPipe,
+    createTodoFormComponent
   ],
   selector: 'app-todos-list',
   standalone: true,
@@ -42,6 +44,16 @@ export class TodosComponent{
 
   deleteTodo(id:number) {
     this.todosService.deleteTodo(id);
+  }
+
+  public createTodo(formData: Todo) {
+    this.todosService.createTodo({
+      id: new Date().getTime(),
+      userId: formData.userId,
+      title: formData.title,
+      completed: formData.completed,
+    });
+    console.log('Данные формы:',)
   }
 }
 
