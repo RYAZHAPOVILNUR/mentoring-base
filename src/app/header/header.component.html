@@ -1,0 +1,59 @@
+<header class="header">
+  <div class="content-container">
+    <div class="header-main">
+      <div class="header-main-menu-left">
+        <img
+          src="assets/frame.svg"
+          alt="logo"
+          class="header-main-menu-left-item-logo"
+        />
+        <nav class="navigation">
+          <a class="header-main-menu-left-item" routerLink="/">{{headerItem1}}</a>
+          <a class="header-main-menu-left-item" >{{newString}}</a>
+          <a class="header-main-menu-left-item">{{headerItem3}}</a>
+          <a class="header-main-menu-left-item" routerLink="users">{{headerItem4}}</a>
+          <a class="header-main-menu-left-item" routerLink="todos">{{headerItem5}}</a>
+        </nav>
+      </div>
+      <div class="header-menu-right">
+        <div class="header-menu-right-item">
+          <img src="assets/phone.svg" alt="phone" />
+          <a href="+7 (965) 084-29-29">+7 (965) 084-29-29</a>
+        </div>
+        <div class="header-menu-right-item">
+          <img src="assets/heart.svg" alt="heart" />
+        </div>
+        <div>
+          <button class="shopping-cart">
+            <img src="assets/basket.svg" alt="basket" class="basket" />
+            Пусто
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+<div class="lowbar">
+  <div class="lowbar-left-menu" *ngIf="isShowCatalog">
+    <img src="assets/light.svg" alt="меню" class="catalogue" />
+    <button class="lowbar-menu-item" *ngFor="let item of headerAddonItems">
+      {{item}}
+    </button>
+  </div>
+  <button (click)="isShowCatalog = !isShowCatalog">Скрыть/Показать всё</button>
+  <button (click)="changeMenuText()">Переключить регистр</button>
+  <div class="lowbar-right-menu">
+    <div class="lowbar-right-menu-item">
+      <form action="" class="lowbar-right-menu-item-form">
+        <input
+          type="text"
+          placeholder="Поиск, например, Круг зачистной"
+          class="search-string"
+        />
+        <img src="assets/loupe.svg" alt="loupe" class="search-string-loupe" />
+      </form>
+      <img src="assets/map-pin.svg" alt="map-pin" />
+      <button class="lowbar-right-menu-item">Москва</button>
+    </div>
+  </div>
+</div>

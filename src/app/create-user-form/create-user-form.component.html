@@ -1,0 +1,16 @@
+<h1>CREATE USER FORM</h1>
+<div class="wrapper-form"  >
+  <form class="form" [formGroup]="form" (ngSubmit)="submitForm()">
+    <p>NAME:</p>
+    <input type="text" class="form-input" formControlName="name">
+    <p>EMAIL:</p>
+    <input type="text" class="form-input" formControlName="email">
+    <p>WEBSITE:</p>
+    <input type="text" class="form-input" formControlName="website">
+    <p>COMPANY NAME:</p>
+    <input type="text" class="form-input" formControlName="companyName">
+    <button class="form-btn" [disabled]="form.invalid">
+      CREATE USER
+    </button>
+  </form>
+</div>
