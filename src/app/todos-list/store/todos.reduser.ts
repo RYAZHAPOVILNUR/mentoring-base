@@ -15,7 +15,7 @@ export const todoReduser = createReducer(
 
     on(TodosActions.edit, (state, payload) => ({
         ...state,
-        todos: state.todos.map<Todo>((todo) => 
+        todos: state.todos.map((todo: Todo) => 
             todo.id === payload.todo.id ? payload.todo : todo
         ),
     })),
@@ -27,7 +27,7 @@ export const todoReduser = createReducer(
 
     on(TodosActions.delete, (state, payload) => ({
         ...state,
-        todos: state.todos.filter((todo) => todo.id !== payload.id),
+        todos: state.todos.filter((todo: Todo) => todo.id !== payload.id),
     }))
     
 );

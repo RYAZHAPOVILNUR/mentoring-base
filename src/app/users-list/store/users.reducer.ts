@@ -15,7 +15,7 @@ export const userReducer = createReducer(
 
     on(UsersAction.edit, (state, payload) => ({
         ...state,
-        users: state.users.map<User>((user) =>
+        users: state.users.map((user: User) =>
             user.id === payload.user.id ? payload.user : user
         ),
     })),
@@ -27,7 +27,7 @@ export const userReducer = createReducer(
 
     on(UsersAction.delete, (state, payload) => ({
         ...state,
-        users: state.users.filter((user) => user.id !== payload.id),
+        users: state.users.filter((user: User) => user.id !== payload.id),
     }))
     
 );
