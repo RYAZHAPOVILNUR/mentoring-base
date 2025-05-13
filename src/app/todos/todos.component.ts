@@ -1,5 +1,5 @@
 import {Component, inject, Input} from "@angular/core";
-import {AsyncPipe, NgForOf} from "@angular/common";
+import {AsyncPipe, NgForOf, NgIf} from "@angular/common";
 import {RouterOutlet} from "@angular/router";
 import {UserCardComponent} from "../users-list/user-card/user-card.component";
 import {TodosApiService} from "../todos-api.service";
@@ -7,6 +7,8 @@ import {TodoCardComponent} from "./todo-card/todo-card.component";
 import {TodosService} from "../todos.service";
 import {createTodoFormComponent} from "../create-todo-form/create-todo-form.component";
 import {MatSlideToggleModule} from "@angular/material/slide-toggle";
+import {MatError} from "@angular/material/form-field";
+import {MatSelectModule} from "@angular/material/select";
 
 export interface Todo {
   userId: number,
@@ -19,12 +21,15 @@ export interface Todo {
 @Component({
   imports: [
     NgForOf,
+    NgIf,
     RouterOutlet,
     UserCardComponent,
     TodoCardComponent,
     AsyncPipe,
     createTodoFormComponent,
     MatSlideToggleModule,
+    MatError,
+    MatSelectModule,
   ],
   selector: 'app-todos-list',
   standalone: true,

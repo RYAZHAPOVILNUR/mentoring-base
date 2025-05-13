@@ -1,6 +1,13 @@
 import {Component, EventEmitter, Output} from "@angular/core";
 import {FormControl, FormGroup, ReactiveFormsModule, Validators} from "@angular/forms";
-import {MatSlideToggleModule} from "@angular/material/slide-toggle";
+import {
+  MatError,
+  MatFormFieldModule,
+} from "@angular/material/form-field";
+import {MatOption, MatSelect, MatSelectModule} from "@angular/material/select";
+import {MatButton, MatButtonModule} from "@angular/material/button";
+import {MatInput, MatInputModule} from "@angular/material/input";
+import {NgIf} from "@angular/common";
 
 @Component({
   selector: "app-create-todo-form",
@@ -8,8 +15,14 @@ import {MatSlideToggleModule} from "@angular/material/slide-toggle";
   styleUrls: ["./create-todo-form.component.scss"],
   standalone: true,
   imports: [
+    NgIf,
     ReactiveFormsModule,
-    MatSlideToggleModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatSelectModule,
+    MatButtonModule,
+    MatSelect,
+    MatError,
   ]
 })
 
@@ -18,7 +31,7 @@ export class createTodoFormComponent {
 createTodo:EventEmitter<any> = new EventEmitter();
 
 public form = new FormGroup({
-  userId: new FormControl(null, [Validators.required, Validators.minLength(6)]),
+  userId: new FormControl(null, [Validators.required, Validators.minLength(1)]),
   title: new FormControl(null, [Validators.required, Validators.minLength(6)]),
   completed: new FormControl(null, [Validators.required]),
 });

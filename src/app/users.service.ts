@@ -35,9 +35,9 @@ export class UsersService{
     if (userIsExisting !== undefined) {
       alert('Этот адрес электронной почты уже используется');
     } else {
-      this.usersSubject$.next(
-        [...this.usersSubject$.value, user]
-      )
+      // this.usersSubject$.next(
+      //   [...this.usersSubject$.value, user]
+      // )
     }
   }
 

@@ -1,17 +1,25 @@
 <h1>CREATE TODO FORM</h1>
-<div>
   <form class="form" [formGroup]="form" (ngSubmit)="submitForm()">
-    <p>Автор задачи:</p>
-    <input type="text" class="form-input" formControlName="userId">
-    <p>Текст задачи:</p>
-    <input type="text" class="form-input" formControlName="title">
-    <label class="form-input" style="margin-top: 15px">
-      Выполнена:
-      <select formControlName="completed">
-        <option [ngValue]="true">Да</option>
-        <option [ngValue]="false">Нет</option>
-      </select>
-    </label>
-    <button class="form-btn" [disabled]="form.invalid"> СОЗДАТЬ ЗАДАЧУ </button>
+    <mat-form-field appearance="fill" class="full-width">
+      <mat-label>Автор задачи:</mat-label>
+      <input matInput formControlName="userId" >
+      <mat-error *ngIf="form.get('userId')?.hasError('required')&&form.get('userId')?.touched">Это поле нужно заполнить!</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="full-width">
+      <mat-label>Текст задачи:</mat-label>
+      <input matInput formControlName="title">
+      <mat-error *ngIf="form.get('title')?.hasError('required')">Поле обязательно к заполнению</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="full-width">
+      <mat-label class="form-input" style="margin-top: 15px"></mat-label>
+      <mat-select formControlName="completed">
+        <mat-option [value]="true">Да</mat-option>
+        <mat-option [value]="false">Нет</mat-option>
+      </mat-select>
+      <mat-error *ngIf="form.get('completed')?.hasError('required')">Поле обязательно к заполнению</mat-error>
+    </mat-form-field>
+    <button mat-raised-button color="primary" [disabled]="form.invalid" type="submit"> СОЗДАТЬ ЗАДАЧУ</button>
   </form>
-</div>
+
