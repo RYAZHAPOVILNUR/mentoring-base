@@ -1,0 +1,78 @@
+<div class="background-large">
+  <div *ngIf="isShowImage">
+    <img src="assets/background.png" alt="background-large" style="width: 100%">
+    <div class="overlay">Инструмент для вашего бизнеса</div>
+  </div>
+  <button (click)="isShowImage = !isShowImage">Убрать изображение</button>
+</div>
+
+<div class="description-1">
+  <div class="description-1-assortment">
+    <img src="assets/brickwall.svg" class="description-1-assortment-brickwall">
+    <div class="description-1-assortment-text">
+      <div class="description-1-assortment-text-title">Большой ассортимент</div>
+      <div class="description-1-assortment-subtitle">строительных материалов всегда в наличии</div>
+    </div>
+  </div>
+
+  <div class="description-1-assortment">
+    <img src="assets/cargo.svg" class="description-1-assortment-brickwall">
+    <div class="description-1-assortment-text">
+      <div class="description-1-assortment-text-title">Доставка стройматериалов</div>
+      <div class="description-1-assortment-subtitle">в течении четырех часов или в любое удобное время</div>
+    </div>
+  </div>
+
+  <div class="description-1-assortment">
+    <img src="assets/thumbsup.svg" class="description-1-assortment-brickwall">
+    <div class="description-1-assortment-text">
+      <div class="description-1-assortment-text-title">Многоуровневая система</div>
+      <div class="description-1-assortment-subtitle">управления качеством по стандарту ISO 9001</div>
+    </div>
+  </div>
+</div>
+
+<div class="number-nav">
+  <button class="number-nav-button" *ngFor="let item of newPages">{{item}}</button>
+</div>
+
+<div class="catalog-grid">
+  <div class="catalog-grid-left">
+    <div class="catalog-grid-left-title">Строительный отделочный инструмент</div>
+    <div class="catalog-grid-left-link">
+      <span>Перейти в каталог</span>
+      <button class="catalog-grid-left-button">→</button>
+    </div>
+  </div>
+  <div class="catalog-grid-right">
+    <div class="catalog-grid-right-item"><span class="catalog-grid-right-item-text">Эмали</span>
+      <div class="catalog-grid-right-link">
+        <span>Перейти в каталог</span>
+        <button class="catalog-grid-right-button">→</button>
+      </div>
+    </div>
+    <div class="catalog-grid-right-item"><span class="catalog-grid-right-item-text">Лакокрасочные <br> материалы</span>
+      <div class="catalog-grid-right-link">
+        <span>Перейти в каталог</span>
+        <button class="catalog-grid-right-button">→</button>
+      </div>
+    </div>
+    <div class="catalog-grid-right-item"><span class="catalog-grid-right-item-text">Пены, клеи и <br> герметики</span>
+      <div class="catalog-grid-right-link">
+        <span>Перейти в каталог</span>
+        <button class="catalog-grid-right-button">→</button>
+      </div>
+    </div>
+    <div class="catalog-grid-right-item"><span class="catalog-grid-right-item-text">Розетки и выключатели</span>
+      <div class="catalog-grid-right-link">
+        <span>Перейти в каталог</span>
+        <button class="catalog-grid-right-button">→</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div>
+  <div></div>
+  <div></div>
+</div>
