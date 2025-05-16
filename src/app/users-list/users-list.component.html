@@ -1,0 +1,11 @@
+<div class="users-container">
+  <div class="user-card" *ngFor="let item of users">
+    <div class="user-card-body">
+      <p class="user-card-name">{{item.name}}</p>
+      <p class="user-card-email">{{item.email}}</p>
+    </div>
+    <button class="user-card-delete-btn" (click)="deleteUser(item.id)">
+      Удалить
+    </button>
+  </div>
+</div>

@@ -1,0 +1,55 @@
+<div class="header">
+  <div class="header-left"> 
+    <div class="header-logo">
+      <img src="assets/logo.svg" alt="Лого сайта">
+    </div>
+    <nav class="header-nav">
+      <a class="header-nav-item" routerLink="/"> Главная </a>
+      <a class="header-nav-item">{{aboutCompany}}</a>
+      <a class="header-nav-item" *ngIf="isShowCatalog"> {{catalogItem}} </a>
+      <button class="header-nav-item" routerLink="users">Перейти к пользователям</button>
+      <button class="header-nav-item" (click)="isShowCatalog = !isShowCatalog">Скрыть/показать</button>
+      <button class="header-nav-item" (click)="changeMenuText()">Изменить текст</button>
+    </nav>
+  </div>
+  
+  <div class="header-right">
+    <div class="header-nav-item">
+      <div class="header-phone">
+        <img src="assets/phone.svg" alt="Иконка телефона">
+      </div>
+    </div>
+    <div class="header-nav-item" href="tel:+79650842929">+7 (965) 084-29-29</div>
+    <div class="header-nav-item">
+      <img src="assets/heart.svg" alt="Избранное">
+    </div>
+    <div class="header-nav-item">
+      <div class="header-cart">
+        <img src="assets/cart.svg" alt="Корзина" class="header-cart-icon">  
+        <div class="header-cart-text">Пусто</div>  
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sub-header"> 
+  <div class="sub-header-left">
+    <nav class="sub-header-nav">
+      <a class="sub-header-nav-item" *ngFor="let item of menuItems">
+        <img *ngIf="item === 'Каталог'" src="assets/menu.svg" alt="Каталог" class="sub-header-nav-icon">
+        {{item}}
+      </a>
+    </nav>
+  </div>
+  <div class="sub-header-right">
+    <div class="sub-header-search">
+      <input type="search" placeholder="Поиск по товарам">
+      <img src="assets/search.svg" alt="Поиск" class="sub-header-search-icon">
+    </div>
+    <div class="sub-header-location">
+      <img src="assets/location.svg" alt="Локация" class="sub-header-location-icon">
+      <div class="sub-header-location-text">Москва</div>
+    </div>
+  </div>
+</div>
+
