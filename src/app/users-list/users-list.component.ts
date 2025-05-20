@@ -5,8 +5,8 @@ import {UsersApiService} from "../users-api.service";
 import {UserCardComponent} from "./user-card/user-card.component";
 import {TodosComponent} from "../todos/todos.component";
 import {UsersService} from "../users.service";
-import {CreateUserFormComponent} from "../create-user-form/create-user-form.component";
 import {MatSlideToggleModule} from "@angular/material/slide-toggle";
+import {CreateUserButtonComponent} from "./create-user-button/create-user-button.component";
 
 export interface User{
   id: number,
@@ -40,8 +40,8 @@ export interface User{
     UserCardComponent,
     TodosComponent,
     AsyncPipe,
-    CreateUserFormComponent,
     MatSlideToggleModule,
+    CreateUserButtonComponent,
   ],
   selector: 'app-users-list',
   standalone: true,
@@ -55,11 +55,21 @@ export class UsersListComponent {
   readonly usersService = inject(UsersService);
 
   constructor() {
-
-    this.usersService.users$.subscribe(users => console.log(users))
+  this.usersApiService.getUsers().subscribe((users:User[]) => this.usersService.setUsers(users));
   }
   deleteUser(id: number) {
     this.usersService.deleteUser(id);
+  }
+
+  editUser(user: any){
+    this.usersService.editUser({
+      ...user,
+      company:{
+        company:{
+          name: user.companyName,
+        }
+      }
+    });
   }
 
   public createUser(formData: any):void {

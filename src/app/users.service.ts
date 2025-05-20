@@ -1,7 +1,6 @@
 import {Injectable} from "@angular/core";
 import {User} from "./users-list/users-list.component";
 import {BehaviorSubject} from "rxjs";
-import {FormControl} from "@angular/forms";
 
 @Injectable({providedIn: 'root'})
 export class UsersService{
@@ -26,8 +25,7 @@ export class UsersService{
     )
   }
 
-    createUser(user: { website: any; name: any; company: { name: FormControl<null> }; id: number; email: any }) {
-
+    createUser(user:User) {
     const userIsExisting = this.usersSubject$.value.find(
       currentElement => currentElement.email === user.email
     )
@@ -35,9 +33,9 @@ export class UsersService{
     if (userIsExisting !== undefined) {
       alert('Этот адрес электронной почты уже используется');
     } else {
-      // this.usersSubject$.next(
-      //   [...this.usersSubject$.value, user]
-      // )
+      this.usersSubject$.next(
+        [...this.usersSubject$.value, user]
+      )
     }
   }
 

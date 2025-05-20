@@ -1,11 +1,12 @@
-<div>
-<span class="info">Имя сотрудника:</span>
-<p class="info-filler">{{ user.name }}</p>
-<span class="info">Email-адрес:</span>
-<p class="info-filler">{{ user.email }}</p>
-<span class="info">Ссылка на портфолио:</span>
-<p class="info-filler">{{ user.website }}</p>
-<span class="info">Дочерняя компания:</span>
-<p class="info-filler">{{ user.company.name }}</p>
-<button class="delete-btn" (click)="onDeleteUser(user.id)">Удалить юзера</button>
-</div>
+<mat-card appearance="outlined">
+  <mat-card-content>
+    <p><strong>Имя сотрудника:</strong>{{ user.name }}</p>
+    <p><strong>Email-адрес:</strong> {{ user.email }}</p>
+    <p><strong>Ссылка на портфолио:</strong> {{ user.website }}</p>
+    <p><strong>Дочерняя компания:</strong> {{ user.company.name }}</p>
+  </mat-card-content>
+  <mat-card-actions align="end">
+    <button mat-flat-button color="primary" (click)="openDeleteUserDialog()">Удалить пользователя</button>
+    <button mat-flat-button color="primary" (click)="openDialog()">Редактировать пользователя</button>
+  </mat-card-actions>
+</mat-card>
