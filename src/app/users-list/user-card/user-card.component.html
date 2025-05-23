@@ -1,0 +1,16 @@
+<mat-card appearance="outlined">
+  <mat-card-content>
+    <p><strong>Имя сотрудника:</strong></p>
+    <p>{{ user.name }}</p>
+    <p><strong>Email-адрес:</strong></p>
+    <p>{{ user.email }}</p>
+    <p><strong>Ссылка на портфолио:</strong></p>
+    <p>{{ user.website }}</p>
+    <p><strong>Дочерняя компания:</strong></p>
+    <p>{{ user.company.name }}</p>
+  </mat-card-content>
+  <mat-card-actions align="end">
+    <button mat-flat-button color="primary" (click)="openDeleteUserDialog()">Удалить пользователя</button>
+    <button mat-flat-button color="primary" (click)="openDialog()">Редактировать пользователя</button>
+  </mat-card-actions>
+</mat-card>
