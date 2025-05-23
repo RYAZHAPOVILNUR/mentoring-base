@@ -1,5 +1,5 @@
 import {Component} from "@angular/core";
-import {NgFor, NgIf} from "@angular/common";
+import {DatePipe, NgFor, NgIf} from "@angular/common";
 import {RouterLink} from "@angular/router";
 
 
@@ -22,6 +22,7 @@ const newPages = [5,4,3,2,1];
     NgIf,
     NgFor,
     RouterLink,
+    DatePipe,
   ]
 })
 
@@ -36,6 +37,8 @@ export class AppHeaderComponent {
   headerAddonItem4 = 'Электрика';
 
   headerAddonItem5 = 'Интерьер и одежда';
+
+  currentDate: Date = new Date();
 
   headerAddonItems = [this.headerAddonItem1 , this.headerAddonItem2 , this.headerAddonItem3 , this.headerAddonItem4 , this.headerAddonItem5]
 

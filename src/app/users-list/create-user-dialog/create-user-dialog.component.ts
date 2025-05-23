@@ -26,7 +26,7 @@ import {MatSnackBar} from "@angular/material/snack-bar";
 })
 export class CreateUserDialogComponent {
 
-  readonly data:{user: User} = inject<{user: User}>(MAT_DIALOG_DATA);
+  readonly data:{ user: User } = inject<{ user: User }>(MAT_DIALOG_DATA);
 
   public form = new FormGroup({
     name: new FormControl('', [Validators.required, Validators.minLength(3)]),

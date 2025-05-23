@@ -1,8 +1,9 @@
 import {Component, EventEmitter, Input, Output} from "@angular/core";
 import {MatSlideToggleModule} from "@angular/material/slide-toggle";
+import {LimitSymbolsPipe} from "../../pipes/limit-symbols.pipe";
 
 @Component({
-  imports:[MatSlideToggleModule],
+  imports: [MatSlideToggleModule, LimitSymbolsPipe],
   selector: "todo-card",
   templateUrl: "./todo-card.component.html",
   standalone: true,

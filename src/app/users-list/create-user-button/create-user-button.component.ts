@@ -1,14 +1,12 @@
-import {Component, EventEmitter, inject, Input, Output} from "@angular/core";
-import {MatSlideToggleModule} from "@angular/material/slide-toggle";
-import {MatDialog, MatDialogRef} from "@angular/material/dialog";
-import {FormControl, FormGroup, ReactiveFormsModule, Validators} from "@angular/forms";
-import {MatButtonModule} from "@angular/material/button";
-import {MatInputModule} from "@angular/material/input";
-import {MatFormFieldModule} from "@angular/material/form-field";
-import {EditUserDialogComponent} from "../edit-user-dialog/edit-user-dialog.component";
-import {CreateUserDialogComponent} from "../create-user-dialog/create-user-dialog.component";
-import {MatSnackBar} from "@angular/material/snack-bar";
-import {User} from "../users-list.component";
+import { Component, EventEmitter, inject, Input, Output} from "@angular/core";
+import { MatDialog, MatDialogRef } from "@angular/material/dialog";
+import { ReactiveFormsModule } from "@angular/forms";
+import { MatButtonModule } from "@angular/material/button";
+import { MatInputModule } from "@angular/material/input";
+import { MatFormFieldModule } from "@angular/material/form-field";
+import { CreateUserDialogComponent } from "../create-user-dialog/create-user-dialog.component";
+import { MatSnackBar } from "@angular/material/snack-bar";
+import { User } from "../users-list.component";
 
 @Component({
   imports:[ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatButtonModule],
@@ -23,10 +21,10 @@ export class CreateUserButtonComponent{
   private snackBar:MatSnackBar = inject(MatSnackBar);
 
   @Input()
-  user:any
+  user!:User;
 
   @Output()
-  createUser:EventEmitter<any> = new EventEmitter()
+  createUser:EventEmitter<User> = new EventEmitter()
 
   readonly dialog:MatDialog = inject(MatDialog);
 
@@ -35,7 +33,7 @@ export class CreateUserButtonComponent{
       data: { user: this.user }
     });
 
-    dialogRef.afterClosed().subscribe(createdUser => {
+    dialogRef.afterClosed().subscribe((createdUser: User | undefined) => {
       if (createdUser) {
         this.createUser.emit(createdUser);
       }

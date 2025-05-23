@@ -4,7 +4,7 @@
   <span class="info">Номер задачи:</span>
   <p class="info-filler">{{ todo.id }}</p>
   <span class="info">Текст задачи:</span>
-  <p class="info-filler">{{ todo.title }}</p>
+  <p class="info-filler">{{ todo.title | limitSymbols}}</p>
   <span class="info">Статус задачи:</span>
   <p class="info-filler">{{ getStatusText(todo.completed) }}</p>
   <button class="delete-btn" (click)="onDeleteTodo(todo.id)">Удалить задачу</button>

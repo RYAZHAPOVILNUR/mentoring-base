@@ -7,9 +7,11 @@ import {MatCard, MatCardActions, MatCardContent, MatCardHeader, MatCardTitleGrou
 import {MatButton} from "@angular/material/button";
 import {MatList, MatListItem} from "@angular/material/list";
 import {MatSnackBar} from "@angular/material/snack-bar";
+import {CustomUpperCasePipe} from "../../pipes/upper-case.pipe";
+import {DeleteMinusPipe} from "../../pipes/delete-minus.pipe";
 
 @Component({
-  imports: [MatSlideToggleModule, MatCard, MatCardHeader, MatCardActions, MatCardTitleGroup, MatCardContent, MatButton, MatListItem, MatList],
+  imports: [MatSlideToggleModule, MatCard, MatCardHeader, MatCardActions, MatCardTitleGroup, MatCardContent, MatButton, MatListItem, MatList, CustomUpperCasePipe, DeleteMinusPipe],
   selector: 'app-user-card',
   templateUrl: "./user-card.component.html",
   standalone: true,
