@@ -3,12 +3,12 @@
 .users-wrapper{
 display: flex;
   flex-wrap: wrap;
-  gap:30px;
+  gap:50px;
   width: 1320px;
   margin: 0 auto;
   &-cards{
-    width: 350px;
-    height: 200px;
+    width: 300px;
+    height: 300px;
     padding: 15px;
     box-shadow: 0px 20px 50px 0px #12112714;
   }

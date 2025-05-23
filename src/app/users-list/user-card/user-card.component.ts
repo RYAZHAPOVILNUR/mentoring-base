@@ -6,6 +6,7 @@ import {DeleteUserDialogComponent} from "../delete-user-dialog/delete-user-dialo
 import {MatCard, MatCardActions, MatCardContent, MatCardHeader, MatCardTitleGroup} from "@angular/material/card";
 import {MatButton} from "@angular/material/button";
 import {MatList, MatListItem} from "@angular/material/list";
+import {MatSnackBar} from "@angular/material/snack-bar";
 
 @Component({
   imports: [MatSlideToggleModule, MatCard, MatCardHeader, MatCardActions, MatCardTitleGroup, MatCardContent, MatButton, MatListItem, MatList],
@@ -27,6 +28,9 @@ export class UserCardComponent {
 
   readonly dialog = inject(MatDialog);
 
+
+  private snackBar = inject(MatSnackBar);
+
   openDialog(): void {
     const dialogRef = this.dialog.open(EditUserDialogComponent, {
       data: {user: this.user}
@@ -36,22 +40,28 @@ export class UserCardComponent {
       if (editedResult) {
         this.editUser.emit(editedResult);
       }
+      this.snackBar.open(
+        'Данные пользователя успешно изменены!',
+        'Закрыть',
+        { duration: 2000 }
+      );
     });
   }
 
   openDeleteUserDialog(): void {
     const dialogRef = this.dialog.open(DeleteUserDialogComponent, {
-      data: {id: this.user.id}
+      data: { id : this.user.id } as { id : number }
     });
 
-    dialogRef.afterClosed().subscribe(deletedResult => {
+    dialogRef.afterClosed().subscribe((deletedResult : boolean) => {
       if (deletedResult) {
         this.deleteUser.emit(deletedResult);
       }
+      this.snackBar.open(
+        'Пользователь успешно удалён!',
+        'Закрыть',
+        { duration: 2000 }
+      );
     });
-  }
-
-  onDeleteUser(id: number) {
-    this.deleteUser.emit(id)
   }
 }

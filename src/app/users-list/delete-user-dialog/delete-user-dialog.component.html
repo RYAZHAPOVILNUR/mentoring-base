@@ -4,9 +4,6 @@
 <button mat-flat-button mat-dialog-close>Нет</button>
   </mat-form-field>
   <mat-form-field>
-<button mat-flat-button color="warn" (click)="openSnackBar(message,action)"
-        [mat-dialog-close]="this.userId.id">
-  Да
-</button>
+<button mat-flat-button color="warn" [mat-dialog-close]="this.userId.id">Да</button>
   </mat-form-field>
 </mat-dialog-content>

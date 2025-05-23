@@ -28,14 +28,6 @@ export class DeleteUserDialogComponent {
 
   readonly data:{user: User} = inject<{user: User}>(MAT_DIALOG_DATA);
 
-  private _snackBar = inject(MatSnackBar);
-
-
-  message = 'Пользователь успешно удалён!';
-  action  = 'Закрыть';
-  openSnackBar(message: string, action: string) {
-    this._snackBar.open(this.message, this.action);
-  }
 
   readonly userId = inject<{ id:number }>(MAT_DIALOG_DATA);
   private dialogRef = inject(MatDialogRef<DeleteUserDialogComponent>)

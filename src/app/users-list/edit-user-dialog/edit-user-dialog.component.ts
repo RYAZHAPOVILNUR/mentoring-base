@@ -26,16 +26,10 @@ import {MatSnackBar} from "@angular/material/snack-bar";
 )
 
 export class EditUserDialogComponent {
-  readonly data:{user: User} = inject<{user: User}>(MAT_DIALOG_DATA);
+  readonly data:{ user: User } = inject<{ user: User }>(MAT_DIALOG_DATA);
 
   private _snackBar = inject(MatSnackBar);
 
-
-  message = 'Данные пользователя успешно изменены!';
-  action  = 'Закрыть';
-  openSnackBar(message: string, action: string) {
-    this._snackBar.open(this.message, this.action);
-  }
 
   public form = new FormGroup({
     name: new FormControl(this.data.user.name, [Validators.required, Validators.minLength(2)]),

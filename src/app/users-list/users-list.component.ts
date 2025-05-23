@@ -65,10 +65,8 @@ export class UsersListComponent {
     this.usersService.editUser({
       ...user,
       company:{
-        company:{
-          name: user.companyName,
+          name:user.companyName
         }
-      }
     });
   }
 
@@ -83,4 +81,5 @@ export class UsersListComponent {
       }
     });
   }
+
 }
