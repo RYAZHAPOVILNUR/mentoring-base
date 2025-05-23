@@ -1,0 +1,74 @@
+import {Component} from "@angular/core";
+import {DatePipe, NgFor, NgIf} from "@angular/common";
+import {RouterLink} from "@angular/router";
+
+
+const myString:string = 'О компании';
+
+function getString(str: string) {
+  return str;
+}
+
+const newString = (getString(myString));
+
+const newPages = [5,4,3,2,1];
+
+@Component({
+  selector: "app-header",
+  standalone: true,
+  templateUrl: "./header.component.html",
+  styleUrls: ["./header.component.scss"],
+  imports: [
+    NgIf,
+    NgFor,
+    RouterLink,
+    DatePipe,
+  ]
+})
+
+export class AppHeaderComponent {
+
+  headerAddonItem1 = ' Каталог ';
+
+  headerAddonItem2 = 'Стройматериалы';
+
+  headerAddonItem3 = 'Инструменты';
+
+  headerAddonItem4 = 'Электрика';
+
+  headerAddonItem5 = 'Интерьер и одежда';
+
+  currentDate: Date = new Date();
+
+  headerAddonItems = [this.headerAddonItem1 , this.headerAddonItem2 , this.headerAddonItem3 , this.headerAddonItem4 , this.headerAddonItem5]
+
+  isUpperCase = true;
+
+  changeMenuText() {
+    this.headerAddonItems = this.headerAddonItems.map(
+      (item) => this.isUpperCase ? item.toLowerCase() : item.toUpperCase()
+    );
+
+    this.isUpperCase = !this.isUpperCase
+  }
+
+  title = 'mentoring-first-project';
+
+  isShowCatalog = true;
+
+  isShowBanner:boolean = true;
+
+  headerItem1 = 'Главная';
+
+  readonly headerItem2 = 'О компании';
+
+  readonly headerItem3 = 'Каталог';
+
+  readonly headerItem4 = 'Пользователи';
+
+  readonly headerItem5 = 'Задачи';
+
+  readonly newString = newString;
+
+  protected readonly newPages = newPages;
+}
