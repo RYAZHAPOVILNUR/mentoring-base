@@ -1,0 +1,8 @@
+<div class="user-cards-conteiner">
+  <div *ngFor="let user of users$ | async" class="user-cards">
+    <app-user-card
+      [user]="user"
+      (deletUser)="deleteUser($event)"
+    ></app-user-card>
+  </div>
+</div>
