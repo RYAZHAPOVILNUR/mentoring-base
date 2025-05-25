@@ -1,0 +1,285 @@
+*,
+*::after,
+*::before {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Inter, Arial, sans-serif;
+    font-weight: 500;
+    font-size: 18px;
+    line-height: 22px;
+    margin: 0;
+    padding: 0;
+    background-color: #F6F6F6;
+}
+
+h2,
+h3,
+h4 {
+    margin: 0;
+    padding: 0;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    display: inline-block;
+    cursor: pointer;
+}
+
+.clear-list {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    max-width: 1350px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+/* верхний блок хедера */
+
+.main-nav {
+    background-color: #4B565E;
+}
+
+.main-nav__container {
+    display: flex;
+    align-items: center;
+}
+
+/*верхний хедер __ левая часть логотип и навигация */
+
+.main-nav__logo {
+    margin: 20px 40px 20px 0;
+}
+
+.main-nav__list {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.main-nav__item a {
+    display: block;
+    margin-right: 24px;
+    padding: 36px 0;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 19px;
+    color: #F9FAFB;
+    white-space: nowrap;
+    transition: all 0.3s ease;
+}
+
+.main-nav__item a:hover {
+    text-decoration: underline;
+    color: #7fbeec;
+}
+
+
+/* верхний хедер __ правая часть навигации телефон карзина */
+
+.nav-content {
+    margin-left: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+}
+
+.nav-content__phone {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 19px;
+    color: #FFFFFF;
+    transition: all 0.3s ease;
+}
+
+.nav-content__phone:hover {
+    text-decoration: underline;
+    color: #7fbeec;
+}
+
+.nav-content__phone span {
+    margin-left: 10px;
+}
+
+/* карзина
+ */
+.nav-content__cart {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 126px;
+    border: 1px solid #F0BA4E;
+    border-radius: 50px;
+    background-color: inherit;
+    cursor: pointer;
+
+}
+
+.nav-content__cart img {
+    display: block;
+    padding: 10px 10px 10px 20px;
+}
+
+.nav-content__cart span {
+    display: block;
+    padding-right: 20px;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 19px;
+    color: #F9FAFB;
+}
+
+/* нижний блок хедера */
+
+.header-sub {
+    background-color: #F0BA4E;
+}
+
+/* нижний хедер __ левая часть меню */
+
+.header-sub__container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.header-sub__btn-menu {
+    border: none;
+    background-color: transparent;
+    padding: 0;
+    cursor: pointer;
+}
+
+.header-sub__btn-menu img {
+    display: block;
+    margin: 12px 10px 12px 0;
+
+}
+
+.header-sub__list {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.header-sub__item {
+    margin-right: 24px;
+}
+
+.header-sub__item-link {
+    margin-top: 15.5px;
+    margin-bottom: 15.5px;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 17px;
+    color: #3C3C3B;
+    transition: all 0.3s ease;
+}
+
+.header-sub__item-link:hover {
+    text-decoration: underline;
+    color: #FFFFFF99;
+}
+
+
+/* нижний хедер __ правая чать геолокация */
+
+.header-sub__utils {
+    width: 100%;
+    max-width: 493px;
+    margin-left: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.header-sub__input-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    margin-top: 10px;
+}
+
+.header-sub__search-input {
+    width: 100%;
+    padding-right: 24px;
+    border: none;
+    border-bottom: 1px solid #3C3C3B;
+    background-color: inherit;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 19px;
+    color: #FFFFFF99;
+}
+
+.header-sub__search-input::placeholder {
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 19px;
+    color: #4B565E99;
+}
+
+.header-sub__search-input:focus {
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    appearance: none;
+}
+
+.header-sub__search-input::-webkit-search-cancel-button {
+    display: none;
+}
+
+.header-sub__search-btn {
+    border: none;
+    background-color: transparent;
+    padding: 0;
+    display: block;
+    position: absolute;
+    right: 0;
+    bottom: 4px;
+    cursor: pointer;
+}
+
+.header-sub__location {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 24px;
+}
+
+.header-sub__location-img {
+    display: block;
+    margin-right: 4px;
+}
+
+.header-sub__сities {
+    appearance: none;
+    margin: 0;
+    padding: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    box-shadow: none;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 14px;
+    color: #FFFFFF;
+    cursor: pointer;
+}
+
+.header-sub__сities option {
+    color: #3C3C3B;
+}
