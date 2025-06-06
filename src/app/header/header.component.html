@@ -8,12 +8,12 @@
           class="header-main-menu-left-item-logo"
         />
         <nav class="navigation">
-          <a class="header-main-menu-left-item" routerLink="/">{{headerItem1}}</a>
-          <a class="header-main-menu-left-item" >{{newString}}</a>
-          <a class="header-main-menu-left-item">{{headerItem3}}</a>
-          <a class="header-main-menu-left-item" routerLink="users">{{headerItem4}}</a>
-          <a class="header-main-menu-left-item" routerLink="todos">{{headerItem5}}</a>
-          <span>{{ currentDate | date:'medium'}}</span>
+          <a class="header-main-menu-left-item" routerLink="/">{{ headerItem1 }}</a>
+          <a class="header-main-menu-left-item">{{ newString }}</a>
+          <a class="header-main-menu-left-item">{{ headerItem3 }}</a>
+          <a class="header-main-menu-left-item" routerLink="users">{{ headerItem4 }}</a>
+          <a class="header-main-menu-left-item" routerLink="todos">{{ headerItem5 }}</a>
+          <span>{{ currentDate | date:'medium' }}</span>
         </nav>
       </div>
       <div class="header-menu-right">
@@ -25,7 +25,7 @@
           <img src="assets/heart.svg" alt="heart" />
         </div>
         <div>
-          <button class="shopping-cart">
+          <button yellow class="shopping-cart">
             <img src="assets/basket.svg" alt="basket" class="basket" />
             Пусто
           </button>

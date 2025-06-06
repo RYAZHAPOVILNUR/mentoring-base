@@ -1,6 +1,7 @@
-import {Component} from "@angular/core";
-import {DatePipe, NgFor, NgIf} from "@angular/common";
-import {RouterLink} from "@angular/router";
+import { Component } from "@angular/core";
+import { DatePipe, NgFor, NgIf } from "@angular/common";
+import { RouterLink } from "@angular/router";
+import { YellowDirective } from "../directives/yellow.directive";
 
 
 const myString:string = 'О компании';
@@ -23,6 +24,7 @@ const newPages = [5,4,3,2,1];
     NgFor,
     RouterLink,
     DatePipe,
+    YellowDirective,
   ]
 })
 

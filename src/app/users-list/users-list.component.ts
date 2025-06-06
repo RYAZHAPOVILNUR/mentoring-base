@@ -7,6 +7,7 @@ import {TodosComponent} from "../todos/todos.component";
 import {UsersService} from "../users.service";
 import {MatSlideToggleModule} from "@angular/material/slide-toggle";
 import {CreateUserButtonComponent} from "./create-user-button/create-user-button.component";
+import {ShadowDirective} from "../directives/shadow.directive";
 
 export interface User{
   id: number,
@@ -42,6 +43,7 @@ export interface User{
     AsyncPipe,
     MatSlideToggleModule,
     CreateUserButtonComponent,
+    ShadowDirective,
   ],
   selector: 'app-users-list',
   standalone: true,

@@ -7,6 +7,8 @@ import {MatInput} from "@angular/material/input";
 import {NgIf} from "@angular/common";
 import {MAT_DIALOG_DATA, MatDialogClose} from "@angular/material/dialog";
 import {MatSnackBar} from "@angular/material/snack-bar";
+import {YellowDirective} from "../../directives/yellow.directive";
+import {reduce} from "rxjs";
 
 @Component({
   selector: 'app-create-user-button-dialog',
@@ -19,7 +21,9 @@ import {MatSnackBar} from "@angular/material/snack-bar";
     MatFormField,
     MatInput,
     NgIf,
-    MatDialogClose
+    MatDialogClose,
+    YellowDirective,
+
   ],
   templateUrl: './create-user-dialog.component.html',
   styleUrl: './create-user-dialog.component.scss'

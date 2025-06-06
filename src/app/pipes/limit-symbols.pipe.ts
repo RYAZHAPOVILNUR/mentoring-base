@@ -7,11 +7,13 @@ import {Pipe, PipeTransform} from "@angular/core";
 
 export class LimitSymbolsPipe implements PipeTransform {
   transform(text: string): string {
-    const limit = 20;
+
+    const limit:number = 20;
+
     if (text.length <= limit) {
       return text
     } else {
-      return text.slice(0, 20)+'...';
+      return text.slice(0, limit)+'...';
     }
   }
 }

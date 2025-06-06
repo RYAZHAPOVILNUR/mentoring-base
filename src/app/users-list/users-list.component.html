@@ -1,6 +1,6 @@
 <create-user-button-component (createUser)="createUser($event)"> </create-user-button-component>
 <div class="users-wrapper">
-  <div class="users-wrapper-cards" *ngFor="let user of usersService.users$ | async">
+  <div class="users-wrapper-cards" shadow *ngFor="let user of usersService.users$ | async">
     <app-user-card [user]="user" (deleteUser)="deleteUser($event)" (editUser)="editUser($event)"></app-user-card>
   </div>
 </div>

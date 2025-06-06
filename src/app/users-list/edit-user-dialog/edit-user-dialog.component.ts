@@ -7,6 +7,7 @@ import {MatInput} from "@angular/material/input";
 import {NgIf} from "@angular/common";
 import {User} from "../users-list.component";
 import {MatSnackBar} from "@angular/material/snack-bar";
+import {MatTooltip} from "@angular/material/tooltip";
 
 @Component({
     selector: "app-edit-user-dialog",
@@ -21,6 +22,7 @@ import {MatSnackBar} from "@angular/material/snack-bar";
       NgIf,
       ReactiveFormsModule,
       MatDialogClose,
+      MatTooltip,
     ]
   }
 )
@@ -29,6 +31,8 @@ export class EditUserDialogComponent {
   readonly data:{ user: User } = inject<{ user: User }>(MAT_DIALOG_DATA);
 
   private _snackBar = inject(MatSnackBar);
+
+  message = new FormControl('Редактировать данные пользователя')
 
 
   public form = new FormGroup({
