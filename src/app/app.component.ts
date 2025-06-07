@@ -1,13 +1,63 @@
+import { NgFor, NgIf } from '@angular/common';
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+
+
+
+const getMenuItem = (name: string) => { return name; }
+
+  const keepMenuItem: string = ('О компании');
+
+  const showMenuItem = getMenuItem(keepMenuItem);
+
+const newPages: number[] = [5,4,3,2,1];
+
+const menuItems: string[] = ['О компании', 'Каталог', 'Стройматериалы', 'Инструменты', 'Электрика', 'Интерьер и одежда'];
+
+
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, NgIf, NgFor],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'
 })
 export class AppComponent {
   title = 'mentoring-first-project';
+
+  isShowCatalog = true;
+
+  isShowAboutCompany = true;
+
+  isUpperCase = false;
+
+  readonly newPages: number[] = newPages;
+
+  readonly headeritem1 = 'Главная';
+
+  readonly aboutCompany = showMenuItem;
+
+  readonly headeritem2 = 'О компании';
+
+  readonly headeritem3 = 'Каталог';
+
+  header2item1 = 'Каталог';
+
+  header2item2 = 'Стройматериалы';
+
+  header2item3 = 'Инструменты';
+
+  header2item4 = 'Электрика';
+
+  header2item5 = 'Интерьер и одежда';
+
+    menuItems: string[] = menuItems;
+
+  changeMenuText(): void {
+    this.menuItems = this.menuItems.map(
+      (item: string) => this.isUpperCase ? item.toLowerCase() : item.toUpperCase()
+    );
+    this.isUpperCase = !this.isUpperCase;
+  }
 }

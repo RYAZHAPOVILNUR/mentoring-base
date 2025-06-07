@@ -5,11 +5,12 @@
         <img src="/assets/logo.svg" alt="логотип сайта"/>
       </div>
       <nav class="header-nav">
-        <a class="header-nav-item">Главная</a>
-        <a class="header-nav-item">О компании</a>
-        <a class="header-nav-item">Каталог</a>
+        <a class="header-nav-item">{{headeritem1}}</a>
+        <a class="header-nav-item">{{aboutCompany}}</a>
+        <a class="header-nav-item" *ngIf="isShowCatalog">{{headeritem3}}</a>
       </nav>
       <button (click)="isShowCatalog = !isShowCatalog">Скрыть/показать каталог</button>
+      <button (click)="changeMenuText()">Изменить текст</button>
     </div>
     <div class="header-right">
       <div class="icon-phone">
@@ -28,17 +29,15 @@
 <section class="header-buttom">
   <div class="content-container2">
     <div class="header-buttom-left">
-        <button class="icon-сatalog" type="button">
+        <button class="icon-catalog" type="button">
           <img src="/assets/catalogg.svg" alt="Каталог">
         </button>
-        <button class="buttom-сatalog">
-          Каталог
-        </button>
+        <button class="buttom-catalog">{{menuItems[1]}}</button>
       <div class="left-buttom-buttons">
-        <button class="left-buttom-button" type="button">Стройматериалы</button>
-        <button class="left-buttom-button" type="button">Инструменты</button>
-        <button class="left-buttom-button" type="button">Электрика</button>
-        <button class="left-buttom-button" type="button">Интерьер и одежда</button>
+        <button class="left-buttom-button" type="button">{{menuItems[2]}}</button>
+        <button class="left-buttom-button" type="button">{{menuItems[3]}}</button>
+        <button class="left-buttom-button" type="button">{{menuItems[4]}}</button>
+        <button class="left-buttom-button" type="button">{{menuItems[5]}}</button>
       </div>
     </div>
     <div class="header-buttom-right">
@@ -53,7 +52,8 @@
     </div>
   </div>
     <div>
-      <img class="big-banner" src="/assets/big-banner.jpg" alt="Большой плакат" style="width: 100%"/>
+      <button (click)="isShowAboutCompany = !isShowAboutCompany">Скрыть/показать баннер</button>
+      <img  *ngIf="isShowAboutCompany" class="big-banner" src="/assets/big-banner.jpg" alt="Большой плакат" style="width: 100%"/>
     </div>
 </section>
 
@@ -75,11 +75,8 @@
 
 <section class="item-cards">
   <div class="item-cards__pagination">
-    <button class="item-cards__pagination-button active-button">1</button>
-    <button class="item-cards__pagination-button">2</button>
-    <button class="item-cards__pagination-button">3</button>
-    <button class="item-cards__pagination-button">4</button>
-    <button class="item-cards__pagination-button">5</button>
+    <button class="item-cards__pagination-button active-button" *ngFor="let page of newPages">{{page}}</button>
+    <button class="item-cards__pagination-button" *ngFor="let page of newPages">{{page}}</button>
   </div>
   <div class="item-cards__grid">
     <div class="item-cards__grid-left">
