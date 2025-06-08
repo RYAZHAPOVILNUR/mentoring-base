@@ -52,8 +52,8 @@
     </div>
   </div>
     <div>
-      <button (click)="isShowAboutCompany = !isShowAboutCompany">Скрыть/показать баннер</button>
-      <img  *ngIf="isShowAboutCompany" class="big-banner" src="/assets/big-banner.jpg" alt="Большой плакат" style="width: 100%"/>
+      <button (click)="isShowBigBanner = !isShowBigBanner">Скрыть/показать баннер</button>
+      <img  *ngIf="isShowBigBanner" class="big-banner" src="/assets/big-banner.jpg" alt="Большой плакат" style="width: 100%"/>
     </div>
 </section>
 
@@ -76,7 +76,6 @@
 <section class="item-cards">
   <div class="item-cards__pagination">
     <button class="item-cards__pagination-button active-button" *ngFor="let page of newPages">{{page}}</button>
-    <button class="item-cards__pagination-button" *ngFor="let page of newPages">{{page}}</button>
   </div>
   <div class="item-cards__grid">
     <div class="item-cards__grid-left">

@@ -4,11 +4,11 @@ import { RouterOutlet } from '@angular/router';
 
 
 
-const getMenuItem = (name: string) => { return name; }
+const getMenuItem = (name: string) => { return name; };
 
   const keepMenuItem: string = ('О компании');
 
-  const showMenuItem = getMenuItem(keepMenuItem);
+  const showMenuItem: string = getMenuItem(keepMenuItem);
 
 const newPages: number[] = [5,4,3,2,1];
 
@@ -26,31 +26,31 @@ const menuItems: string[] = ['О компании', 'Каталог', 'Стро�
 export class AppComponent {
   title = 'mentoring-first-project';
 
-  isShowCatalog = true;
+  isShowCatalog: boolean = true;
 
-  isShowAboutCompany = true;
+  isShowBigBanner: boolean = true;
 
-  isUpperCase = false;
+  isUpperCase: boolean = false;
 
   readonly newPages: number[] = newPages;
 
-  readonly headeritem1 = 'Главная';
+  readonly headeritem1: string = 'Главная';
 
-  readonly aboutCompany = showMenuItem;
+  readonly aboutCompany: string = showMenuItem;
 
-  readonly headeritem2 = 'О компании';
+  readonly headeritem2: string = 'О компании';
 
-  readonly headeritem3 = 'Каталог';
+  readonly headeritem3: string = 'Каталог';
 
-  header2item1 = 'Каталог';
+  header2item1: string = 'Каталог';
 
-  header2item2 = 'Стройматериалы';
+  header2item2: string = 'Стройматериалы';
 
-  header2item3 = 'Инструменты';
+  header2item3:string = 'Инструменты';
 
-  header2item4 = 'Электрика';
+  header2item4: string = 'Электрика';
 
-  header2item5 = 'Интерьер и одежда';
+  header2item5: string = 'Интерьер и одежда';
 
     menuItems: string[] = menuItems;
 
