@@ -1,9 +1,10 @@
 
 import {NgFor, NgIf} from '@angular/common';
-import { Component } from '@angular/core';
+import {Component, inject} from '@angular/core';
 import {AppHeaderComponent} from "./header/header.component";
 import { RouterLink, RouterOutlet} from "@angular/router";
 import {MatSlideToggleModule} from "@angular/material/slide-toggle";
+import {UserService} from "./user.service";
 
 const myString:string = 'О компании';
 
@@ -61,5 +62,8 @@ export class AppComponent {
   readonly headerItem4 = 'Пользователи';
 
   protected readonly newPages = newPages;
+
+  constructor(public userService: UserService) {}
+
 }
 

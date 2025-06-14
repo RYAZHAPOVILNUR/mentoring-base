@@ -17,6 +17,14 @@
         </nav>
       </div>
       <div class="header-menu-right">
+        <ng-container *ngIf="userService.user$ | async as user; else showLogin">
+          <a class="header-main-menu-left-item" routerLink="admin" *ngIf="user.isAdmin">Админка</a>
+          <button mat-flat-button (click)="userService.logout()" *ngIf="user" (click)="logout()">Выйти</button>
+        </ng-container>
+        <ng-template #showLogin>
+          <button mat-flat-button (click)="userService.loginAsAdmin()">Войти как админ</button>
+          <button mat-flat-button (click)="userService.loginAsUser()">Войти как пользователь</button>
+        </ng-template>
         <div class="header-menu-right-item">
           <img src="assets/phone.svg" alt="phone" />
           <a href="+7 (965) 084-29-29">+7 (965) 084-29-29</a>
