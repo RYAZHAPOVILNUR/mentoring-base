@@ -1,7 +1,10 @@
-import { Component } from "@angular/core";
-import { DatePipe, NgFor, NgIf } from "@angular/common";
-import { RouterLink } from "@angular/router";
+import {Component, inject} from "@angular/core";
+import {AsyncPipe, DatePipe, NgFor, NgIf} from "@angular/common";
+import {Router, RouterLink} from "@angular/router";
 import { YellowDirective } from "../directives/yellow.directive";
+import {MatButton} from "@angular/material/button";
+import {UserService} from "../user.service";
+
 
 
 const myString:string = 'О компании';
@@ -25,10 +28,20 @@ const newPages = [5,4,3,2,1];
     RouterLink,
     DatePipe,
     YellowDirective,
+    MatButton,
+    AsyncPipe,
   ]
 })
 
 export class AppHeaderComponent {
+
+  constructor(public userService: UserService , private router: Router) {
+  }
+
+  logout() {
+    this.userService.logout();
+    this.router.navigate(['/']);
+  }
 
   headerAddonItem1 = ' Каталог ';
 
@@ -73,4 +86,5 @@ export class AppHeaderComponent {
   readonly newString = newString;
 
   protected readonly newPages = newPages;
+
 }

@@ -1,5 +1,10 @@
 <app-header></app-header>
 <router-outlet></router-outlet>
+<!--<div *ngIf="!userService.isAdmin()">-->
+<!--  <button (click)="userService.loginAsAdmin()">Войти как администратор</button>-->
+<!--  <button (click)="userService.loginAsUser()">Войти как пользователь</button>-->
+<!--</div>-->
+<!--<button (click)="userService.logout()">Выйти</button>-->
 <button (click)="isShowBanner = !isShowBanner">Явить/испарить касочника</button>
 <div class="banner">
   <img src="assets/banner.svg" alt="banner" class="banner-picture" *ngIf="isShowBanner" />
@@ -14,7 +19,7 @@
 <div class="content-container">
   <div class="product-cards">
     <div class="product-cards__pagination">
-      <button class="product-cards__pagination-button active-button" *ngFor="let item of newPages" r >{{item}}</button>
+      <button class="product-cards__pagination-button active-button" *ngFor="let item of newPages">{{item}}</button>
     </div>
     <div class="content-container">
       <div class="product-cards__grid">
