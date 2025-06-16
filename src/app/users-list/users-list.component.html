@@ -1,0 +1,14 @@
+
+<h2>КОМПОНЕНТ СПИСКА ЮЗЕРОВ</h2>
+
+<section class="user-list-block">
+    <div class="users-info" *ngFor="let item of users">
+        <p class="users-info-item1" style="margin-bottom: 10px;">{{(item).id}}</p>
+        <h3 class="users-info-item2" style="margin-bottom: 10px;">{{(item).name}}</h3>
+        <h6 class="users-info-item3" style="margin-bottom: 10px;">{{(item).username}}</h6>
+        <p class="users-info-item5" style="margin-bottom: 10px;">{{(item).website}}</p>
+        <p class="users-info-item6" style="margin-bottom: 10px;">{{(item).company.name}}</p>
+        <p class="users-info-item4" style="margin-bottom: 50px;">{{(item).email}}</p>
+        <button class="users-info-button" (click)="deleteUser(item.id)">УДАЛИТЬ ЮЗЕРА</button>
+    </div>
+</section>
