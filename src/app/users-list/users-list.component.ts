@@ -7,13 +7,25 @@ export interface User {
     id: number;
     name: string;
     username: string;
-    website: string;
     email: string;
+    address: {
+        street: string;
+        suite: string;
+        city: string;
+        zipcode: string;
+        geo: {
+            lat: string;
+            lng: string;
+        }
+    }
+    phone: string;
+    website: string;
     company: {
         name: string;
+        catchPhrase: string;
+        bs: string;
     }
 }
-Injectable()
 
 
 @Component({
@@ -32,20 +44,11 @@ export class UsersListComponent {
         this.apiService.get<User[]>('https://jsonplaceholder.typicode.com/users').subscribe(
             (response: User[]) => {
                 this.users = response;
-                console.log('USERS: ', this.users)
             }
         )
     }
     
     deleteUser(id: number) {
-        this.users = this.users.filter(
-            item => {
-                if (id === item.id) {
-                    return false
-                } else {
-                    return true;
-                }
-            }
-        )
-    }
+        this.users = this.users.filter((user: User) => user.id !== id);
+    }       
 }
