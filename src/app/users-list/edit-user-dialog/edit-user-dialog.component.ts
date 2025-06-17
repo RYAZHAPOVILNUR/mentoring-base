@@ -1,13 +1,12 @@
-import {Component, inject} from "@angular/core";
-import {MAT_DIALOG_DATA, MatDialogClose, MatDialogRef} from "@angular/material/dialog";
-import {FormControl, FormGroup, ReactiveFormsModule, Validators} from "@angular/forms";
-import {MatButton} from "@angular/material/button";
-import {MatError, MatFormField, MatLabel} from "@angular/material/form-field";
-import {MatInput} from "@angular/material/input";
-import {NgIf} from "@angular/common";
-import {User} from "../users-list.component";
-import {MatSnackBar} from "@angular/material/snack-bar";
-import {MatTooltip} from "@angular/material/tooltip";
+import { Component, inject} from "@angular/core";
+import { MAT_DIALOG_DATA, MatDialogClose, } from "@angular/material/dialog";
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from "@angular/forms";
+import { MatButton } from "@angular/material/button";
+import { MatError, MatFormField, MatLabel } from "@angular/material/form-field";
+import { MatInput } from "@angular/material/input";
+import { NgIf } from "@angular/common";
+import { User } from "../users-list.component";
+import { MatTooltip } from "@angular/material/tooltip";
 
 @Component({
     selector: "app-edit-user-dialog",
@@ -30,9 +29,7 @@ import {MatTooltip} from "@angular/material/tooltip";
 export class EditUserDialogComponent {
   readonly data:{ user: User } = inject<{ user: User }>(MAT_DIALOG_DATA);
 
-  private _snackBar = inject(MatSnackBar);
-
-  message = new FormControl('Редактировать данные пользователя')
+  message:FormControl<string | null> = new FormControl('Редактировать данные пользователя')
 
 
   public form = new FormGroup({

@@ -60,7 +60,6 @@ export class TodosComponent{
       title: formData.title,
       completed: formData.completed,
     });
-    console.log('Данные формы:',)
   }
 }
 
