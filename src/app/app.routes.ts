@@ -10,14 +10,16 @@ export const routes: Routes = [
     component: UsersListComponent,
     pathMatch: 'full'
   },
-  {path: 'todos',
+  {
+    path: 'todos',
     component: TodosComponent,
     pathMatch: 'full'
   },
-  {path: 'admin',
-    component:AdminComponent,
+  {
+    path: 'admin',
+    component: AdminComponent,
     pathMatch: 'full',
-    canActivate: [AuthGuard],
+    canActivate: [ AuthGuard ],
   }
 ];
 

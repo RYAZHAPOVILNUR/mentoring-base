@@ -1,6 +1,7 @@
 import {Component, EventEmitter, Input, Output} from "@angular/core";
 import {MatSlideToggleModule} from "@angular/material/slide-toggle";
 import {LimitSymbolsPipe} from "../../pipes/limit-symbols.pipe";
+import {Todo} from "../todos.component";
 
 @Component({
   imports: [MatSlideToggleModule, LimitSymbolsPipe],
@@ -13,10 +14,10 @@ import {LimitSymbolsPipe} from "../../pipes/limit-symbols.pipe";
 
 export class TodoCardComponent {
   @Input()
-  todo:any
+  todo!: Todo;
 
   @Output()
-  deleteTodo = new EventEmitter()
+  deleteTodo: EventEmitter<number> = new EventEmitter()
 
   onDeleteTodo(id: number){
     this.deleteTodo.emit(id)

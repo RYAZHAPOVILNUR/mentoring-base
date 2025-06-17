@@ -1,11 +1,11 @@
-import {Component, inject} from "@angular/core";
-import {AsyncPipe, DatePipe, NgFor, NgIf} from "@angular/common";
-import {Router, RouterLink} from "@angular/router";
+import { Component, } from "@angular/core";
+import { AsyncPipe, DatePipe, NgFor, NgIf } from "@angular/common";
+import { Router, RouterLink } from "@angular/router";
 import { YellowDirective } from "../directives/yellow.directive";
-import {MatButton} from "@angular/material/button";
-import {UserService} from "../user.service";
-
-
+import { MatButton } from "@angular/material/button";
+import { UserService } from "../user.service";
+import { MatDialog, } from "@angular/material/dialog";
+import { AuthDialogComponent } from "../auth-dialog/auth-dialog.component";
 
 const myString:string = 'О компании';
 
@@ -35,10 +35,24 @@ const newPages = [5,4,3,2,1];
 
 export class AppHeaderComponent {
 
-  constructor(public userService: UserService , private router: Router) {
+  constructor(public userService: UserService, private router: Router, private dialog: MatDialog) {
   }
 
-  logout() {
+  openLoginDialog(): void {
+    const ref = this.dialog.open(AuthDialogComponent, {
+      width: '300px',
+      data: { isAdmin: this.userService.isAdmin }
+    });
+    ref.afterClosed().subscribe(role => {
+      if (role === 'admin') {
+        this.userService.loginAsAdmin();
+      } else if (role === 'user') {
+        this.userService.loginAsUser();
+      }
+    });
+  }
+
+  logout(){
     this.userService.logout();
     this.router.navigate(['/']);
   }

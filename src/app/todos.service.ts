@@ -12,19 +12,13 @@ export class TodosService {
     this.todosSubject.next(todos);
   }
 
-  editTodo(editedTodo: Todo) {
+  editTodo(editedTodo: Todo): void {
     this.todosSubject.next(
       this.todosSubject.value.map(
-        (todo:Todo) =>{
-          if (todo.id !== editedTodo.id){
-            return editedTodo;
-          } else {
-            return todo;
-          }
-        }
+        todo => todo.id === editedTodo.id ? editedTodo : todo
       )
     )
-  }
+  };
 
   createTodo(todo: Todo) {
     this.todosSubject.next(
@@ -35,12 +29,8 @@ export class TodosService {
   deleteTodo(id: number) {
     this.todosSubject.next(
       this.todosSubject.value.filter(
-        (item: Todo):boolean   => {
-          if (id === item.id) {
-            return false
-          } else {
-            return true;
-          }
+        item => {
+          return item.id !== id
         }
       )
     )
