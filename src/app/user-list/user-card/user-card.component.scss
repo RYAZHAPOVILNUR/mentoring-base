@@ -1,0 +1,33 @@
+.user-card {
+  position: relative;
+}
+
+.date {
+  font-size: 0.7em;
+  background-color: rgb(255, 255, 255);
+  padding: 2px 5px;
+  border-radius: 4px;
+}
+
+
+.delete-button {
+  background-color: #bb5f5f;
+  border: none;
+  padding: 4px 5px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  margin-right: 5px;
+}
+
+
+
+.edit-button {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 4px 5px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}

@@ -1,0 +1,34 @@
+<div class="form-card">
+  <form class="form-card_style" [formGroup]="form" (ngSubmit)="submitForm()">
+    <div class="form-container">
+      <h1>CREATE Todo FORM </h1>
+
+      <mat-form-field>
+        <mat-label>user id</mat-label>
+        <input matInput formControlName="userId">
+        <mat-error>
+          id введено неправильно
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Title</mat-label>
+        <input matInput formControlName="title" placeholder="Введите заголовок">
+        <mat-error>
+          Title введено неправильно
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Задача завершена?</mat-label>
+        <input matInput formControlName="completed" placeholder="Да/Нет">
+        <mat-error>Некорректное значение</mat-error>
+      </mat-form-field>
+
+      <button mat-flat-button [disabled]="form.invalid">
+          Add Todo
+         <mat-icon>add</mat-icon>
+      </button>
+    </div>
+  </form>
+</div>
