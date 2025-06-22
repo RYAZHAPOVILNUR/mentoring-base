@@ -19,52 +19,19 @@ h2 {
         padding: 10px;
         background-color: #ECFAE5;
         
-        .users-info-id {
-            font-weight: 700px;
-            margin-bottom: 10px;
+        .users-info-container {
+         display: flex;
+         flex-direction: column;
+         gap: 10px;
         }
+        
         .users-info-name {
-           margin-bottom: 10px; 
+            font-weight: 700px;
+            color: #990066;
         }
+
         .users-info-username {
             color: #A1A0A0;
-            margin-bottom: 10px;
-        }
-        .users-info-email {
-           margin-bottom: 10px; 
-        }
-        .users-info-street {
-           margin-bottom: 10px; 
-        }
-        .users-info-suite {
-           margin-bottom: 10px; 
-        }
-        .users-info-city {
-           margin-bottom: 10px; 
-        }
-        .users-info-zipcode {
-           margin-bottom: 10px; 
-        }
-        .users-info-geolat {
-           margin-bottom: 10px; 
-        }
-        .users-info-geolng {
-           margin-bottom: 10px; 
-        }
-        .users-info-phone {
-           margin-bottom: 10px; 
-        }
-        .users-info-website {
-           margin-bottom: 10px; 
-        }
-        .users-info-companyname {
-           margin-bottom: 10px; 
-        }
-        .users-info-catchPhrase {
-           margin-bottom: 10px; 
-        }
-        .users-info-companybs {
-           margin-bottom: 10px; 
         }
         
         .users-info-button {

@@ -31,21 +31,22 @@ export interface User {
 @Component({
     selector: 'app-users-list',
     standalone: true,
-    imports: [NgFor],
+    imports: [NgFor],    
     templateUrl: './users-list.component.html',
     styleUrl: './users-list.component.scss',
 })
 export class UsersListComponent {
-  
+//   readonly usersApiService = inject(UsersApiService);
     readonly apiService = inject(HttpClient);
     users: User[] = [];
     
     constructor() {
         this.apiService.get<User[]>('https://jsonplaceholder.typicode.com/users').subscribe(
+        // this.usersApiService.getUsers().subscribe(
             (response: User[]) => {
                 this.users = response;
             }
-        )
+         )
     }
     
     deleteUser(id: number) {

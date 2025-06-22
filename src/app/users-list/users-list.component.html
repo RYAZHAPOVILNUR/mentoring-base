@@ -3,21 +3,23 @@
 
 <section class="user-list-block">
     <div class="users-info" *ngFor="let user of users">
-        <p class="users-info-id">{{ user.id }}</p>
-        <h3 class="users-info-name">{{ user.name }}</h3>
-        <h6 class="users-info-username">{{ user.username }}</h6>
-        <p class="users-info-email">{{ user.email }}</p>
-        <p class="users-info-street">{{ user.address.street }}</p>
-        <p class="users-info-suite">{{ user.address.suite }}</p>
-        <p class="users-info-city">{{ user.address.city }}</p>
-        <p class="users-info-zipcode">{{ user.address.zipcode }}</p>
-        <p class="users-info-geolat">{{ user.address.geo.lat }}</p>
-        <p class="users-info-geolng">{{ user.address.geo.lng }}</p>
-        <p class="users-info-phone">{{ user.phone }}</p>
-        <p class="users-info-website">{{ user.website }}</p>
-        <p class="users-info-companyname">{{ user.company.name }}</p>
-        <p class="users-info-catchPhrase">{{ user.company.catchPhrase }}</p>
-        <p class="users-info-companybs">{{ user.company.bs }}</p>
-        <button class="users-info-button" (click)="deleteUser (user.id)">УДАЛИТЬ ЮЗЕРА</button>
+        <div class="users-info-container">
+            <p>{{ user.id }}</p>
+            <h3 class="users-info-name">{{ user.name }}</h3>
+            <h6 class="users-info-username">{{ user.username }}</h6>
+            <p>{{ user.email }}</p>
+            <p>{{ user.address.street }}</p>
+            <p>{{ user.address.suite }}</p>
+            <p>{{ user.address.city }}</p>
+            <p>{{ user.address.zipcode }}</p>
+            <p>{{ user.address.geo.lat }}</p>
+            <p>{{ user.address.geo.lng }}</p>
+            <p>{{ user.phone }}</p>
+            <p>{{ user.website }}</p>
+            <p>{{ user.company.name }}</p>
+            <p>{{ user.company.catchPhrase }}</p>
+            <p>{{ user.company.bs }}</p>
+            <button class="users-info-button" (click)="deleteUser (user.id)">УДАЛИТЬ ЮЗЕРА</button>
+        </div>
     </div>
 </section>
