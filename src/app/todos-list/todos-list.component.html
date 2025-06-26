@@ -1,0 +1,7 @@
+<h2>КОМПОНЕНТ СПИСКА ЗАДАЧ</h2>
+
+<section class="todos-list-block">
+    <div class="todos-info" *ngFor="let todo of todos">
+        <app-todo-card [todo]="todo" (deleteTodo)="deleteTodo($event)"></app-todo-card>
+    </div>
+</section>

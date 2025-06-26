@@ -4,11 +4,11 @@ h2 {
    padding: 10px 0px; 
 }
 
-.user-list-block {
+.users-list-block {
     width: 1320px;
     margin: auto;
     display: flex;
-    flex-wrap: wrap;  
+    flex-wrap: wrap;
     
     .users-info {
         width: 250px; 
@@ -18,35 +18,5 @@ h2 {
         margin: 5px;
         padding: 10px;
         background-color: #ECFAE5;
-        
-        .users-info-container {
-         display: flex;
-         flex-direction: column;
-         gap: 10px;
-        }
-        
-        .users-info-name {
-            font-weight: 700px;
-            color: #990066;
-        }
-
-        .users-info-username {
-            color: #A1A0A0;
-        }
-        
-        .users-info-button {
-            font-size: 14px;
-            border: 2px solid #F0BA4E;
-            background-color: #FFFFFF;
-            border-radius: 50px;
-            border-width: 2px;
-            padding-top: 10px;
-			padding-right: 20px;
- 			padding-bottom: 10px;
- 			padding-left: 20px;
-            background-color: #F2F2F2;
-            margin-left: 29px;
-            margin-top: 40px;
-        }
     }
 }
