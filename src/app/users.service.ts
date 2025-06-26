@@ -16,21 +16,28 @@ export class UsersService {
     editUser(editedUser: User) {
         this.usersSubject$.next(
             this.usersSubject$.value.map(
-                user => user.id === editedUser.id ? editedUser : user
+                (user: User) => user.id === editedUser.id ? editedUser : user
             )
         )
     };
 
     createUser(user: User) { 
-        this.usersSubject$.next(
-            [ ...this.usersSubject$.value, user ]
+        const existingUser = this.usersSubject$.value.find(
+            currentElement => currentElement.email === user.email
         )
+
+        if(existingUser !== undefined) {
+            alert('Такой email уже зарегистрирован')
+        } else {
+            this.usersSubject$.next([ ...this.usersSubject$.value, user ])
+            alert('Новый user добавлен')
+        }
     };
 
     deleteUser(id: number) { 
         this.usersSubject$.next(
             this.usersSubject$.value.filter(
-                user => id === user.id ? false : true
+                (user: User) => id === user.id ? false : true
             )
         )
     };

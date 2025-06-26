@@ -16,21 +16,28 @@ export class TodosServise {
     editTodos(editTodos: Todo) {
         this.todosSubject$.next(
             this.todosSubject$.value.map(
-                todo => todo.id === editTodos.id ? editTodos : todo
+                (todo: Todo) => todo.id === editTodos.id ? editTodos : todo
             )
         )
     };
 
     createTodos(todo: Todo) {
-        this.todosSubject$.next(
-            [ ...this.todosSubject$.value, todo ]
+        const existingTodo = this.todosSubject$.value.find(
+            currentElement => currentElement.title === todo.title
         )
+
+        if(existingTodo !== undefined) {
+            alert('Такой title уже существует')
+        } else {
+            this.todosSubject$.next([ ...this.todosSubject$.value, todo ])
+                alert('Новая todo добавлена')
+        }
     };
 
     deleteTodos(id: number) {
         this.todosSubject$.next(
             this.todosSubject$.value.filter(
-                todo => id === todo.id ? false : true
+                (todo: Todo) => id === todo.id ? false : true
             )
         )
     };

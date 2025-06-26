@@ -4,16 +4,27 @@ import { Todo } from '../todo.interface';
 import { AsyncPipe, NgFor } from '@angular/common';
 import { TodoCardComponent } from './todo-card/todo-card.component';
 import { TodosServise } from '../todos.service';
+import { CreateTodoFormComponent } from '../create-todo-form/create-todo-form.component';
 
 @Component({
   selector: 'app-todos-list',
   standalone: true,
-  imports: [ NgFor, TodoCardComponent, AsyncPipe ],
+  imports: [ NgFor, TodoCardComponent, AsyncPipe, CreateTodoFormComponent ],
   templateUrl: './todos-list.component.html',
   styleUrl: './todos-list.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class TodosListComponent {
+
+   public createTodo(formData: any) {
+    this.todosService.createTodos({
+      id: new Date().getTime(),
+      userId: formData.userId,
+      title: formData.title,
+      completed: formData.completed
+    });
+  } 
+
   readonly todosApiService = inject(TodosApiService);
   readonly todosService = inject(TodosServise);
 
