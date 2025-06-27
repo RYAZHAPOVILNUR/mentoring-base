@@ -2,6 +2,7 @@ import { Component, inject } from '@angular/core';
 import { TodosApiService } from './todos-api.service';
 import { NgFor } from '@angular/common';
 import { TodoCardComponent } from "./todo-card/todo-card.component";
+import { User } from '../users-list/users-list.component';
 
 export interface Todo {
     userId: number;
@@ -24,8 +25,8 @@ export class TodosListComponent {
     
     constructor () {
         this.todosApiService.getTodos().subscribe(
-            (loading: any) => {
-                this.todos = loading;
+            (fetchedTodos: Todo[]) => {
+                this.todos = fetchedTodos;
             }
         )
     }

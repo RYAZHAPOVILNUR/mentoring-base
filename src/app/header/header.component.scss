@@ -35,11 +35,19 @@
 			cursor: pointer;
 		}
 		
+		.button1:hover {
+			background-color: #F0BA4E;
+		}
+		
 		.button2 {
 			border-radius: 50px;
 			background-color: #BCCCDC;
 			padding: 3px;
 			cursor: pointer;
+		}
+		
+		.button2:hover {
+			background-color: #F0BA4E;
 		}
 		
 		.button3 {
@@ -48,14 +56,29 @@
 			padding: 3px;
 			cursor: pointer;
 		}
+		
 		.button3:hover {
 			background-color: #F0BA4E;
 		}
 		
+		.active {
+			font-weight: bold;
+		}
+		
+		.button4 {
+			border-radius: 50px;
+			background-color: #BCCCDC;
+			padding: 3px;
+			cursor: pointer;
+		}
+		
+		.button4:hover {
+			background-color: #F0BA4E;
+		}
 		
 		.active {
-		font-weight: bold;
-	}
+			font-weight: bold;
+		}
 		
 	}
 	
