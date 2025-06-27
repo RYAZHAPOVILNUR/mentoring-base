@@ -25,7 +25,6 @@ export class UsersService {
         const existingUser = this.usersSubject$.value.find(
             currentElement => currentElement.email === user.email
         )
-
         if(existingUser !== undefined) {
             alert('Такой email уже зарегистрирован')
         } else {

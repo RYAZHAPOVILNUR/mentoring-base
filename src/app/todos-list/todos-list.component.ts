@@ -6,6 +6,13 @@ import { TodoCardComponent } from './todo-card/todo-card.component';
 import { TodosServise } from '../todos.service';
 import { CreateTodoFormComponent } from '../create-todo-form/create-todo-form.component';
 
+export interface CreateTodoInterface {
+  id: number;
+  userId: number;
+  title: string;
+  completed: boolean;
+}
+
 @Component({
   selector: 'app-todos-list',
   standalone: true,
@@ -16,7 +23,7 @@ import { CreateTodoFormComponent } from '../create-todo-form/create-todo-form.co
 })
 export class TodosListComponent {
 
-   public createTodo(formData: any) {
+   public createTodo(formData: CreateTodoInterface): void {
     this.todosService.createTodos({
       id: new Date().getTime(),
       userId: formData.userId,

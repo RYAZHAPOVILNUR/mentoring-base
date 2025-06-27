@@ -25,7 +25,6 @@ export class TodosServise {
         const existingTodo = this.todosSubject$.value.find(
             currentElement => currentElement.title === todo.title
         )
-
         if(existingTodo !== undefined) {
             alert('Такой title уже существует')
         } else {

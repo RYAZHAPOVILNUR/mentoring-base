@@ -9,6 +9,7 @@ import {
   ValidatorFn,
   Validators 
 } from '@angular/forms';
+import { Todo } from '../todo.interface';
 
 export function completedValidator(): ValidatorFn {
   return (control: AbstractControl): ValidationErrors | null => {
@@ -18,6 +19,12 @@ export function completedValidator(): ValidatorFn {
     };
     return { invalidCompleted: true };
   };
+}
+
+interface CreateTodoForm {
+  userId: FormControl<number | null>;
+  title: FormControl<string | null>;
+  completed: FormControl<string | null>;
 }
 
 @Component({
@@ -30,23 +37,34 @@ export function completedValidator(): ValidatorFn {
 export class CreateTodoFormComponent {
 
   @Output()
-  createTodo = new EventEmitter();
+  createTodo = new EventEmitter<Todo>();
 
-  public form = new FormGroup({
-    userId: new FormControl('', [Validators.required]),
-    title: new FormControl('', [Validators.required]),
-    completed: new FormControl('', [Validators.required, completedValidator()])
+  public form = new FormGroup<CreateTodoForm>({
+    userId: new FormControl<number | null>(null, [Validators.required]),
+    title: new FormControl<string | null>(null, [Validators.required]),
+    completed: new FormControl<string | null>(null, [Validators.required, completedValidator()])
   })
 
     private getCompletedValue(): boolean {
-    const value = this.form.get('completed')?.value!.trim().toLowerCase();
-    if (value === 'yes') 
-      return true;
-    else return false;
+    const value = this.form.value.completed?.trim().toLowerCase(); 
+    return value === 'yes';
   }
 
   public submitForm(): void {
-    this.createTodo.emit({ ...this.form.value, completed: this.getCompletedValue() });
+    if(this.form.invalid) return;
+
+    const { userId, title } = this.form.value;
+
+    if (userId === null || title === null || userId === undefined || title === undefined) return;
+
+    const newTodo: Todo = {
+      userId: userId,
+      id: 0,
+      title: title,
+      completed: this.getCompletedValue()
+    };
+
+    this.createTodo.emit(newTodo);
     this.form.reset();
   }
 

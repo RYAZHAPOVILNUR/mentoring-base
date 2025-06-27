@@ -1,6 +1,14 @@
 import { NgIf } from '@angular/common';
 import { Component, EventEmitter, Output } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { CreateUserInterface } from '../users-list/users-list.component';
+
+interface CreateUserForm {
+  name: FormControl<string | null>;
+  email: FormControl<string | null>;
+  website: FormControl<string | null>;
+  companyName: FormControl<string | null>;
+}
 
 @Component({
   selector: 'app-create-user-form',
@@ -12,18 +20,34 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
 export class CreateUserFormComponent {
 
   @Output()
-  createUser = new EventEmitter();
+  createUser = new EventEmitter<CreateUserInterface>();
 
-  public form = new FormGroup({
-    name: new FormControl('', [Validators.required, Validators.minLength(3)]),
-    email: new FormControl('', [Validators.required, Validators.email]),
-    website: new FormControl('', [Validators.required, Validators.minLength(3)]),
-    companyName: new FormControl('', [Validators.required, Validators.minLength(2)])
+  public form = new FormGroup<CreateUserForm>({
+    name: new FormControl<string | null>(null, [Validators.required, Validators.minLength(3)]),
+    email: new FormControl<string | null>(null, [Validators.required, Validators.email]),
+    website: new FormControl<string | null>(null, [Validators.required, Validators.minLength(3)]),
+    companyName: new FormControl<string | null>(null, [Validators.required, Validators.minLength(2)])
   });
 
   public submitForm(): void {
-    this.createUser.emit(this.form.value);
+    if (this.form.invalid) return;
+
+    const { name, email, website, companyName } = this.form.value;
+
+    if (name === null|| email === null || website === null || companyName === null ||
+        name === undefined || email === undefined || website === undefined || companyName === undefined
+      ) return;
+
+    const newUser: CreateUserInterface = {
+      id: 0,
+      name: name,
+      email: email,
+      website: website,
+      companyName: companyName
+    };
+      
+    this.createUser.emit(newUser);
     this.form.reset();
-  }
+  };
 
 }
