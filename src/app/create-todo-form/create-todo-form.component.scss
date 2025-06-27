@@ -1,0 +1,20 @@
+.create-todo-form {
+    display: flex;
+    flex-direction: column;
+    margin-left: 610px;
+}
+
+.form-input {
+    width: 190px;
+    height: 25px;
+}
+
+.btn {
+    width: 200px;
+    height: 30px;
+    margin-top: 40px;
+}
+
+.error-color {
+    color: #ff0000;
+}
