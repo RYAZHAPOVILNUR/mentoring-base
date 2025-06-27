@@ -2,17 +2,25 @@
     display: flex;
     flex-direction: column;
     margin-left: 610px;
-}
-
-.form-input {
-    width: 190px;
-    height: 25px;
+    align-items: flex-start;
+    margin-top: 30px;
 }
 
 .btn {
     width: 200px;
-    height: 30px;
-    margin-top: 40px;
+    height: 50px;
+    margin: 6px;
+    margin-top: 12px;
+    padding: 8px 12px;
+    font-weight: bold;
+    border-radius: 14px;
+}
+
+.add {
+    display: flex;
+    margin-left: 25px;
+    align-items: center;
+    gap: 10px;
 }
 
 .error-color {
