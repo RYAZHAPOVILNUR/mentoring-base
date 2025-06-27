@@ -1,0 +1,43 @@
+
+<div class="container" >
+<h1 class="h1">CREATE USER FORM</h1>
+   <form class="create" [formGroup]="form" (ngSubmit)="submitForm()">
+
+      <mat-form-field appearance="outline">
+         <mat-label>NAME</mat-label>
+         <input matInput placeholder="Enter your name" type="text" class="form-input" formControlName="name">
+         <mat-icon matSuffix color="primary">edit</mat-icon>
+         <mat-error>Слишком короткое имя</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+         <mat-label>USERNAME</mat-label>
+         <input matInput placeholder="Enter your last name" type="text" class="form-input" formControlName="username">
+         <mat-icon matSuffix color="primary">edit</mat-icon>
+         <mat-error>Слишком короткое имя</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+         <mat-label>EMAIL</mat-label>
+         <input matInput placeholder="adam@example.com" type="text" class="form-input" formControlName="email">
+         <mat-icon matSuffix color="primary">edit</mat-icon>
+         <mat-error>Требуется электронная почта</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+         <mat-label>WEBSITE</mat-label>
+         <input matInput placeholder="Maintain a website" type="text" class="form-input" formControlName="website">
+         <mat-icon matSuffix color="primary">edit</mat-icon>
+         <mat-error>Веб-сайт введен неправильно</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+         <mat-label>COMPANY.NAME</mat-label>
+         <input matInput placeholder="Laed your company" type="text" class="form-input" formControlName="companyName">
+         <mat-error>Введите компанию</mat-error> 
+         <mat-icon matSuffix color="primary">edit</mat-icon>
+      </mat-form-field>
+
+      <button type="submit" (click)="submitForm()" mat-raised-button color="primary" class="user" [disabled]="!form.valid"> <mat-icon>add</mat-icon> ADD USER</button>
+   </form>
+</div>
