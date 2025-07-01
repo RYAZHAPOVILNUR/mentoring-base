@@ -1,0 +1,15 @@
+<button matButton="filled" class="btn" (click)="openCreateDialog()">
+    <div class="add">
+        <mat-icon>add</mat-icon>
+        Add User
+    </div>
+</button>
+
+<div class="users-container">
+    <div class="user-card">
+        <div *ngFor="let user of usersService.users$ | async">
+            <app-user-card [user]="user" (deleteUser)="deleteUser($event)" 
+            (editUser)="editUser($event)"></app-user-card>
+        </div>
+    </div>
+</div>
