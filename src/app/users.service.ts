@@ -22,11 +22,10 @@ export class UsersService {
     };
 
     createUser(user: User) { 
-        const existingUser = this.usersSubject$.value.find(
-            currentElement => currentElement.email === user.email
+        const existingUser: User | undefined = this.usersSubject$.value.find(
+            (currentElement: User) => currentElement.email === user.email
         )
-
-        if(existingUser !== undefined) {
+        if(existingUser) {
             alert('Такой email уже зарегистрирован')
         } else {
             this.usersSubject$.next([ ...this.usersSubject$.value, user ])

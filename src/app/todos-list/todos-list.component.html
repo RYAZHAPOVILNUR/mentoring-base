@@ -1,7 +1,16 @@
-<app-create-todo-form (createTodo)="createTodo($event)"></app-create-todo-form>
+<button matButton="filled" class="btn" (click)="openCreateDialog()">
+    <div class="add">
+        <mat-icon>add</mat-icon>
+        Add Todo
+    </div>
+</button>
 
-<div class="todo-card">
-    <div *ngFor="let todo of todosService.todos$ | async" class="todo-item">
-        <app-todo-card [todo]="todo" (deleteTodo)="deleteTodo($event)"></app-todo-card>
+<div class="users-container">
+    <div class="todo-card">
+        <div *ngFor="let todo of todosService.todos$ | async" class="todo-item">
+            <app-todo-card [todo]="todo" (deleteTodo)="deleteTodo($event)" 
+            (editTodo)="editTodo($event)"></app-todo-card>
+        </div>
     </div>
 </div>
+

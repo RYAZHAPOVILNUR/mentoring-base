@@ -25,7 +25,6 @@ export class TodosServise {
         const existingTodo = this.todosSubject$.value.find(
             currentElement => currentElement.title === todo.title
         )
-
         if(existingTodo !== undefined) {
             alert('Такой title уже существует')
         } else {
@@ -34,12 +33,12 @@ export class TodosServise {
         }
     };
 
-    deleteTodos(id: number) {
+    deleteTodo(id: number) {
         this.todosSubject$.next(
             this.todosSubject$.value.filter(
                 (todo: Todo) => id === todo.id ? false : true
             )
         )
     };
-}
 
+}

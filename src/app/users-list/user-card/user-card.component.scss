@@ -1,18 +1,8 @@
-.user-info {
-  width: 240px; 
-  height: 230px; 
-  border: 1px solid black; 
-  margin: 5px; 
-  padding: 10px;
+.card {
+  max-width: 400px;
 }
 
-.user-info p {
-  margin: 4px 0;
-  font-size: 14px;
-  color: #666;
-}
-
-.delete-btn {
+.btn {
   margin-top: 12px;
   background-color: white;
   border: 2px solid #ff4d4f;

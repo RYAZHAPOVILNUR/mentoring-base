@@ -1,22 +1,22 @@
-.create-todo-form {
+.edit-user-form {
     display: flex;
     flex-direction: column;
-    margin-left: 610px;
     align-items: flex-start;
     margin-top: 30px;
+    margin: 70px 70px 70px 70px;
 }
 
 .btn {
     width: 200px;
     height: 50px;
     margin: 6px;
-    margin-top: 2px;
+    margin-top: 12px;
     padding: 8px 12px;
     font-weight: bold;
     border-radius: 14px;
 }
 
-.add {
+.edit {
     display: flex;
     margin-left: 25px;
     align-items: center;

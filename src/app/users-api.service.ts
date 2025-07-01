@@ -11,4 +11,5 @@ export class UsersApiService {
     getUsers() {
         return this.apiService.get<User[]>('https://jsonplaceholder.typicode.com/users')
     }
+    
 }

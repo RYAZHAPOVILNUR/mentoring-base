@@ -1,9 +1,14 @@
-<div class="todo-info">
-    <p>Автор задачи:</p>
-    <div>{{ todo.userId }}</div>
-    <p>Teкст задачи:</p>
-    <div>{{ todo.title }}</div>
-    <p>Задача завершена:</p>
-    <div>{{ todo.completed ? 'Yes':'No' }}</div>
-    <button (click)="ondeleteTodo(todo.id)" class="delete-btn">Delete todo</button>
-</div>
+<mat-card class = "card"> 
+    <mat-card-header> 
+        <mat-card-subtitle>UserID:</mat-card-subtitle>
+        <mat-card-title>{{ todo.userId }}</mat-card-title>
+        <mat-card-subtitle>Title:</mat-card-subtitle>
+        <mat-card-title>{{ todo.title }}</mat-card-title>
+        <mat-card-subtitle>Completed:</mat-card-subtitle>
+        <mat-card-title>{{ todo.completed ? 'Yes':'No' }}</mat-card-title>
+    </mat-card-header> 
+    <mat-card-actions> 
+        <button matButton (click)="openDeleteDialog()" class="btn">Delete todo</button > 
+        <button matButton (click)="openDialog()" class="btn">Edit todo</button > 
+    </mat-card-actions> 
+</mat-card>

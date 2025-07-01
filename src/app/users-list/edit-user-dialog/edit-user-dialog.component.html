@@ -1,4 +1,4 @@
-<form class="create-user-form" [formGroup]="form" (ngSubmit)="submitForm()">
+<form class="edit-user-form" [formGroup]="form">
 
     <mat-form-field > 
         <mat-label>Name</mat-label> 
@@ -44,10 +44,11 @@
         </div>
     </mat-form-field> 
 
-    <button matButton="filled" class="btn" [disabled]="form.invalid">
-        <div class="add">
-            <mat-icon>add</mat-icon>
-            Add User
+    <button matButton="filled" class="btn" [disabled]="form.invalid" 
+        [mat-dialog-close]="userWithUpdateFields">
+        <div class="edit">
+            <mat-icon>edit</mat-icon>
+            Edit User
         </div>
     </button>
 
