@@ -1,37 +1,35 @@
 import { Component, inject } from '@angular/core';
 import { TodosApiService } from './todos-api.service';
-import { NgFor } from '@angular/common';
+import { AsyncPipe, NgFor } from '@angular/common';
 import { TodoCardComponent } from "./todo-card/todo-card.component";
-import { User } from '../users-list/users-list.component';
+import { Todo } from './todo.interface';
+import { TodosService } from './todos.service';
 
-export interface Todo {
-    userId: number;
-    id: number;
-    title: string;
-    completed: boolean;
-}
+
+
 
 @Component({
   selector: 'app-todos-list',
   standalone: true,
-  imports: [NgFor, TodoCardComponent],
+  imports: [NgFor, TodoCardComponent, AsyncPipe],
   templateUrl: './todos-list.component.html',
   styleUrl: './todos-list.component.scss'
 })
 export class TodosListComponent {
     readonly todosApiService = inject(TodosApiService);
-    
-    todos: Todo[] = [];
+    readonly todosService = inject(TodosService);
     
     constructor () {
         this.todosApiService.getTodos().subscribe(
             (fetchedTodos: Todo[]) => {
-                this.todos = fetchedTodos;
+                this.todosService.setTodos(fetchedTodos);
             }
         )
     }
     
     deleteTodo(id: number) {
-        this.todos = this.todos.filter((todo: Todo) => todo.id !== id);
+        this.todosService.deleteTodo(id)
     }
 }
+
+export { Todo }

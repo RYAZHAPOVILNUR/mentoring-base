@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { Todo } from '../todos-list.component';
 
 @Component({
@@ -11,7 +11,7 @@ import { Todo } from '../todos-list.component';
 export class TodoCardComponent {
   
     @Input()
-  todo!: Todo[];
+  todo!: Todo;
   
     @Output()
     deleteTodo = new EventEmitter();

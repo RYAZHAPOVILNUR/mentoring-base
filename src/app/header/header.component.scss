@@ -26,6 +26,10 @@
 				margin-right: 25px;
 				color: #FFFFFF;
 			}
+			
+			.header-nav-item:hover {
+				background-color: #F0BA4E;
+			}
 		}
 		
 		.button1 {
@@ -61,10 +65,6 @@
 			background-color: #F0BA4E;
 		}
 		
-		.active {
-			font-weight: bold;
-		}
-		
 		.button4 {
 			border-radius: 50px;
 			background-color: #BCCCDC;
@@ -79,7 +79,6 @@
 		.active {
 			font-weight: bold;
 		}
-		
 	}
 	
 	

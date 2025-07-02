@@ -9,12 +9,12 @@ const getMenuItem = (name: string) => { return name; };
 
   const showMenuItem: string = getMenuItem(keepMenuItem);
   
-  const menuItems: string[] = ['Каталог', 'Стройматериалы', 'Инструменты', 'Электрика', 'Интерьер и одежда'];
+const menuItems: string[] = ['Каталог', 'Стройматериалы', 'Инструменты', 'Электрика', 'Интерьер и одежда'];
 
 
 @Component({
     selector: 'app-header',
-    imports: [NgIf, NgIf, RouterLink, RouterLinkActive],
+    imports: [NgIf, RouterLink, RouterLinkActive],
     standalone: true,
     templateUrl:'./header.component.html',
     styleUrl:'./header.component.scss',
