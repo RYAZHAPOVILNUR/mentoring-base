@@ -1,0 +1,7 @@
+<h2>КОМПОНЕНТ СПИСКА ЮЗЕРОВ</h2>
+
+<section class="users-list-block">
+    <div class="users-info"  *ngFor="let user of usersService.usersSubject | async">   
+        <app-user-card [user]="user" (deleteUser)="deleteUser($event)"></app-user-card>
+    </div> 
+</section>

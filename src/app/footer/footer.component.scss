@@ -1,0 +1,186 @@
+.footer {
+	height: 373px;
+	background-color: #4B565E;
+	margin-top: 60px;
+
+	.content-container4 {
+		width: 1320px;
+		margin: auto;
+		display: flex;
+		justify-content: space-between;
+
+		.footer__left {
+			display: flex;
+			justify-content: space-between;
+
+			.footer__left-logo2 {
+				padding-top: 40px;
+				width: 500px;
+
+				.footer__left-contact {
+					display: flex;
+					justify-content: space-between;
+
+					.footer__left-contact-info {
+						color: #FFFFFF;
+
+						.info-call-calling {
+							display: flex;
+							justify-content: space-between;
+							padding-top: 30px;
+
+							.info-call-calling-contact {
+								font-weight: 400px;
+								margin-top: 5px;
+								padding-right: 33px;
+								color: #FFFFFF99;
+							}
+						}
+
+						.info-calling-mobile {
+							margin-top: 5px;
+							margin-left: 30px;
+
+							.phone-number3 {
+								margin-top: 7px;
+							}
+						}
+					}
+
+					.footer__left-contact-email {
+						color: #FFFFFF;
+						padding-top: 30px;
+						width: 250px;
+
+						.email-icon {
+							display: flex;
+
+							.email-icon-text {
+								padding-top: 5px;
+								margin-left: 15px;
+								margin-bottom: 7px;
+								font-size: 12px;
+								color: #FFFFFF99;
+							}
+						}
+
+						.email-address {
+							margin-left: 41px;
+
+							.email-address1 {
+								color: #FFFFFF;
+							}
+
+							.email-address2 {
+								color: #FFFFFF;
+								margin-top: 10px;
+							}
+						}
+					}
+				}
+			}
+		}
+
+		.footer__right {
+			padding-top: 40px;
+
+			.footer__right-h3 {
+				font-size: 18px;
+				color: #FFFFFF;
+			}
+
+			.footer__right-text1 {
+				font-size: 14px;
+				font-weight: 400px;
+				color: #FFFFFF99;
+				padding-top: 20px;
+			}
+
+			.footer__right-text2 {
+				font-size: 14px;
+				font-weight: 400px;
+				color: #FFFFFF99;
+				padding-top: 8px;
+				margin-bottom: 35px;
+			}
+
+			.footer__right-border {
+				display: flex;
+				align-items: center;
+				background-color: #4B565E;
+				width: 523px;
+				height: 48px;
+				gap: 8px;
+				padding-right: 6px;
+				padding-left: 24px;
+				border-radius: 30px;
+				border-width: 1px;
+				border-radius: 50px;
+				border-width: 1px;
+				border: 2px solid #F0BA4E;
+			}
+
+			.footer__right-border a {
+				font-size: 12px;
+				font-weight: 400px;
+				color: #FFFFFF99;
+				padding-top: 3px;
+			}
+
+			.footer__right-border button {
+				font-size: 10px;
+				font-weight: 700px;
+				background-color: #F0BA4E;
+				color: #FFFFFF;
+				border-radius: 50px;
+				border-width: 1px;
+				border: 2px solid #F0BA4E;
+				padding-top: 11px;
+				padding-right: 18px;
+				padding-bottom: 11px;
+				padding-left: 18px;
+				gap: 10px;
+				margin-left: 248px;
+			}
+		}
+	}
+
+	.content-container-footer {
+		width: 1320px;
+		margin: auto;
+		// padding-bottom: 150px;
+
+		.footer-nav {
+			width: 249px;
+			height: 17px;
+			display: flex;
+			justify-content: space-between;
+			padding-top: 70px;
+			color: #FFFFFF;
+
+			.footer-nav-item {
+				font-size: 14px;
+				font-weight: 400px;
+			}
+		}
+
+		.footer-social-media {
+			display: flex;
+			justify-content: space-between;
+			margin-top: 45px;
+
+			.footer-social-icons {
+				display: flex;
+				justify-content: space-between;
+				width: 112px;
+				height: 24px;
+			}
+
+			.footer-social-yers {
+				font-size: 14px;
+				font-weight: 400px;
+				color: #FFFFFF99;
+			}
+		}
+	}
+}
