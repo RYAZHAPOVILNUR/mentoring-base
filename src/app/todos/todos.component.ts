@@ -4,11 +4,14 @@ import { RouterOutlet } from "@angular/router";
 import { UserCardComponent } from "../users-list/user-card/user-card.component";
 import { TodosApiService } from "../todos-api.service";
 import { TodoCardComponent } from "./todo-card/todo-card.component";
-import { TodosService } from "../todos.service";
 import { createTodoFormComponent } from "../create-todo-form/create-todo-form.component";
 import { MatSlideToggleModule } from "@angular/material/slide-toggle";
 import { MatError } from "@angular/material/form-field";
 import { MatSelectModule } from "@angular/material/select";
+import { selectTodos } from "./store/todos.selectors";
+import { Store } from "@ngrx/store";
+import { Observable } from "rxjs";
+import { TodosActions } from "./store/todos.actions";
 
 export interface Todo {
   userId: number,
@@ -16,7 +19,6 @@ export interface Todo {
   title: string,
   completed: boolean
 }
-
 
 @Component({
   imports: [
@@ -38,28 +40,35 @@ export interface Todo {
 })
 
 export class TodosComponent{
-  readonly todosApiService = inject(TodosApiService);
-  readonly todosService = inject(TodosService);
+  readonly todosApiService:TodosApiService = inject(TodosApiService);
+  private readonly store:Store<any> = inject(Store);
+  public readonly todo$:Observable<Todo[]> = this.store.select(selectTodos);
 
-  constructor(){
+  constructor() {
     this.todosApiService.getTodos().subscribe(
-      (response:Todo[]) => {
-        this.todosService.setTodos(response);
+      (response: Todo[]) => {
+        this.store.dispatch(TodosActions.set({ todos: response }))
       }
     )
   }
 
-  deleteTodo(id:number) {
-    this.todosService.deleteTodo(id);
+  deleteTodo(id: number) {
+    this.store.dispatch(TodosActions.delete({ id }))
+  }
+
+  editTodo(todo: any) {
+    this.store.dispatch(TodosActions.edit({ todo }))
   }
 
   public createTodo(formData: Todo) {
-    this.todosService.createTodo({
-      id: new Date().getTime(),
-      userId: formData.userId,
-      title: formData.title,
-      completed: formData.completed,
-    });
+    this.store.dispatch(TodosActions.create({
+      todo: {
+        id: new Date().getTime(),
+        userId: formData.userId,
+        title: formData.title,
+        completed: formData.completed,
+      }
+    }))
   }
 }
 

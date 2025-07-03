@@ -8,4 +8,5 @@
   <span class="info">Статус задачи:</span>
   <p class="info-filler">{{ getStatusText(todo.completed) }}</p>
   <button class="delete-btn" (click)="onDeleteTodo(todo.id)">Удалить задачу</button>
+  <button mat-flat-button color="primary" (click)="openDialog()">Редактировать задачу</button>
 </div>

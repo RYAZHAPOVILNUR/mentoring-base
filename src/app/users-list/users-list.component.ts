@@ -4,10 +4,12 @@ import {RouterOutlet} from "@angular/router";
 import {UsersApiService} from "../users-api.service";
 import {UserCardComponent} from "./user-card/user-card.component";
 import {TodosComponent} from "../todos/todos.component";
-import {UsersService} from "../users.service";
 import {MatSlideToggleModule} from "@angular/material/slide-toggle";
 import {CreateUserButtonComponent} from "./create-user-button/create-user-button.component";
 import {ShadowDirective} from "../directives/shadow.directive";
+import {Store} from "@ngrx/store";
+import {UsersActions} from "./store/users.actions";
+import {selectUsers} from "./store/users.selectors";
 
 export interface User{
   id: number,
@@ -54,34 +56,37 @@ export interface User{
 
 export class UsersListComponent {
   readonly usersApiService = inject(UsersApiService);
-  readonly usersService = inject(UsersService);
+  private readonly store = inject(Store);
+  public readonly user$ = this.store.select(selectUsers);
 
   constructor() {
-  this.usersApiService.getUsers().subscribe((users:User[]) => this.usersService.setUsers(users));
+    this.usersApiService.getUsers().subscribe((response: any) => {
+      this.store.dispatch(UsersActions.set({users: response}));
+    });
   }
+
   deleteUser(id: number) {
-    this.usersService.deleteUser(id);
+    this.store.dispatch(UsersActions.delete({ id }));
   }
 
-  editUser(user: any){
-    this.usersService.editUser({
-      ...user,
-      company:{
-          name:user.companyName
+  editUser(user: any) {
+    this.store.dispatch(UsersActions.edit({ user }))
+  }
+
+  public createUser(formData: any): void {
+    this.store.dispatch(
+      UsersActions.create({
+          user: {
+            id: new Date().getTime(),
+            name: formData.name,
+            email: formData.email,
+            website: formData.website,
+            company: {
+              name: formData.companyName,
+            }
+          }
         }
-    });
+      )
+    )
   }
-
-  public createUser(formData: any):void {
-    this.usersService.createUser({
-      id: new Date().getTime(),
-      name: formData.name,
-      email: formData.email,
-      website: formData.website,
-      company:{
-        name: formData.companyName,
-      }
-    });
-  }
-
 }

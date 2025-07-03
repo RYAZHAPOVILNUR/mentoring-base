@@ -32,7 +32,7 @@ export class createTodoFormComponent {
   public form = new FormGroup({
     userId: new FormControl(null, [Validators.required, Validators.minLength(1)]),
     title: new FormControl(null, [Validators.required, Validators.minLength(6)]),
-    completed: new FormControl(null, [Validators.required]),
+    completed: new FormControl(null, Validators.required),
   });
 
   submitForm(): void {
