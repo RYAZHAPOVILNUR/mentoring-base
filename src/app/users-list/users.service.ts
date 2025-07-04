@@ -2,38 +2,41 @@ import { Injectable } from "@angular/core";
 import { User } from "./user.interface";
 import { BehaviorSubject } from "rxjs";
 
-
-
-
 @Injectable({ providedIn: 'root' })
 export class UsersService {
-    usersSubject = new BehaviorSubject<User[]>([]);
+   private usersSubject = new BehaviorSubject<User[]>([]);
+   public users$ = this.usersSubject.asObservable();
     
-    setUsers(users: User[]) {
-        this.usersSubject.next(users);
+    setUsers(users$: User[]) {
+        this.usersSubject.next(users$);
     }
     
-    editUser(editedUser: User) {        
-        this.usersSubject.next(
-            this.usersSubject.value.map(
-                user => (
-                    user.id === editedUser.id ? editedUser : user
-                ) 
-            ) 
-        )
+    editUser(editedUser: User) {
+        const updatedUsers = this.usersSubject.value.map(
+            (user: User) => user.id === editedUser.id ? editedUser : user
+        );
+        
+        this.usersSubject.next(updatedUsers);
     }
     
     createUser(user: User) {
-        this.usersSubject.next(
-            [...this.usersSubject.value, user]
+        const existingUser = this.usersSubject.value.find(
+            currentElement => currentElement.email === user.email
         )
+        
+         if(existingUser !== undefined) {
+            alert('Такой email уже зарегистрирован!')
+        } else {
+            this.usersSubject.next([...this.usersSubject.value, user])
+            alert('Новый пользователь успешно добавлен!')
+        }
     }
     
     deleteUser(id: number) {       
         this.usersSubject.next(
              this.usersSubject.value.filter(
-                item => (
-                    id === item.id ? false : true
+                (user: User) => (
+                    id === user.id ? false : true
                 )
             )
         )

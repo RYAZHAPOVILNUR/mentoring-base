@@ -1,7 +1,10 @@
-<h2>КОМПОНЕНТ СПИСКА ЮЗЕРОВ</h2>
+
+<div class="user-form">
+    <app-create-user-form (createUser)="createUser($event)"></app-create-user-form>
+</div>
 
 <section class="users-list-block">
-    <div class="users-info"  *ngFor="let user of usersService.usersSubject | async">   
+    <div class="users-info"  *ngFor="let user of usersService.users$ | async">   
         <app-user-card [user]="user" (deleteUser)="deleteUser($event)"></app-user-card>
     </div> 
 </section>

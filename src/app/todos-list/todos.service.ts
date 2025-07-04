@@ -2,26 +2,22 @@ import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
 import { Todo } from './todo.interface';
 
-
-
-
 @Injectable({ providedIn: 'root' })
 export class TodosService {
-	todosSubject = new BehaviorSubject<Todo[]> ([])
+	private todosSubject = new BehaviorSubject<Todo[]> ([]);
+	public todos$ = this.todosSubject.asObservable();
 	
-	setTodos(todos: Todo[]) {
-		this.todosSubject.next(todos);
+	setTodos(todos$: Todo[]) {
+		this.todosSubject.next(todos$);
 	}
-		
-	editTodo(editedTodo: Todo) { 		
-		this.todosSubject.next(
-			this.todosSubject.value.map(
-				todo => (
-					todo.id === editedTodo.id ? editedTodo : todo
-				) 
-			) 
-		)
-	}
+	
+	editTodo(editedTodo: Todo) {
+    const updatedTodos = this.todosSubject.value.map(
+        (todo: Todo) => todo.id === editedTodo.id ? editedTodo : todo
+    );
+	
+    this.todosSubject.next(updatedTodos);
+}
 	
 	createTodo(todo: Todo) {
 		this.todosSubject.next(
@@ -32,8 +28,8 @@ export class TodosService {
 	deleteTodo(id: number) {       
         this.todosSubject.next(
              this.todosSubject.value.filter(
-                item => (
-                    id === item.id ? false : true
+                (todo: Todo) => (
+                    id === todo.id ? false : true
                 )
             )
         )
