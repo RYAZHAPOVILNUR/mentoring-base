@@ -1,0 +1,35 @@
+<h1>create-user-form</h1>
+
+<div style="margin: 30px 30px 30px 0px;">
+    <form  class="form-input1" [formGroup]="form" (ngSubmit)="submitForm()">
+        <p>NAME:</p>
+        <input type="text" class="form-input2" formControlName="name">
+        <div *ngIf="form.controls['name'].invalid && (form.controls['name'].dirty || form.controls['name'].touched)" class="alert">
+            <div *ngIf="form.controls['name'].errors">
+                ИМЯ ВВЕДЕНО НЕПРАВИЛЬНО
+            </div>
+        </div>
+        <p>EMAIL:</p>
+        <input type="text" class="form-input2" formControlName="email">
+        <div *ngIf="form.controls['email'].invalid && (form.controls['email'].dirty || form.controls['email'].touched)" class="alert">
+            <div *ngIf="form.controls['email'].errors">
+                EMEIL ВВЕДЕН НЕПРАВИЛЬНО
+            </div>
+        </div>
+        <p>WEBSITE:</p>
+        <input type="text" class="form-input2" formControlName="website">
+        <div *ngIf="form.controls['website'].invalid && (form.controls['website'].dirty || form.controls['website'].touched)" class="alert">
+            <div *ngIf="form.controls['website'].errors">
+                WEBSITE ВВЕДЕН НЕПРАВИЛЬНО
+            </div>
+        </div>
+        <p>COMPANY NAME:</p>
+        <input type="text" class="form-input2" formControlName="companyName">
+        <div *ngIf="form.controls['companyName'].invalid && (form.controls['companyName'].dirty || form.controls['companyName'].touched)" class="alert">
+            <div *ngIf="form.controls['companyName'].errors">
+                ИМЯ КОМПАНИИ ВВЕДЕНО НЕПРАВИЛЬНО
+            </div>
+        </div>
+        <button (click)="submitForm()" style="width: 150px;" [disabled]="form.invalid">CREATE USER</button>
+    </form>
+</div>

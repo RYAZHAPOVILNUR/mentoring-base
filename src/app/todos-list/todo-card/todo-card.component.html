@@ -1,0 +1,12 @@
+<div class="todos-info-conteiner">
+    <p>ТЕКСТ ЗАДАЧИ</p>
+    <div>{{ todo.title }}</div>
+
+    <p>АВТОР ЗАДАЧИ</p>
+    <div>{{ todo.userId }}</div>
+
+    <P>ЗАДАЧА ЗАВЕРШЕНА</P>
+    <div>{{ todo.completed ? 'ДА' : 'НЕТ' }}</div>
+    <button (click)=onDeleteTodo(todo.id)>УДАЛИТЬ ЗАДАЧУ</button>
+</div>
+
