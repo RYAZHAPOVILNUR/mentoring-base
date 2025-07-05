@@ -236,8 +236,6 @@
     align-items: center;
 }
 
-
-
 .product-name {
     font-size: 20px;
     font-weight: 600;
@@ -362,7 +360,7 @@
     height: 251px;
     margin-top: 56px;
     margin-bottom: 56px;
-    background-image: url(/assets/catalog_phone.png);
+    background-image: url('/assets/catalog_phone.png');
     background-position-x: right;
     background-position-y: bottom;
     background-repeat: no-repeat;

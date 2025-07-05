@@ -6,6 +6,7 @@ import { DeleteTodoDialogComponent } from '../delete-todo-dialog/delete-todo-dia
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
+import { SlicePipe } from '@angular/common';
 
 @Component({
   selector: 'app-todo-card',
@@ -14,7 +15,8 @@ import { MatButtonModule } from '@angular/material/button';
     MatDialogModule, 
     MatSnackBarModule, 
     MatCardModule, 
-    MatButtonModule, 
+    MatButtonModule,
+    SlicePipe
   ],
   templateUrl: './todo-card.component.html',
   styleUrl: './todo-card.component.scss' 

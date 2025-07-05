@@ -14,7 +14,7 @@ const newPages = [ 5, 4, 3, 2, 1 ];
 
 export class HomepageComponent {
 
-  isShowBanner = !false;
-  readonly newPages = newPages;
+  isShowBanner: boolean = !false;
+  readonly newPages: number[] = newPages;
 
 }

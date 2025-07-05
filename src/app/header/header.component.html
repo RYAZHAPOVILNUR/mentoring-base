@@ -15,7 +15,7 @@
         </div>
         <div class="header-right">
             <img src="/assets/Phone.svg" alt="">
-            <a class="phone-number" href="tel: +79650842929">+7 (965) 084-29-29</a>
+            <a class="phone-number" href="tel: +79650842929">{{ '+7 (965) 084-29-29' | removeDashes }}</a>
             <img class="heart" src="/assets/Heart.svg" alt="">
             <button class="cart">
                 <img class="img-cart" src="/assets/cart.svg" alt="">
@@ -31,7 +31,9 @@
                 <div class="header-nav-2-item" *ngFor="let item of menuItems">{{item}}</div>
             </nav>
             <button (click)="changeMenuText()">Нижний/верхний регистр</button>
+             
         </div>
+        <p>{{ today | date:'medium' }}</p>
         <div class="header-right-2">
             <form> 
                 <input class="search" type="search" placeholder="Поиск, например Круг зачистной">

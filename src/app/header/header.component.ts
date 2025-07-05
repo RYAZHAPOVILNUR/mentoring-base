@@ -1,6 +1,7 @@
-import { NgFor, NgIf } from '@angular/common';
+import { CommonModule, NgFor, NgIf } from '@angular/common';
 import { Component } from '@angular/core';
 import { RouterModule } from '@angular/router';
+import { RemoveDashesPipe } from '../pipes/remove-dashes.pipe';
 
 const upperCaseMenuItems = [ 
   'Каталог', 
@@ -19,21 +20,23 @@ const headermMenuItem: string = menuItem('О компании')
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [ NgFor, NgIf, RouterModule ],
+  imports: [ NgFor, NgIf, RouterModule, CommonModule, RemoveDashesPipe ],
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss'
 })
 export class HeaderComponent {
 
-  readonly aboutCompany = headermMenuItem;
+  readonly aboutCompany: string = headermMenuItem;
 
-  readonly headerItem1 = 'Главная';
-  readonly headerItem3 = 'Каталог';
+  readonly headerItem1: string = 'Главная';
+  readonly headerItem3: string = 'Каталог';
 
-  isShowCatalog = !false;
-  isUpperCase = true;
+  isShowCatalog: boolean = !false;
+  isUpperCase: boolean = true;
 
   menuItems: string[] = upperCaseMenuItems;
+  
+  today = new Date ();
 
   changeMenuText(): void {
     this.menuItems = upperCaseMenuItems.map(
