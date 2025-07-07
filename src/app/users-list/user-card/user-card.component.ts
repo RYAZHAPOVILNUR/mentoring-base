@@ -7,6 +7,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { DeleteUserDialogComponent } from '../delete-user-dialog/delete-user-dialog.component';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { CustomUpperCasePipe } from '../../pipes/upper-case.pipe';
+import { RedDirective } from '../../directives/red.directive';
 
 
 @Component({
@@ -17,7 +18,8 @@ import { CustomUpperCasePipe } from '../../pipes/upper-case.pipe';
     MatButtonModule, 
     MatDialogModule, 
     MatSnackBarModule,
-    CustomUpperCasePipe
+    CustomUpperCasePipe,
+    RedDirective
   ],
   templateUrl: './user-card.component.html',
   styleUrl: './user-card.component.scss'

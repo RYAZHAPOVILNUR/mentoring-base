@@ -8,6 +8,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { User } from '../../user.interface';
+import {MatTooltipModule} from '@angular/material/tooltip';
 
 @Component({
   selector: 'app-edit-user-dialog',
@@ -20,7 +21,8 @@ import { User } from '../../user.interface';
     MatSelectModule,
     MatIconModule,
     MatButtonModule,
-    MatDialogClose  
+    MatDialogClose,
+    MatTooltipModule  
   ],
   templateUrl: './edit-user-dialog.component.html',
   styleUrl: './edit-user-dialog.component.scss'
