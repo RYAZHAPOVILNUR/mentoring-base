@@ -1,6 +1,7 @@
-import { NgIf } from '@angular/common';
+import { JsonPipe, NgIf } from '@angular/common';
 import { Component, EventEmitter, Output, output } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { User } from '../users-list/user.interface';
 
 @Component({
   selector: 'app-create-user-form',
@@ -22,7 +23,6 @@ export class CreateUserFormComponent {
 	
 	public submitForm(): void {
 		this.createUser.emit(this.form.value);
-		//console.log(this.form.valid);
 		this.form.reset();
 		
 	}

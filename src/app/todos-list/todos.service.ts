@@ -20,9 +20,16 @@ export class TodosService {
 }
 	
 	createTodo(todo: Todo) {
-		this.todosSubject.next(
-			[...this.todosSubject.value, todo]
-		)
+        const existingTodo = this.todosSubject.value.find(
+            currentElement => currentElement.title === todo.title
+        )
+        
+         if(existingTodo !== undefined) {
+            alert('Такая задача уже зарегистрирована!')
+        } else {
+            this.todosSubject.next([...this.todosSubject.value, todo])
+            alert('Новая задача успешно добавлена!')
+        }
 	}
 	
 	deleteTodo(id: number) {       
