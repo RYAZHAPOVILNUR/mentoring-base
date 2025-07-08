@@ -1,0 +1,30 @@
+    
+.users-info-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    .users-info-name {
+        font-weight: 700px;
+        color: #990066;
+    }
+
+    .users-info-username {
+        color: #A1A0A0;
+    }
+    
+    .users-info-button {
+        font-size: 14px;
+        border: 2px solid #F0BA4E;
+        background-color: #DE4C8A;
+        border-radius: 50px;
+        border-width: 2px;
+        padding-top: 10px;
+        padding-right: 20px;
+        padding-bottom: 10px;
+        padding-left: 20px;
+        margin-left: 29px;
+        margin-top: 40px;
+    }
+}
+

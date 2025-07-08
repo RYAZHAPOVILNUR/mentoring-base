@@ -1,0 +1,8 @@
+<h1>create-todo-form</h1>
+
+<app-create-todo-form (createTodo)="createTodo($event)"></app-create-todo-form>
+<section class="todos-list-block">
+    <div class="todos-info" *ngFor="let todo of todosService.todos$ | async">
+        <app-todo-card [todo]="todo" (deleteTodo)="deleteTodo($event)"></app-todo-card>
+    </div>
+</section>

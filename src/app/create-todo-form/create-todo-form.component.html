@@ -1,0 +1,26 @@
+<div class="todo-forms">
+    <form class="todo-forms-inputs" [formGroup]="formTodo" (ngSubmit)="submitForm()">      
+        <p>ТЕКСТ ЗАДАЧИ</p>
+        <input type="text" formControlName="title">
+         <div *ngIf="formTodo.controls['title'].invalid && (formTodo.controls['title'].dirty || formTodo.controls['title'].touched)" class="notify">
+            <div *ngIf="formTodo.controls['title'].errors">
+                ТЕКСТ ЗАДАЧИ ВВЕДЕН НЕПРАВИЛЬНО
+            </div>
+        </div>      
+        <p>АВТОР ЗАДАЧИ</p>
+        <input type="text" formControlName="userId">
+        <div *ngIf="formTodo.controls['userId'].invalid && (formTodo.controls['userId'].dirty || formTodo.controls['userId'].touched)" class="notify">
+            <div *ngIf="formTodo.controls['userId'].errors">
+                АВТОР ЗАДАЧИ ВВЕДЕН НЕПРАВИЛЬНО
+            </div>
+        </div>         
+        <p>ЗАДАЧА ЗАВЕРШЕНА</p>
+        <input type="text" formControlName="completed">
+        <div *ngIf="formTodo.controls['completed'].invalid && (formTodo.controls['completed'].dirty || formTodo.controls['completed'].touched)" class="notify">
+            <div *ngIf="formTodo.controls['completed'].errors">
+                ОТВЕТ НЕКОРРЕКТЕН
+            </div>
+        </div>            
+        <button (click)="submitForm()" [disabled]="formTodo.invalid">CREATE TODO</button>                        
+    </form>
+</div>

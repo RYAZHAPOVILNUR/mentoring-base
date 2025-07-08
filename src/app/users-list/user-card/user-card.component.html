@@ -1,0 +1,20 @@
+
+<div class="users-info-container">
+    <p>{{ user.id }}</p>
+    <h3 class="users-info-name">{{ user.name }}</h3>
+    <h6 class="users-info-username">{{ user.username }}</h6>
+    <p>{{ user.email }}</p>
+    <p>{{ user.address?.street }}</p>
+    <p>{{ user.address?.suite }}</p>
+    <p>{{ user.address?.city }}</p>
+    <p>{{ user.address?.zipcode }}</p>
+    <p>{{ user.address?.geo?.lat }}</p>
+    <p>{{ user.address?.geo?.lng }}</p>
+    <p>{{ user.phone }}</p>
+    <p>{{ user.website }}</p>
+    <p>{{ user.company.name }}</p>
+    <p>{{ user.company.catchPhrase }}</p>
+    <p>{{ user.company.bs }}</p>
+    <button class="users-info-button" (click)=onDeleteUser(user.id)>УДАЛИТЬ ЮЗЕРА</button>
+</div>
+
