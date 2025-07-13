@@ -1,6 +1,7 @@
-import { JsonPipe, NgIf } from '@angular/common';
+import { NgIf } from '@angular/common';
 import { Component, EventEmitter, Output, } from '@angular/core';
 import { AbstractControl, FormControl, FormGroup, ReactiveFormsModule, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
+import { Todo } from '../todos-list/todo.interface';
 
 export function completedValidator(): ValidatorFn {
 	return (control: AbstractControl): ValidationErrors | null => {
@@ -10,6 +11,13 @@ export function completedValidator(): ValidatorFn {
 		}
 		return { invalidCompleted: true };
 	}
+}
+
+interface CreateTodoForm {
+    userId: number;
+    id: number;
+    title: string;
+    completed: string;
 }
 
 @Component({
@@ -22,24 +30,25 @@ export function completedValidator(): ValidatorFn {
 export class CreateTodoFormComponent {
 	
 	@Output()
-	createTodo = new EventEmitter();
+	createTodo = new EventEmitter<Todo>();
 	
 	public formTodo = new FormGroup({
-		title: new FormControl('', [Validators.required, Validators.minLength(2)]),
-		userId: new FormControl('', [Validators.required, Validators.minLength(2)]),
-		completed: new FormControl('',[Validators.required, completedValidator()])
+		title: new FormControl <string>('', [Validators.required, Validators.minLength(2)]),
+		userId: new FormControl<number | null>( null, [Validators.required, Validators.minLength(2)]),
+		completed: new FormControl<string>('', [Validators.required, completedValidator()]),
+		id: new FormControl<number>(new Date().getTime()),
 	});
 		
 	private getCompletedValue(): boolean {
 		const value = this.formTodo.get('completed')?.value!.trim().toLowerCase()
-		if (value === 'да')
-			return true
-		else return false;
+		return value === 'да' ? true : false
 	}
 	
 	public submitForm(): void {
-		this.createTodo.emit({ ...this.formTodo.value, completed: this.getCompletedValue() });
-		this.formTodo.reset();
-	}			
-  }
+		const formValue = this.formTodo.value as CreateTodoForm
+		const todo: Todo = {  ...formValue, completed: this.getCompletedValue() }
+	 	this.createTodo.emit(todo);
+	 	this.formTodo.reset(); 
+	}
+}
 

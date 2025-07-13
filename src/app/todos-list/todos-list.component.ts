@@ -5,7 +5,6 @@ import { TodoCardComponent } from "./todo-card/todo-card.component";
 import { Todo } from './todo.interface';
 import { TodosService } from './todos.service';
 import { CreateTodoFormComponent } from '../create-todo-form/create-todo-form.component';
-export { Todo }
 
 @Component({
   selector: 'app-todos-list',
@@ -32,11 +31,7 @@ export class TodosListComponent {
     }
     
     public createTodo(formData: Todo) {
-        this.todosService.createTodo({
-            id: new Date().getTime(),
-            title: formData.title,
-            userId: formData.userId,
-            completed: formData.completed
-        });
+        this.todosService.createTodo(formData)
     }
 }
+

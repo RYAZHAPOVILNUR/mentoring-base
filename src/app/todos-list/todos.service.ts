@@ -12,23 +12,23 @@ export class TodosService {
 	}
 	
 	editTodo(editedTodo: Todo) {
-    const updatedTodos = this.todosSubject.value.map(
-        (todo: Todo) => todo.id === editedTodo.id ? editedTodo : todo
-    );
-	
-    this.todosSubject.next(updatedTodos);
-}
+        const updatedTodos = this.todosSubject.value.map(
+            (todo: Todo) => todo.id === editedTodo.id ? editedTodo : todo
+        );
+        
+        this.todosSubject.next(updatedTodos);
+    }
 	
 	createTodo(todo: Todo) {
-        const existingTodo = this.todosSubject.value.find(
-            currentElement => currentElement.title === todo.title
-        )
+        const existingTodo: Todo | undefined = this.todosSubject.value.find(
+            (currentElement: Todo) => currentElement.title === todo.title
+        );
         
-         if(existingTodo !== undefined) {
-            alert('Такая задача уже зарегистрирована!')
+        if(existingTodo !== undefined) {
+            alert('Такая задача уже зарегистрирована!');
         } else {
-            this.todosSubject.next([...this.todosSubject.value, todo])
-            alert('Новая задача успешно добавлена!')
+            this.todosSubject.next([...this.todosSubject.value, todo]);
+            alert('Новая задача успешно добавлена!');
         }
 	}
 	

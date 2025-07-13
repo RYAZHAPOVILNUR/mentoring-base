@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { Todo } from '../todos-list.component';
+import { Todo } from '../todo.interface';
 
 @Component({
   selector: 'app-todo-card',

@@ -1,7 +1,8 @@
 import { HttpClient } from "@angular/common/http";
 import { inject, Injectable } from "@angular/core";
 import { Observable } from "rxjs";
-import { User } from "./users-list.component";
+import { User } from "./user.interface";
+
 
 @Injectable({ providedIn: 'root' })
 export class UsersApiService {
