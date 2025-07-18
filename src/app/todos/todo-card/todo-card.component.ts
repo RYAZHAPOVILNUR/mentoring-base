@@ -2,10 +2,9 @@ import {Component, EventEmitter, inject, Input, Output} from "@angular/core";
 import {MatSlideToggleModule} from "@angular/material/slide-toggle";
 import {LimitSymbolsPipe} from "../../pipes/limit-symbols.pipe";
 import {Todo} from "../todos.component";
-import {EditUserDialogComponent} from "../../users-list/edit-user-dialog/edit-user-dialog.component";
-import {EditTodoDialogComponent} from "../edit-todo-dialog/edit-todo-dialog.component";
 import {MatDialog} from "@angular/material/dialog";
 import {MatButton} from "@angular/material/button";
+import {EditTodoDialogComponent} from "../../edit-todo-dialog/edit-todo-dialog.component";
 
 @Component({
   imports: [MatSlideToggleModule, LimitSymbolsPipe, MatButton],
@@ -26,7 +25,7 @@ export class TodoCardComponent {
   @Output()
   editTodo = new EventEmitter();
 
-  readonly dialog = inject(MatDialog);
+  readonly dialog:MatDialog = inject(MatDialog);
 
   onDeleteTodo(id: number){
     this.deleteTodo.emit(id)

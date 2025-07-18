@@ -21,6 +21,6 @@
     <mat-error *ngIf="form.get('companyName')?.hasError('required')">Поле обязательно к заполнению</mat-error>
   </mat-form-field>
   <button mat-raised-button  color="primary" [matTooltip]="message.value || ''" [disabled]="form.invalid" [mat-dialog-close]="userWithUpdatedFields">
-    EDIT USER
+    EDIT TODO
   </button>
 </form>

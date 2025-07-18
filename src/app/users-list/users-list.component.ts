@@ -1,7 +1,6 @@
 import {ChangeDetectionStrategy, Component, inject} from "@angular/core";
 import {AsyncPipe, NgForOf} from "@angular/common";
 import {RouterOutlet} from "@angular/router";
-import {UsersApiService} from "../users-api.service";
 import {UserCardComponent} from "./user-card/user-card.component";
 import {TodosComponent} from "../todos/todos.component";
 import {MatSlideToggleModule} from "@angular/material/slide-toggle";
@@ -55,14 +54,11 @@ export interface User{
 })
 
 export class UsersListComponent {
-  readonly usersApiService = inject(UsersApiService);
   private readonly store = inject(Store);
   public readonly user$ = this.store.select(selectUsers);
 
   constructor() {
-    this.usersApiService.getUsers().subscribe((response: any) => {
-      this.store.dispatch(UsersActions.set({users: response}));
-    });
+    this.loadUsers()
   }
 
   deleteUser(id: number) {
@@ -71,6 +67,10 @@ export class UsersListComponent {
 
   editUser(user: any) {
     this.store.dispatch(UsersActions.edit({ user }))
+  }
+
+  loadUsers(){
+    this.store.dispatch(UsersActions.loadUsers())
   }
 
   public createUser(formData: any): void {

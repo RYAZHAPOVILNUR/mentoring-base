@@ -25,5 +25,9 @@ export const todoReducer = createReducer(
   on(TodosActions.delete, (state, payload) => ({
     ...state,
     todos: state.todos.filter((todo) => todo.id !== payload.id)
+  })),
+  on(TodosActions.loadTodosSuccess, (state, { todos }) => ({
+    ...state,
+    todos: todos
   }))
 );

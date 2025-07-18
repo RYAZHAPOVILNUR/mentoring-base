@@ -1,8 +1,7 @@
-import { Component, inject,} from "@angular/core";
+import {Component, inject, OnInit,} from "@angular/core";
 import { AsyncPipe, NgForOf, NgIf} from "@angular/common";
 import { RouterOutlet } from "@angular/router";
 import { UserCardComponent } from "../users-list/user-card/user-card.component";
-import { TodosApiService } from "../todos-api.service";
 import { TodoCardComponent } from "./todo-card/todo-card.component";
 import { createTodoFormComponent } from "../create-todo-form/create-todo-form.component";
 import { MatSlideToggleModule } from "@angular/material/slide-toggle";
@@ -39,17 +38,15 @@ export interface Todo {
   templateUrl: 'todos.component.html'
 })
 
-export class TodosComponent{
-  readonly todosApiService:TodosApiService = inject(TodosApiService);
+export class TodosComponent implements OnInit{
   private readonly store:Store<any> = inject(Store);
   public readonly todo$:Observable<Todo[]> = this.store.select(selectTodos);
 
   constructor() {
-    this.todosApiService.getTodos().subscribe(
-      (response: Todo[]) => {
-        this.store.dispatch(TodosActions.set({ todos: response }))
-      }
-    )
+  }
+
+  ngOnInit(): void {
+    this.loadTodos();
   }
 
   deleteTodo(id: number) {
@@ -58,6 +55,10 @@ export class TodosComponent{
 
   editTodo(todo: any) {
     this.store.dispatch(TodosActions.edit({ todo }))
+  }
+
+  loadTodos(){
+    this.store.dispatch(TodosActions.loadTodos())
   }
 
   public createTodo(formData: Todo) {

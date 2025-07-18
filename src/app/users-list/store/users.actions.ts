@@ -1,4 +1,4 @@
-import { createActionGroup, props } from "@ngrx/store";
+import {createActionGroup, emptyProps, props} from "@ngrx/store";
 import { User } from "../users-list.component";
 
 export const UsersActions = createActionGroup({
@@ -9,10 +9,17 @@ export const UsersActions = createActionGroup({
     'edit': props<{ user: User }>(),
 
     'create': props<{ user: User }>(),
+
     'delete': props<{ id:number }>(),
+
+    'loadUsers': emptyProps(),
+
+    'loadUsersSuccess': props<{ users: User[] }>(),
+
+    'loadUsersFailed': props<{ error: string }>(),
   }
-})
+});
 
 
-// deleteUser(id: number) {}
+
 

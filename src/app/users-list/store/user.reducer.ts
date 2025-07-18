@@ -25,5 +25,11 @@ export const userReducer = createReducer(
   on(UsersActions.delete, (state, payload) => ({
     ...state,
       users: state.users.filter((user) => user.id !== payload.id)
-  }))
+  })),
+    on(UsersActions.loadUsersSuccess, (state, { users }) => ({
+        ...state,
+        users: users
+      }
+    ))
 );
+
