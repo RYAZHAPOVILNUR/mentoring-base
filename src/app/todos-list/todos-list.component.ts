@@ -7,12 +7,12 @@ import { TodosService } from './todos.service';
 import { CreateTodoFormComponent } from '../create-todo-form/create-todo-form.component';
 
 @Component({
-  selector: 'app-todos-list',
-  standalone: true,
-  imports: [NgFor, TodoCardComponent, AsyncPipe, CreateTodoFormComponent],
-  templateUrl: './todos-list.component.html',
-  styleUrl: './todos-list.component.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush
+    selector: 'app-todos-list',
+    standalone: true,
+    imports: [ NgFor, TodoCardComponent, AsyncPipe, CreateTodoFormComponent ],
+    templateUrl: './todos-list.component.html',
+    styleUrl: './todos-list.component.scss',
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class TodosListComponent {
     readonly todosApiService = inject(TodosApiService);
@@ -31,7 +31,7 @@ export class TodosListComponent {
     }
     
     public createTodo(formData: Todo) {
-        this.todosService.createTodo(formData)
+        this.todosService.createTodo(formData);
     }
 }
 

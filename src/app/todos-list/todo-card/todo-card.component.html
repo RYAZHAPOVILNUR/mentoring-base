@@ -6,7 +6,8 @@
     <div>{{ todo.userId }}</div>
 
     <P>ЗАДАЧА ЗАВЕРШЕНА</P>
-    <div>{{ todo.completed ? 'ДА' : 'НЕТ' }}</div>
-    <button (click)=onDeleteTodo(todo.id)>УДАЛИТЬ ЗАДАЧУ</button>
+    <div>{{ todo.completed ? "ДА" : "НЕТ" }}</div>
+    <button class="todos-info-conteiner__button" (click)="onDeleteTodo(todo.id)">
+        УДАЛИТЬ ЗАДАЧУ
+    </button>
 </div>
-

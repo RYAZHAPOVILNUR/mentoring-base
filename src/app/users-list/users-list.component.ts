@@ -9,7 +9,7 @@ import { CreateUserFormComponent } from "../create-user-form/create-user-form.co
 @Component({
     selector: 'app-users-list',
     standalone: true,
-    imports: [NgFor, UserCardComponent, AsyncPipe, CreateUserFormComponent],    
+    imports: [NgFor, UserCardComponent, AsyncPipe, CreateUserFormComponent,],    
     templateUrl: './users-list.component.html',
     styleUrl: './users-list.component.scss',
     changeDetection: ChangeDetectionStrategy.OnPush
@@ -30,7 +30,7 @@ export class UsersListComponent {
     this.usersService.deleteUser(id);  
     }
      
-      public createUser(formData: CreateUser) {
+    public createUser(formData: CreateUser) {        
         this.usersService.createUser({
             id: new Date().getTime(),
             name: formData.name,

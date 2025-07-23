@@ -1,7 +1,24 @@
-import { NgIf } from '@angular/common';
-import { Component, EventEmitter, Output, } from '@angular/core';
-import { AbstractControl, FormControl, FormGroup, ReactiveFormsModule, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
-import { Todo } from '../todos-list/todo.interface';
+import {
+	Component,
+	EventEmitter,
+	Output,
+	ViewEncapsulation,
+} from '@angular/core';
+import {
+	AbstractControl,
+	FormControl,
+	FormGroup,
+	FormsModule,
+	ReactiveFormsModule,
+	ValidationErrors,
+	ValidatorFn,
+	Validators,
+} from '@angular/forms';
+import { Todo, CreateTodoForm } from '../todos-list/todo.interface';
+import { MatButtonModule } from '@angular/material/button';
+import { MatInputModule } from '@angular/material/input';
+import { MatIconModule } from '@angular/material/icon';
+import { MatFormFieldModule } from '@angular/material/form-field';
 
 export function completedValidator(): ValidatorFn {
 	return (control: AbstractControl): ValidationErrors | null => {
@@ -10,45 +27,53 @@ export function completedValidator(): ValidatorFn {
 			return null;
 		}
 		return { invalidCompleted: true };
-	}
-}
-
-interface CreateTodoForm {
-    userId: number;
-    id: number;
-    title: string;
-    completed: string;
+	};
 }
 
 @Component({
-  selector: 'app-create-todo-form',
-  standalone: true,
-  imports: [ReactiveFormsModule, NgIf],
-  templateUrl: './create-todo-form.component.html',
-  styleUrl: './create-todo-form.component.scss'
+	selector: 'app-create-todo-form',
+	standalone: true,
+	imports: [
+		ReactiveFormsModule,
+		MatButtonModule,
+		MatInputModule,
+		MatIconModule,
+		FormsModule,
+		MatFormFieldModule,
+	],
+	templateUrl: './create-todo-form.component.html',
+	styleUrl: './create-todo-form.component.scss',
+	encapsulation: ViewEncapsulation.None,
 })
 export class CreateTodoFormComponent {
-	
 	@Output()
 	createTodo = new EventEmitter<Todo>();
-	
+
 	public formTodo = new FormGroup({
-		title: new FormControl <string>('', [Validators.required, Validators.minLength(2)]),
-		userId: new FormControl<number | null>( null, [Validators.required, Validators.minLength(2)]),
-		completed: new FormControl<string>('', [Validators.required, completedValidator()]),
+		title: new FormControl<string>('', [
+			Validators.required,
+			Validators.minLength(2),
+		]),
+		userId: new FormControl<number | null>(null, [
+			Validators.required,
+			Validators.minLength(2),
+		]),
+		completed: new FormControl<string>('', [
+			Validators.required,
+			completedValidator(),
+		]),
 		id: new FormControl<number>(new Date().getTime()),
 	});
-		
+
 	private getCompletedValue(): boolean {
-		const value = this.formTodo.get('completed')?.value!.trim().toLowerCase()
-		return value === 'да' ? true : false
+		const value = this.formTodo.get('completed')?.value!.trim().toLowerCase();
+		return value === 'да' ? true : false;
 	}
-	
+
 	public submitForm(): void {
-		const formValue = this.formTodo.value as CreateTodoForm
-		const todo: Todo = {  ...formValue, completed: this.getCompletedValue() }
-	 	this.createTodo.emit(todo);
-	 	this.formTodo.reset(); 
+		const formValue = this.formTodo.value as CreateTodoForm;
+		const todo: Todo = { ...formValue, completed: this.getCompletedValue() };
+		this.createTodo.emit(todo);
+		this.formTodo.reset();
 	}
 }
-

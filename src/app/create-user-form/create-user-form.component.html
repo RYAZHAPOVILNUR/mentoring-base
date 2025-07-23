@@ -1,33 +1,35 @@
-<div class="user-forms" >
-    <form  class="user-forms-inputs" [formGroup]="form" (ngSubmit)="submitForm()">
-        <p>NAME:</p>
-        <input class="input" type="text" formControlName="name">
-        <div *ngIf="form.controls['name'].invalid && (form.controls['name'].dirty || form.controls['name'].touched)" class="alert">
-            <div *ngIf="form.controls['name'].errors">
-                ИМЯ ВВЕДЕНО НЕПРАВИЛЬНО
-            </div>
-        </div>
-        <p>EMAIL:</p>
-        <input class="input" type="text" formControlName="email">
-        <div *ngIf="form.controls['email'].invalid && (form.controls['email'].dirty || form.controls['email'].touched)" class="alert">
-            <div *ngIf="form.controls['email'].errors">
-                EMEIL ВВЕДЕН НЕПРАВИЛЬНО
-            </div>
-        </div>
-        <p>WEBSITE:</p>
-        <input class="input" type="text" formControlName="website">
-        <div *ngIf="form.controls['website'].invalid && (form.controls['website'].dirty || form.controls['website'].touched)" class="alert">
-            <div *ngIf="form.controls['website'].errors">
-                WEBSITE ВВЕДЕН НЕПРАВИЛЬНО
-            </div>
-        </div>
-        <p>COMPANY NAME:</p>
-        <input class="input" type="text" formControlName="companyName">
-        <div *ngIf="form.controls['companyName'].invalid && (form.controls['companyName'].dirty || form.controls['companyName'].touched)" class="alert">
-            <div *ngIf="form.controls['companyName'].errors">
-                ИМЯ КОМПАНИИ ВВЕДЕНО НЕПРАВИЛЬНО
-            </div>
-        </div>
-        <button class="button" (click)="submitForm()" [disabled]="form.invalid">CREATE USER</button>
+<div class="user-form">
+    <form class="user-form__inputs" [formGroup]="form">
+        <mat-form-field class="user-form__inputs-field">
+            <mat-label>name</mat-label>
+            <input matInput placeholder="enter your name" formControlName="name">
+            <mat-icon matSuffix>mode_edit</mat-icon>
+            <mat-error>Incorrect name</mat-error>
+        </mat-form-field>
+
+        <mat-form-field class="user-form__inputs-field">
+            <mat-label>email</mat-label>
+            <input matInput placeholder="Ex. pat@example.com" formControlName="email">
+            <mat-icon matSuffix>mode_edite</mat-icon>
+            <mat-error>Incorrect email</mat-error>
+        </mat-form-field>
+
+        <mat-form-field class="user-form__inputs-field">
+            <mat-label>website</mat-label>
+            <input matInput placeholder="enter website" formControlName="website">
+            <mat-icon matSuffix>mode_edite</mat-icon>
+            <mat-error>Incorrect website</mat-error>
+        </mat-form-field>
+
+        <mat-form-field class="user-form__inputs-field">
+            <mat-label>company name</mat-label>
+            <input matInput placeholder="enter company name" formControlName="companyName">
+            <mat-icon matSuffix>mode_edite</mat-icon>
+            <mat-error>Incorrect company name</mat-error>
+        </mat-form-field>
+        <button class="user-form__inputs-button" type="submit" (click)="submitForm()" mat-raised-button
+            [disabled]="form.invalid">add User
+            <mat-icon>add</mat-icon>
+        </button>
     </form>
 </div>

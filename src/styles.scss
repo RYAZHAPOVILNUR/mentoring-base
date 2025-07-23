@@ -355,3 +355,12 @@ html {
   [hidden] {
 display: none;
   }
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+// mat-form-field .mat-input-element:placeholder-shown {
+//   color: #000000 !important;
+// }
+mat-form-field .mat-mdc-input-element::placeholder-shown {
+  color: #000000 !important;
+}

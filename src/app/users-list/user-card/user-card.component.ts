@@ -1,7 +1,6 @@
 import { Component, EventEmitter, Input, Output } from "@angular/core";
 import { User } from "../user.interface";
 
-
 @Component({
     selector: 'app-user-card',
     imports: [],

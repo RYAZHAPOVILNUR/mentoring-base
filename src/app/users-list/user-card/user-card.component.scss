@@ -1,8 +1,10 @@
-    
 .users-info-container {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    
+    p {
+        margin-bottom: 10px;
+    }
 
     .users-info-name {
         font-weight: 700px;
@@ -19,12 +21,8 @@
         background-color: #DE4C8A;
         border-radius: 50px;
         border-width: 2px;
-        padding-top: 10px;
-        padding-right: 20px;
-        padding-bottom: 10px;
-        padding-left: 20px;
-        margin-left: 29px;
-        margin-top: 40px;
+        padding: 10px 20px;
+        margin: auto;
     }
 }
 

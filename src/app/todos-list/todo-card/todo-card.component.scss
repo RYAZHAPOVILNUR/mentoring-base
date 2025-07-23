@@ -1,5 +1,12 @@
 .todos-info-conteiner {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 2px;
+}
+
+.todos-info-conteiner__button {
+    border-radius: 15px;
+    border: 1px solid orange;
+    background-color: #f5d9a4;
+    padding: 5px 5px;
 }

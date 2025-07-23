@@ -1,26 +1,26 @@
-<div class="todo-forms">
-    <form class="todo-forms-inputs" [formGroup]="formTodo" (ngSubmit)="submitForm()">      
-        <p>ТЕКСТ ЗАДАЧИ</p>
-        <input class="input" type="text" formControlName="title">
-         <div *ngIf="formTodo.controls['title'].invalid && (formTodo.controls['title'].dirty || formTodo.controls['title'].touched)" class="notify">
-            <div *ngIf="formTodo.controls['title'].errors">
-                ТЕКСТ ЗАДАЧИ ВВЕДЕН НЕПРАВИЛЬНО
-            </div>
-        </div>      
-        <p>АВТОР ЗАДАЧИ</p>
-        <input class="input" type="text" formControlName="userId">
-        <div *ngIf="formTodo.controls['userId'].invalid && (formTodo.controls['userId'].dirty || formTodo.controls['userId'].touched)" class="notify">
-            <div *ngIf="formTodo.controls['userId'].errors">
-                АВТОР ЗАДАЧИ ВВЕДЕН НЕПРАВИЛЬНО
-            </div>
-        </div>         
-        <p>ЗАДАЧА ЗАВЕРШЕНА</p>
-        <input class="input" type="text" formControlName="completed">
-        <div *ngIf="formTodo.controls['completed'].invalid && (formTodo.controls['completed'].dirty || formTodo.controls['completed'].touched)" class="notify">
-            <div *ngIf="formTodo.controls['completed'].errors">
-                ОТВЕТ НЕКОРРЕКТЕН
-            </div>
-        </div>            
-        <button class="button" (click)="submitForm()" [disabled]="formTodo.invalid">CREATE TODO</button>                        
+<div class="todo-form">
+    <form class="todo-form__inputs" [formGroup]="formTodo">
+        <mat-form-field class="todo-form__inputs-field">
+            <mat-label>текст задачи</mat-label>
+            <input matInput placeholder="опишите задачу" formControlName="title">
+            <mat-icon matSuffix>assignment</mat-icon>
+        </mat-form-field>
+
+        <mat-form-field class="todo-form__inputs-field">
+            <mat-label>автор задачи</mat-label>
+            <input matInput placeholder="Имя автора" formControlName="userId">
+            <mat-icon matSuffix>person</mat-icon>
+        </mat-form-field>
+
+        <mat-form-field class="todo-form__inputs-field">
+            <mat-label>задача завершена?</mat-label>
+            <input matInput placeholder="да/нет" formControlName="completed">
+            <mat-icon matSuffix>check_circle</mat-icon>
+        </mat-form-field>
+
+        <button mat-raised-button class="todo-form__inputs-button" type="submit" (click)="submitForm()"
+            [disabled]="formTodo.invalid">
+            <mat-icon>add</mat-icon> Добавить задачу
+        </button>
     </form>
 </div>
