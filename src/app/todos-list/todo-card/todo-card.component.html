@@ -1,7 +1,9 @@
-<p class="todo-title">ТЕКСТ ЗАДАЧИ:</p>
-<p class="todo-title">{{ todo.title }}</p>
-<p class="todo-title">АВТОР ЗАДАЧИ:</p>
-<p class="todo-title">{{ todo.userId }}</p>
-<p class="todo-title">ЗАДАЧА ЗАВЕРШЕНА:</p>
-<p class="todo-title">{{ todo.completed ? 'ДА' : 'НЕТ' }}</p>
+<div class="todo-title">
+<p>ТЕКСТ ЗАДАЧИ:</p>
+<p>{{ todo.title }}</p>
+<p>АВТОР ЗАДАЧИ:</p>
+<p>{{ todo.userId }}</p>
+<p>ЗАДАЧА ЗАВЕРШЕНА:</p>
+<p>{{ todo.completed ? 'ДА' : 'НЕТ' }}</p>
 <button class="todo-btn" (click)="onDeleteTodo(todo.id)">Удалить задачу</button>
+</div>

@@ -1,5 +1,5 @@
 <ul class="todos-list">
-    <li class="todos-list__item clear-list" *ngFor="let todo of todos">
+    <li class="todos-list__item clear-list" *ngFor="let todo of todosService.todos$ | async">
         <app-todo-card [todo]="todo" (deleteTodo)="deleteTodo($event)"></app-todo-card>
     </li>
 </ul>
