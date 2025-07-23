@@ -5,26 +5,26 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from "@angular/router";
 
 const getMenuItem = (name: string) => { return name; };
 
-  const keepMenuItem: string = ('О компании');
+const keepMenuItem: string = ('О компании');
 
-  const showMenuItem: string = getMenuItem(keepMenuItem);
-  
+const showMenuItem: string = getMenuItem(keepMenuItem);
+
 const menuItems: string[] = ['Каталог', 'Стройматериалы', 'Инструменты', 'Электрика', 'Интерьер и одежда'];
 
 
 @Component({
-    selector: 'app-header',
-    imports: [NgIf, RouterLink, RouterLinkActive],
-    standalone: true,
-    templateUrl:'./header.component.html',
-    styleUrl:'./header.component.scss',
+  selector: 'app-header',
+  imports: [NgIf, RouterLink, RouterLinkActive],
+  standalone: true,
+  templateUrl: './header.component.html',
+  styleUrl: './header.component.scss',
 })
 export class HeaderComponent {
-    
+
   isUpperCase: boolean = false;
-    
+
   isShowCatalog: boolean = true;
-    
+
   readonly headeritem1: string = 'Главная';
 
   readonly aboutCompany: string = showMenuItem;
@@ -32,20 +32,20 @@ export class HeaderComponent {
   readonly headeritem2: string = 'О компании';
 
   readonly headeritem3: string = 'Каталог';
-  
+
   header2item1: string = 'Каталог';
 
   header2item2: string = 'Стройматериалы';
 
-  header2item3:string = 'Инструменты';
+  header2item3: string = 'Инструменты';
 
   header2item4: string = 'Электрика';
 
   header2item5: string = 'Интерьер и одежда';
-      
-      
+
+
   menuItems: string[] = menuItems;
-    
+
   changeMenuText(): void {
     this.menuItems = this.menuItems.map(
       (item: string) => this.isUpperCase ? item.toLowerCase() : item.toUpperCase()
