@@ -1,23 +1,63 @@
-.todo-forms {
-    width: 1320px;
-    margin: auto; 
+.todo-form {
+  width: 1320px;
+  margin: auto;
 }
 
-.todo-forms-inputs {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-    margin: 30px 0px;
+.todo-form__inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 30px 0px;
 }
 
-.input {
-    width: 200px;
+.todo-form__inputs-field {
+  width: 300px;
+  
+  --mdc-filled-text-field-input-text-placeholder-color: #ba0f4e;
+
+  .mdc-text-field--filled:not(.mdc-text-field--disabled)
+    .mdc-floating-label
+    .mdc-text-field--filled:not(.mdc-text-field--disabled)
+    .mdc-floating-label--float-above {
+    color: rgba(214, 125, 8, 0.871);
+  }
+  
+  .mdc-text-field--filled:not(.mdc-text-field--disabled) .mdc-floating-label,
+	.mdc-text-field--filled:not(.mdc-text-field--disabled) .mdc-floating-label--float-above {
+		color: rgb(122, 203, 122);
+	}
+
+  .mdc-text-field--filled:not(.mdc-text-field--disabled)
+    .mdc-text-field__input {
+    color: #000000;
+  }
 }
 
-.button {
-    width: 200px;
+app-create-todo-form .mat-mdc-form-field .mdc-text-field--filled {
+  color: #44944a;
 }
 
-.notify {
-    color: #FF0000;
+.mat-mdc-form-field
+  .mat-mdc-text-field-wrapper.mat-mdc-text-field-wrapper.mat-mdc-text-field-wrapper,
+.mat-mdc-form-field .mdc-text-field.mdc-text-field.mdc-text-field {
+  background-color: #e0e0e0 !important;
+  border-radius: 10px !important;
+}
+
+.todo-form__inputs-button {
+  width: 300px;
+  border-radius: 50px;
+  border: 2px solid #c1876b !important;
+  background-color: #c1876b !important;
+  color: #000000;
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.todo-form__inputs-button:hover {
+  background-color: #79553d !important;
+  /* Более тёмный цвет при наведении */
+  border-color: #79553d !important;
 }
