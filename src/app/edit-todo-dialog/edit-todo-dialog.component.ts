@@ -8,7 +8,11 @@ import { MatOption } from "@angular/material/autocomplete";
 import { MatSelect } from "@angular/material/select";
 import { NgIf } from "@angular/common";
 import { MatTooltip } from "@angular/material/tooltip";
-import {Todo} from "../todos/todos.component";
+import { Todo } from "../todos/todos.component";
+
+export interface TodoWrapper {
+  todo : Todo,
+}
 
 @Component({
   selector: 'app-edit-todo-dialog',
@@ -29,6 +33,7 @@ import {Todo} from "../todos/todos.component";
   templateUrl: './edit-todo-dialog.component.html',
   styleUrl: './edit-todo-dialog.component.scss'
 })
+
 export class EditTodoDialogComponent {
 
   readonly data:{ todo: Todo } = inject<{ todo: Todo }>(MAT_DIALOG_DATA);

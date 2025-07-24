@@ -66,14 +66,14 @@ export class UsersListComponent {
   }
 
   editUser(user: any) {
-    this.store.dispatch(UsersActions.edit({ user }))
+    this.store.dispatch(UsersActions.edit({ user }));
   }
 
   loadUsers(){
-    this.store.dispatch(UsersActions.loadUsers())
+    this.store.dispatch(UsersActions.loadUsers());
   }
 
-  public createUser(formData: any): void {
+  public createUser(formData: User): void {
     this.store.dispatch(
       UsersActions.create({
           user: {
@@ -82,7 +82,7 @@ export class UsersListComponent {
             email: formData.email,
             website: formData.website,
             company: {
-              name: formData.companyName,
+              name: formData.name,
             }
           }
         }

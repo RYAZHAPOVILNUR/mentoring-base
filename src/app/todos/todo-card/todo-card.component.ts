@@ -25,7 +25,7 @@ export class TodoCardComponent {
   @Output()
   editTodo = new EventEmitter();
 
-  readonly dialog:MatDialog = inject(MatDialog);
+  readonly dialog: MatDialog = inject(MatDialog);
 
   onDeleteTodo(id: number){
     this.deleteTodo.emit(id)

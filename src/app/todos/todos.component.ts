@@ -39,8 +39,8 @@ export interface Todo {
 })
 
 export class TodosComponent implements OnInit{
-  private readonly store:Store<any> = inject(Store);
-  public readonly todo$:Observable<Todo[]> = this.store.select(selectTodos);
+  private readonly store: Store<any> = inject(Store);
+  public readonly todo$: Observable<Todo[]> = this.store.select(selectTodos);
 
   constructor() {
   }
@@ -50,15 +50,15 @@ export class TodosComponent implements OnInit{
   }
 
   deleteTodo(id: number) {
-    this.store.dispatch(TodosActions.delete({ id }))
+    this.store.dispatch(TodosActions.delete({ id }));
   }
 
   editTodo(todo: any) {
-    this.store.dispatch(TodosActions.edit({ todo }))
+    this.store.dispatch(TodosActions.edit({ todo }));
   }
 
   loadTodos(){
-    this.store.dispatch(TodosActions.loadTodos())
+    this.store.dispatch(TodosActions.loadTodos( ));
   }
 
   public createTodo(formData: Todo) {
