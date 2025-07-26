@@ -14,7 +14,7 @@ export class UserCardComponent {
     user!: User;
     
     @Output()
-    deleteUser = new EventEmitter();
+    deleteUser = new EventEmitter<number>();
     
     onDeleteUser(userId: number) {
         this.deleteUser.emit(userId);

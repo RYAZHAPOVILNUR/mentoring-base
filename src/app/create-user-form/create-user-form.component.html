@@ -27,8 +27,13 @@
             <mat-icon matSuffix>mode_edite</mat-icon>
             <mat-error>Incorrect company name</mat-error>
         </mat-form-field>
-        <button class="user-form__inputs-button" type="submit" (click)="submitForm()" mat-raised-button
-            [disabled]="form.invalid">add User
+        <button 
+            class="user-form__inputs-button" 
+            type="submit" 
+            (click)="submitForm()" 
+            mat-raised-button
+            [disabled]="form.invalid">
+            add User
             <mat-icon>add</mat-icon>
         </button>
     </form>

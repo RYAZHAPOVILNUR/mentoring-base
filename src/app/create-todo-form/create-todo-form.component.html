@@ -18,9 +18,14 @@
             <mat-icon matSuffix>check_circle</mat-icon>
         </mat-form-field>
 
-        <button mat-raised-button class="todo-form__inputs-button" type="submit" (click)="submitForm()"
+        <button 
+            class="todo-form__inputs-button"
+            mat-raised-button
+            type="submit"
+            (click)="submitForm()"
             [disabled]="formTodo.invalid">
-            <mat-icon>add</mat-icon> Добавить задачу
+            Добавить задачу
+            <mat-icon>add</mat-icon>
         </button>
     </form>
 </div>
