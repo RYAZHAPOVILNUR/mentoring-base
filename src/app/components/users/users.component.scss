@@ -1,0 +1,11 @@
+.positionboxes {
+  display: flex;
+  max-width: 100%;
+  flex-wrap: wrap;
+  padding: 20px;
+}
+
+.loading {
+  color: blue;
+  font-weight: bold;
+}
