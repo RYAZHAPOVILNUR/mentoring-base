@@ -1,0 +1,168 @@
+.header {
+    display:flex;
+    justify-content: space-between;
+    align-items: center;
+    height:80px;
+    color:white; 
+    background-color:#4B565E;
+    padding: 0 200px;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+}
+
+.header-logo {
+    margin-right: 20px;
+}
+
+.header-nav {
+    display: flex; 
+}
+
+
+.header-nav-item {
+    color: #FFFFFF;
+    text-decoration: none;
+    margin-right: 20px;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+}
+
+.phone-logo {
+  margin-right: 7px;
+}
+
+.phone-link {
+    color: #FFFFFF;
+    text-decoration: none;
+    margin-right: 30px;
+}
+
+.header-nav2 {
+    display: flex;
+    align-items: center;
+}
+
+.basket-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 126;
+    height: 48;
+    gap: 10px;
+    opacity: 1;
+    padding-top: 10px;
+    padding-right: 20px;
+    padding-bottom: 10px;
+    padding-left: 20px;
+    border-radius: 50px;
+    border-width: 1px;
+    border: 1px solid #F0BA4E;
+    margin-left: 35px;
+    text-decoration: none;
+}
+
+.basket-button img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+}
+
+.basket-button p {
+    margin: 0;
+    line-height: 1;
+    font-size: 16px;
+    color: white;
+    text-decoration: none;
+}
+
+.test_header {
+    display:flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 48px;
+    color:black; 
+    background-color:#F0BA4E;
+    padding: 0 200px;
+}
+
+.header-left_test {
+    display: flex;
+    align-items: center;
+}
+
+.header-logo_test {
+    margin-right: 10px;
+}
+
+.header-nav_test {
+    display: flex;
+}
+
+.header-nav-item_test {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    margin-right:10px;
+    margin-left: 10px;
+    font-size: 12px;
+    transition: color 0.2s;
+}
+
+.header-nav-item_test:hover {
+    color: #007bff;
+  }
+
+.header-nav-search_map {
+    display: flex;
+    align-items: center;
+}
+
+.search {
+    display: flex;
+    align-items: center;
+    border-bottom: 2px solid #444;
+    width: 280px;
+    padding: 5px;
+  }
+  
+.search input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    font-size: 15px;
+    color: #444;
+    outline: none;
+  }
+  
+.search input::placeholder {
+    color: #777;
+  }
+  
+.search .icon {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+  }
+
+.header-nav-item_location {
+    gap: 3px;
+    color: #FFFFFF;
+    display: flex;
+    font-size: 14px;
+    margin-left: 20px;
+}
+
+.auth_buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 200px;
+    margin-left: 10px;
+}

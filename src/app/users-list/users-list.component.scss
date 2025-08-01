@@ -1,0 +1,20 @@
+.users-container{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px; 
+    margin-top: 20px;
+}
+
+.users-boxs{
+    background-color: #f9f9f9;
+    border: 2px solid rgb(10, 10, 125);
+    border-radius: 8px;
+    padding: 20px;
+    margin: 15px;
+    width: 270px;
+    height: 300px;
+    box-shadow: 0 5px 8px rgba(0.35, 0.35, 0.35, 0.30);
+    color: rgb(10, 10, 125);
+    transition: transform 0.2s ease;
+}

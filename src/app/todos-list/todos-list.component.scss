@@ -1,0 +1,20 @@
+.todoscomponent-text{
+    text-align: center;
+}
+
+.todos-container{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px; 
+    padding: 10px;
+}
+
+.todos-boxs{
+    width: 200px;
+    height: 280px;
+    border: 1px solid black;
+    margin: 5px;
+    padding: 10px;
+    box-shadow: 0px 20px 50px 0px #3C3C3B12;
+}
