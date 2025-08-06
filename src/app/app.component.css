@@ -9,11 +9,13 @@ body {
 	color: #f9fafb;
 }
 
-/* ================================================ */
-
-.header {
-	color: #f9fafb;
+.button {
+	border: none;
+	background: none;
+	cursor: pointer;
 }
+
+/* ================================================ */
 
 .container-1 {
 	display: flex;
@@ -23,6 +25,7 @@ body {
 	padding: 0 300px;
 	/* padding: 0 min(300px, 10%); */
 	background-color: #4b565e;
+	color: #f9fafb;
 }
 
 
@@ -188,6 +191,7 @@ body {
 }
 
 .header__line-city {
+	color: #f9fafb;
 	font-size: 14px;
 	font-weight: 500;
 }
@@ -444,8 +448,10 @@ body {
 /* ================================================ */
 
 .popular-products {
+	display: flex;
+	justify-content: center;
 	padding-top: 56px;
-	height: 300px;
+	height: 491px;
 }
 
 .container-5 {
@@ -460,8 +466,6 @@ body {
 	justify-content: space-between;
 }
 
-.popular-products__headings-item-1 {}
-
 .popular-products__text {
 	color: #3c3c3b;
 	font-size: 28px;
@@ -469,12 +473,60 @@ body {
 	margin: 0;
 }
 
-.popular-products__link {}
-
 .popular-products__link-item {
 	color: #f0ba4e;
 	font-size: 18px;
 	font-weight: 600;
 }
+
+.popular-products__product-cards {
+	display: flex;
+	justify-content: space-between;
+	padding-top: 34px;
+}
+
+.popular-products__product-cards-container {
+	display: flex;
+	justify-content: space-between;
+	background-image: url(../assets/image/cleaning-wheel.png);
+	background-repeat: no-repeat;
+	background-position: 0.62cm 0.6cm;
+	box-sizing: border-box;
+	box-shadow: 0px 20px 50px 0px rgba(18, 17, 39, 0.08);
+	padding: 24px;
+	width: 309px;
+	height: 429px;
+}
+
+.product-cards__top-discounts {
+	align-self: start;
+}
+
+.product-cards__top-discounts span {
+	margin-top: 12px;
+	display: inline-block;
+	color: #f9fafb;
+	background-color: #FA5D69;
+	padding: 10px 20px;
+	border-radius: 54px;
+}
+
+.product-cards__top-discounts p {
+	margin: 0;
+	padding: 10px 20px;
+	border-radius: 54px;
+	color: #f9fafb;
+	background-color: #08C785;
+}
+
+.product-cards__top-discounts>.product-cards__top-discounts-item {
+	background-color: #FA5D69;
+}
+
+.product-cards__top-heart {
+	align-self: flex-start;
+}
+
+
 
 /* ================================================ */
