@@ -14,7 +14,7 @@ import {
 	ValidatorFn,
 	Validators,
 } from '@angular/forms';
-import { Todo, CreateTodoForm } from '../todos-list/todo.interface';
+import { ITodo, ICreateTodo } from '@interfaces/todo.interface';
 import { MatButtonModule } from '@angular/material/button';
 import { MatInputModule } from '@angular/material/input';
 import { MatIconModule } from '@angular/material/icon';
@@ -25,10 +25,10 @@ export function completedValidator(): ValidatorFn {
 		const value = control.value?.trim().toLowerCase();
 		if (value === 'да' || value === 'нет') {
 			return null;
-		}
+		};
 		return { invalidCompleted: true };
 	};
-}
+};
 
 @Component({
 	selector: 'app-create-todo-form',
@@ -47,7 +47,7 @@ export function completedValidator(): ValidatorFn {
 })
 export class CreateTodoFormComponent {
 	@Output()
-	createTodo = new EventEmitter<Todo>();
+	createTodo = new EventEmitter<ITodo>();
 
 	public formTodo = new FormGroup({
 		title: new FormControl<string>('', [
@@ -68,12 +68,12 @@ export class CreateTodoFormComponent {
 	private getCompletedValue(): boolean {
 		const value = this.formTodo.get('completed')?.value!.trim().toLowerCase();
 		return value === 'да' ? true : false;
-	}
+	};
 
 	public submitForm(): void {
-		const formValue = this.formTodo.value as CreateTodoForm;
-		const todo: Todo = { ...formValue, completed: this.getCompletedValue() };
+		const formValue = this.formTodo.value as ICreateTodo;
+		const todo: ITodo = { ...formValue, completed: this.getCompletedValue() };
 		this.createTodo.emit(todo);
 		this.formTodo.reset();
-	}
-}
+	};
+};

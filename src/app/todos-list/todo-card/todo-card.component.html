@@ -1,5 +1,5 @@
 <div class="todos-info-conteiner">
-    <p>ТЕКСТ ЗАДАЧИ</p>
+    <p class="text-todo">ТЕКСТ ЗАДАЧИ</p>
     <div>{{ todo.title }}</div>
 
     <p>АВТОР ЗАДАЧИ</p>
@@ -7,7 +7,8 @@
 
     <P>ЗАДАЧА ЗАВЕРШЕНА</P>
     <div>{{ todo.completed ? "ДА" : "НЕТ" }}</div>
-    <button class="todos-info-conteiner__button" (click)="onDeleteTodo(todo.id)">
-        УДАЛИТЬ ЗАДАЧУ
+    <button class="todos-info-conteiner__button1" (click)=openEditDialog() cdkFocusInitial>Редактировать</button>
+    <button class="todos-info-conteiner__button2" (click)="openDeleteDialog()">
+        Удалить задачу
     </button>
 </div>

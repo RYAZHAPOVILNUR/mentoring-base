@@ -1,4 +1,3 @@
-
 <div class="users-info-container">
     <p>{{ user.id }}</p>
     <h3 class="users-info-name">{{ user.name }}</h3>
@@ -15,6 +14,6 @@
     <p>{{ user.company.name }}</p>
     <p>{{ user.company.catchPhrase }}</p>
     <p>{{ user.company.bs }}</p>
-    <button class="users-info-button" (click)=onDeleteUser(user.id)>УДАЛИТЬ ЮЗЕРА</button>
+    <button class="users-info-button1" (click)=openEditDialog() cdkFocusInitial>РЕДАКТИРОВАТЬ</button>
+    <button class="users-info-button2" (click)=openDeleteDialog()>УДАЛИТЬ ЮЗЕРА</button>
 </div>
-

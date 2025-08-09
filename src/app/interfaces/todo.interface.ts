@@ -1,10 +1,10 @@
-export interface Todo {
+export interface ITodo {
     userId: number;
     id: number;
     title: string;
     completed: boolean;
 }
-export interface CreateTodoForm {
+export interface ICreateTodo {
     userId: number;
     id: number;
     title: string;

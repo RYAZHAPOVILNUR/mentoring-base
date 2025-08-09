@@ -1,4 +1,4 @@
-export interface User {
+export interface IUser {
     id: number;
     name: string;
     username?: string;
@@ -21,9 +21,12 @@ export interface User {
         bs?: string;
     }
 }
-export interface CreateUser {
+export interface ICreateUser {
+    id: number;
     name: string;
     email: string;
     website: string;
-    companyName: string;
+    company: {
+        name: string;
+    }
 }

@@ -357,10 +357,44 @@ display: none;
   }
 html, body { height: 100%; }
 body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
-
-// mat-form-field .mat-input-element:placeholder-shown {
-//   color: #000000 !important;
-// }
-mat-form-field .mat-mdc-input-element::placeholder-shown {
-  color: #000000 !important;
+   
+    /* Успешный Snackbar */
+.mat-mdc-snack-bar-container.snackbar-success .mdc-snackbar__surface {
+  background-color: #7ab5e5 !important;
+  color: #fff !important;
 }
+
+/* Прямо задаём цвет тексту */
+.mat-mdc-snack-bar-container.snackbar-success .mdc-snackbar__label {
+  color: #fff !important;
+  font-weight: 500;
+}
+
+/* Ошибочный Snackbar */
+.mat-mdc-snack-bar-container.snackbar-error .mdc-snackbar__surface {
+  background-color: #7ab5e5 !important;
+  color: #fff !important;
+}
+
+.mat-mdc-snack-bar-container.snackbar-error .mdc-snackbar__label {
+  color: #fff !important;
+  font-weight: 500;
+}
+
+.mat-mdc-snack-bar-container .mat-mdc-button.mat-mdc-snack-bar-action {
+  color: #372fd2 !important;
+  font-weight: bold;
+}
+
+.mat-mdc-snack-bar-container.snackbar-info .mdc-snackbar__surface {
+  background-color: #7ab5e5 !important;
+  color: #000 !important;
+}
+
+.mat-mdc-snack-bar-container.snackbar-info .mdc-snackbar__label {
+  color: #000 !important;
+  font-weight: 500;
+}
+
+
+
