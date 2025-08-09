@@ -1,0 +1,70 @@
+.dialog-title {
+  text-align: center;
+  background-color: aquamarine;
+  color: #000 !important;
+  margin-bottom: 0px !important;
+}
+
+::ng-deep .mat-mdc-dialog-title {
+  background-color: #d2b48c;
+  color: #000;
+  padding: 16px;
+  border-top-left-radius: 4px;
+  border-top-right-radius: 4px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.edit-user__inputs {
+  background-color: white !important;
+  width: 500px;
+  height: 495px;
+}
+
+.mat-mdc-dialog-container .mat-mdc-dialog-content {
+  padding: 10px;
+  background-color: aquamarine;
+}
+
+.edit-user__inputs-field {
+  width: 450px;
+  margin-left: 25px;
+  height: 100px;
+
+  .mdc-text-field--filled:not(.mdc-text-field--disabled) {
+    background-color: rgb(206, 255, 239);
+  }
+
+  .mdc-text-field--filled:not(.mdc-text-field--disabled)
+    .mdc-text-field__input {
+    color: black;
+  }
+
+  .mdc-text-field--filled:not(.mdc-text-field--disabled) .mdc-floating-label,
+  .mdc-text-field--filled:not(.mdc-text-field--disabled)
+    .mdc-floating-label--float-above {
+    color: green;
+  }
+
+  --mdc-filled-text-field-input-text-placeholder-color: #2196f3;
+  --mdc-filled-text-field-caret-color: #23bc23;
+}
+
+app-edit-user-dialog .mat-mdc-form-field .mdc-text-field--filled {
+  color: brown;
+}
+
+.inputs-field-1 {
+  margin-top: 25px;
+}
+
+.edit-user__inputs-button {
+  width: 150px;
+  margin-left: 35%;
+  border-radius: 40px;
+  border: 2px solid #c1876b;
+  padding: 13px 13px;
+  background-color: aquamarine !important;
+  color: purple;
+  font-weight: bold;
+}

@@ -1,0 +1,67 @@
+.create-todo-dialog {
+  width: 400px;
+  height: 450px;
+  margin: auto;
+  background-color: white !important;
+}
+
+.create-todo__inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 30px 0px;
+}
+
+.create-todo__inputs-field {
+  width: 360px;
+  height: 90px;
+    margin-left: 20px;
+  
+
+  --mdc-filled-text-field-input-text-placeholder-color: #ba0f4e;
+
+  .mdc-text-field--filled:not(.mdc-text-field--disabled)
+    .mdc-floating-label
+    .mdc-text-field--filled:not(.mdc-text-field--disabled)
+    .mdc-floating-label--float-above {
+    color: rgba(214, 125, 8, 0.871);
+  }
+
+  .mdc-text-field--filled:not(.mdc-text-field--disabled) .mdc-floating-label,
+  .mdc-text-field--filled:not(.mdc-text-field--disabled)
+    .mdc-floating-label--float-above {
+    color: rgb(109, 186, 109);
+  }
+
+  .mdc-text-field--filled:not(.mdc-text-field--disabled)
+    .mdc-text-field__input {
+    color: #000000;
+  }
+}
+
+app-create-todo-dialog .mat-mdc-form-field .mdc-text-field--filled {
+  color: #44944a;
+}
+
+.mat-mdc-form-field
+  .mat-mdc-text-field-wrapper.mat-mdc-text-field-wrapper.mat-mdc-text-field-wrapper,
+    .mat-mdc-form-field .mdc-text-field.mdc-text-field.mdc-text-field {
+  background-color: #e0e0e0 !important;
+  border-radius: 10px !important;
+}
+
+.create-todo__inputs-button {
+  width: 360px;
+  height: 50px !important;
+  border-radius: 100px !important;
+  border: 2px solid #b35526 !important;
+  background-color: #c1876b !important;
+  margin-left: 20px;
+  margin-top: 50px;
+}
+
+.create-todo__inputs-button:hover {
+  background-color: #79553d !important;
+  /* Более тёмный цвет при наведении */
+  border-color: #79553d !important;
+}

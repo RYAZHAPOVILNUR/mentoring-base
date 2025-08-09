@@ -1,0 +1,39 @@
+<h2 class="create-user-title">Добро пожаловать! <br>Введите данные нового пользователя</h2>
+<div class="create-user">
+    <form class="create-user__inputs" [formGroup]="createUserForm">
+        <mat-form-field class="create-user__inputs-field">
+            <mat-label>name</mat-label>
+            <input matInput placeholder="enter your name" formControlName="name">
+            <mat-icon matSuffix>mode_edit</mat-icon>
+            <mat-error>Incorrect name</mat-error>
+        </mat-form-field>
+
+        <mat-form-field class="create-user__inputs-field">
+            <mat-label>email</mat-label>
+            <input matInput placeholder="Ex. pat@example.com" formControlName="email">
+            <mat-icon matSuffix>mode_edite</mat-icon>
+            <mat-error>Incorrect email</mat-error>
+        </mat-form-field>
+
+        <mat-form-field class="create-user__inputs-field">
+            <mat-label>website</mat-label>
+            <input matInput placeholder="enter website" formControlName="website">
+            <mat-icon matSuffix>mode_edite</mat-icon>
+            <mat-error>Incorrect website</mat-error>
+        </mat-form-field>
+
+        <mat-form-field class="create-user__inputs-field" formGroupName="company">
+            <mat-label>company name</mat-label>
+            <input matInput placeholder="enter company name" formControlName="name">
+            <mat-icon matSuffix>mode_edite</mat-icon>
+            <mat-error>Incorrect company name</mat-error>
+        </mat-form-field>
+
+        <button class="create-user__inputs-button" type="button" (click)="submitForm()" mat-raised-button
+            color="primary" [disabled]="createUserForm.invalid">
+            Добавить
+            <mat-icon>add</mat-icon>
+        </button>
+
+    </form>
+</div>

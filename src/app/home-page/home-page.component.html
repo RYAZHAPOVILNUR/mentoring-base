@@ -1,0 +1,439 @@
+<div class="big-banner">
+    <button class="button4" (click)="isShowBigBanner = !isShowBigBanner">
+        Скрыть/показать баннер
+    </button>
+    <img *ngIf="isShowBigBanner" class="big-banner" src="/assets/big-banner.jpg" alt="Большой плакат"
+        style="width: 100%" />
+</div>
+<section class="under-big-banner">
+	<div class="content-container3">
+		<div class="icon-bricks">
+			<img src="/assets/icon-bricks.svg" alt="значок кирпичики" />
+			<p class="text-bricks">
+				<span style="font-weight: 700">Большой ассортимент<br /></span>строительных материалов всегда
+				в<br />наличии
+			</p>
+		</div>
+		<div class="icon-delivery">
+			<img src="/assets/icon-delivery.svg" alt="значок доставка" />
+			<p class="text-delivery">
+				<span style="font-weight: 700">Доставка стройматериалов<br /></span>в
+				течении четырех часов или в<br />любое удобное время
+			</p>
+		</div>
+		<div class="icon-like">
+			<img src="/assets/icon-like.svg" alt="значок лайк" />
+			<p class="text-like">
+				Многоуровневая<span style="font-weight: 700">
+					система<br />управления качеством</span>
+				по стандарту<br />ISO 9001
+			</p>
+		</div>
+	</div>
+</section>
+
+<section class="item-cards">
+	<div class="item-cards__pagination">
+		<button class="item-cards__pagination-button active-button" *ngFor="let page of newPages">
+			{{ page }}
+		</button>
+	</div>
+	<div class="item-cards__grid">
+		<div class="item-cards__grid-left">
+			<div class="item-cards__grid-left-text">
+				Строительный отделочный инструмент
+			</div>
+			<div class="item-cards__grid-left-action">
+				<span style="margin-right: 10px"> Перейти в каталог </span>
+				<a class="item-cards__grid-left-action-link"><img src="/assets/arrow-1.svg" alt="значок стрелка" /></a>
+			</div>
+		</div>
+		<div class="item-cards__grid-right">
+			<div class="item-cards__grid-right-block1">
+				<div class="grid-right-block1-text">Эмали</div>
+				<div class="grid-right-block1-action">
+					<span style="margin-right: 10px">Перейти в каталог</span>
+					<a class="grid-right-block1-link"><img src="/assets/arrow-1.svg" alt="значок стрелка" /></a>
+				</div>
+			</div>
+			<div class="item-cards__grid-right-block2">
+				<div class="grid-right-block2-text">Лакокрасочные<br />материалы</div>
+				<div class="grid-right-block2-action">
+					<span style="margin-right: 10px">Перейти в каталог</span>
+					<a class="grid-right-block2-link">
+						<img src="/assets/arrow-1.svg" alt="значок стрелка" />
+					</a>
+				</div>
+			</div>
+			<div class="item-cards__grid-right-block3">
+				<div class="grid-right-block3-text">Пены, клеи и<br />герметики</div>
+				<div class="grid-right-block3-action">
+					<span style="margin-right: 10px">Перейти в каталог</span>
+					<a class="grid-right-block3-link">
+						<img src="/assets/arrow-1.svg" alt="значок стрелка" />
+					</a>
+				</div>
+			</div>
+			<div class="item-cards__grid-right-block4">
+				<div class="grid-right-block4-text">Розетки и выключатели</div>
+				<div class="grid-right-block4-action">
+					<span style="margin-right: 10px">Перейти в каталог</span>
+					<a class="grid-right-block4-link">
+						<img src="/assets/arrow-1.svg" alt="значок стрелка" />
+					</a>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<section class="popular-items">
+	<div class="section-header">
+		<span class="section-header-title">Популярные товары</span>
+		<a class="section-header-view-all">Посмотреть все товары</a>
+	</div>
+	<div class="product-list">
+		<div class="product-card">
+			<div style="position: relative">
+				<div class="product-image">
+					<img src="/assets/cutting-disc.png" alt="Круг отрезной 125x6x22" />
+				</div>
+				<div class="badge-discount" style="position: absolute; top: 20px; left: 23px; width: 20%">
+					%
+				</div>
+				<button class="favorite-btn" style="position: absolute; top: 23px; right: 23px" type="button">
+					<img src="/assets/icon-heart2.svg" alt="" />
+				</button>
+			</div>
+			<div class="product-details">
+				<h2 class="product-title">Круг зачистной 125x6x22</h2>
+				<p class="product-sku">Артикул: 00004</p>
+			</div>
+			<div class="product-prices">
+				<span class="Price-per-piece">Цена за штуку</span>
+				<div class="box-price">
+					<span class="old-price">52 руб.</span>
+					<span class="current-price">48 руб.</span>
+				</div>
+			</div>
+			<div class="product-actions">
+				<div class="quantity-block">
+					<div class="quantity-text">
+						<span class="quantity-text">Количество</span>
+					</div>
+					<div class="quantity-control">
+						<button class="quantity-btn">-</button>
+						<span class="quantity">1</span>
+						<button class="quantity-btn2">+</button>
+					</div>
+				</div>
+				<div class="botton-cart">
+					<button class="add-to-cart">В корзину</button>
+				</div>
+			</div>
+		</div>
+		<div class="product-card">
+			<div style="position: relative">
+				<div class="product-image">
+					<img src="/assets/cutting-disc.png" alt="Круг отрезной 125x6x22" />
+				</div>
+				<div class="badge-discount" style="position: absolute; top: 20px; left: 23px; width: 20%">
+					%
+				</div>
+				<button class="favorite-btn" style="position: absolute; top: 23px; right: 23px" type="button">
+					<img src="/assets/icon-heart2.svg" alt="" />
+				</button>
+			</div>
+			<div class="product-details">
+				<h2 class="product-title">Круг зачистной 125x6x22</h2>
+				<p class="product-sku">Артикул: 00004</p>
+			</div>
+			<div class="product-prices">
+				<span class="Price-per-piece">Цена за штуку</span>
+				<div class="box-price">
+					<span class="old-price">52 руб.</span>
+					<span class="current-price">48 руб.</span>
+				</div>
+			</div>
+			<div class="product-actions">
+				<div class="quantity-block">
+					<div class="quantity-text">
+						<span class="quantity-text">Количество</span>
+					</div>
+					<div class="quantity-control">
+						<button class="quantity-btn">-</button>
+						<span class="quantity">1</span>
+						<button class="quantity-btn2">+</button>
+					</div>
+				</div>
+				<div class="botton-cart">
+					<button class="add-to-cart">В корзину</button>
+				</div>
+			</div>
+		</div>
+		<div class="product-card">
+			<div style="position: relative">
+				<div class="product-image">
+					<img src="/assets/cutting-disc.png" alt="Круг отрезной 125x6x22" />
+				</div>
+				<div class="badge-discount1" style="position: absolute; top: 20px; left: 23px; width: 20%">
+					Новинка
+				</div>
+				<div class="badge-discount" style="position: absolute; top: 73px; left: 23px; width: 20%">
+					%
+				</div>
+				<button class="favorite-btn" style="position: absolute; top: 23px; right: 23px" type="button">
+					<img src="/assets/icon-heart2.svg" alt="" />
+				</button>
+			</div>
+			<div class="product-details">
+				<h2 class="product-title">Круг зачистной 125x6x22</h2>
+				<p class="product-sku">Артикул: 00004</p>
+			</div>
+			<div class="product-prices">
+				<span class="Price-per-piece">Цена за штуку</span>
+				<div class="box-price">
+					<span class="old-price">52 руб.</span>
+					<span class="current-price">48 руб.</span>
+				</div>
+			</div>
+			<div class="product-actions">
+				<div class="quantity-block">
+					<div class="quantity-text">
+						<span class="quantity-text">Количество</span>
+					</div>
+					<div class="quantity-control">
+						<button class="quantity-btn">-</button>
+						<span class="quantity">1</span>
+						<button class="quantity-btn2">+</button>
+					</div>
+				</div>
+				<div class="botton-cart">
+					<button class="add-to-cart">В корзину</button>
+				</div>
+			</div>
+		</div>
+		<div class="product-card">
+			<div style="position: relative">
+				<div class="product-image">
+					<img src="/assets/cutting-disc.png" alt="Круг отрезной 125x6x22" />
+				</div>
+				<div class="badge-discount1" style="position: absolute; top: 20px; left: 23px; width: 20%">
+					Новинка
+				</div>
+				<button class="favorite-btn" style="position: absolute; top: 23px; right: 23px" type="button">
+					<img src="/assets/icon-heart2.svg" alt="" />
+				</button>
+			</div>
+			<div class="product-details">
+				<h2 class="product-title">Круг зачистной 125x6x22</h2>
+				<p class="product-sku">Артикул: 00004</p>
+			</div>
+			<div class="product-prices">
+				<span class="Price-per-piece">Цена за штуку</span>
+				<div class="box-price">
+					<span class="old-price1">52 руб.</span>
+				</div>
+			</div>
+			<div class="product-actions">
+				<div class="quantity-block">
+					<div class="quantity-text">
+						<span class="quantity-text">Количество</span>
+					</div>
+					<div class="quantity-control">
+						<button class="quantity-btn">-</button>
+						<span class="quantity">1</span>
+						<button class="quantity-btn2">+</button>
+					</div>
+				</div>
+				<div class="botton-cart">
+					<button class="add-to-cart">В корзину</button>
+				</div>
+			</div>
+		</div>
+	</div>
+	<button class="arrow-left">
+		<img src="/assets/arrow-left.svg" alt="стрелка каталога влево" />
+	</button>
+	<button class="arrow-right">
+		<img src="/assets/arrow-right.svg" alt="стрелка каталога вправо" />
+	</button>
+</section>
+
+<section class="small-banner">
+	<div class="text-content">
+		<h2>Более 10 000 наименований</h2>
+		<p>Инструмент для вашего бизнеса, разнообразных марок</p>
+		<span>Перейти в каталог</span>
+	</div>
+	<div class="image-content">
+		<img src="/assets/small-banner-img.png" alt="маленький плакат" />
+	</div>
+</section>
+
+<section class="popular-items2">
+	<div class="section-header2">
+		<span class="section-header-title2">Популярные товары</span>
+		<a class="section-header-view-all2">Посмотреть все товары</a>
+	</div>
+	<div class="product-list2">
+		<div class="product-card2">
+			<div style="position: relative">
+				<div class="product-image2">
+					<img src="/assets/cutting-disc.png" alt="Круг отрезной 125x6x22" />
+				</div>
+				<div class="badge-discount2" style="position: absolute; top: 20px; left: 23px; width: 20%">
+					Новинка
+				</div>
+				<button class="favorite-btn2" style="position: absolute; top: 23px; right: 23px" type="button">
+					<img src="/assets/icon-heart2.svg" alt="" />
+				</button>
+			</div>
+			<div class="product-details2">
+				<h2 class="product-title2">Круг зачистной 125x6x22</h2>
+				<p class="product-sku2">Артикул: 00004</p>
+			</div>
+			<div class="product-prices2">
+				<span class="Price-per-piece2">Цена за штуку</span>
+				<div class="box-price2">
+					<span class="old-price2">52 руб.</span>
+				</div>
+			</div>
+			<div class="product-actions2">
+				<div class="quantity-block2">
+					<div class="quantity-text2">
+						<span class="quantity-text2">Количество</span>
+					</div>
+					<div class="quantity-control2">
+						<button class="quantity-btn2">-</button>
+						<span class="quantity2">1</span>
+						<button class="quantity-btn22">+</button>
+					</div>
+				</div>
+				<div class="botton-cart2">
+					<button class="add-to-cart2">В корзину</button>
+				</div>
+			</div>
+		</div>
+		<div class="product-card2">
+			<div style="position: relative">
+				<div class="product-image2">
+					<img src="/assets/cutting-disc.png" alt="Круг отрезной 125x6x22" />
+				</div>
+				<div class="badge-discount2" style="position: absolute; top: 20px; left: 23px; width: 20%">
+					Новинка
+				</div>
+				<button class="favorite-btn2" style="position: absolute; top: 23px; right: 23px" type="button">
+					<img src="/assets/icon-heart2.svg" alt="" />
+				</button>
+			</div>
+			<div class="product-details2">
+				<h2 class="product-title2">Круг зачистной 125x6x22</h2>
+				<p class="product-sku2">Артикул: 00004</p>
+			</div>
+			<div class="product-prices2">
+				<span class="Price-per-piece2">Цена за штуку</span>
+				<div class="box-price2">
+					<span class="old-price2">52 руб.</span>
+				</div>
+			</div>
+			<div class="product-actions2">
+				<div class="quantity-block2">
+					<div class="quantity-text2">
+						<span class="quantity-text2">Количество</span>
+					</div>
+					<div class="quantity-control2">
+						<button class="quantity-btn2">-</button>
+						<span class="quantity2">1</span>
+						<button class="quantity-btn22">+</button>
+					</div>
+				</div>
+				<div class="botton-cart2">
+					<button class="add-to-cart2">В корзину</button>
+				</div>
+			</div>
+		</div>
+		<div class="product-card2">
+			<div style="position: relative">
+				<div class="product-image2">
+					<img src="/assets/cutting-disc.png" alt="Круг отрезной 125x6x22" />
+				</div>
+				<div class="badge-discount2" style="position: absolute; top: 20px; left: 23px; width: 20%">
+					Новинка
+				</div>
+				<button class="favorite-btn2" style="position: absolute; top: 23px; right: 23px" type="button">
+					<img src="/assets/icon-heart2.svg" alt="" />
+				</button>
+			</div>
+			<div class="product-details2">
+				<h2 class="product-title2">Круг зачистной 125x6x22</h2>
+				<p class="product-sku2">Артикул: 00004</p>
+			</div>
+			<div class="product-prices2">
+				<span class="Price-per-piece2">Цена за штуку</span>
+				<div class="box-price2">
+					<span class="old-price2">52 руб.</span>
+				</div>
+			</div>
+			<div class="product-actions2">
+				<div class="quantity-block2">
+					<div class="quantity-text2">
+						<span class="quantity-text2">Количество</span>
+					</div>
+					<div class="quantity-control2">
+						<button class="quantity-btn2">-</button>
+						<span class="quantity2">1</span>
+						<button class="quantity-btn22">+</button>
+					</div>
+				</div>
+				<div class="botton-cart2">
+					<button class="add-to-cart2">В корзину</button>
+				</div>
+			</div>
+		</div>
+		<div class="product-card2">
+			<div style="position: relative">
+				<div class="product-image2">
+					<img src="/assets/cutting-disc.png" alt="Круг отрезной 125x6x22" />
+				</div>
+				<div class="badge-discount2" style="position: absolute; top: 20px; left: 23px; width: 20%">
+					Новинка
+				</div>
+				<button class="favorite-btn2" style="position: absolute; top: 23px; right: 23px" type="button">
+					<img src="/assets/icon-heart2.svg" alt="" />
+				</button>
+			</div>
+			<div class="product-details2">
+				<h2 class="product-title2">Круг зачистной 125x6x22</h2>
+				<p class="product-sku2">Артикул: 00004</p>
+			</div>
+			<div class="product-prices2">
+				<span class="Price-per-piece2">Цена за штуку</span>
+				<div class="box-price2">
+					<span class="old-price2">52 руб.</span>
+				</div>
+			</div>
+			<div class="product-actions2">
+				<div class="quantity-block2">
+					<div class="quantity-text2">
+						<span class="quantity-text2">Количество</span>
+					</div>
+					<div class="quantity-control2">
+						<button class="quantity-btn2">-</button>
+						<span class="quantity2">1</span>
+						<button class="quantity-btn22">+</button>
+					</div>
+				</div>
+				<div class="botton-cart2">
+					<button class="add-to-cart2">В корзину</button>
+				</div>
+			</div>
+		</div>
+	</div>
+	<button class="arrow-left2">
+		<img src="/assets/arrow-left.svg" alt="стрелка каталога влево" />
+	</button>
+	<button class="arrow-right2">
+		<img src="/assets/arrow-right.svg" alt="стрелка каталога вправо" />
+	</button>
+</section>
