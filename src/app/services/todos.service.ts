@@ -7,7 +7,7 @@ export class TodosService {
 
     private todosSubject$ = new BehaviorSubject<ITodo[]>([]);
 
-    public todosObservable$ = this.todosSubject$.asObservable();
+    public todos$ = this.todosSubject$.asObservable();
 
     public getTodo(todos: ITodo[]): void {
         this.todosSubject$.next(todos.slice(0, 10));

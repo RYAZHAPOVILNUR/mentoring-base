@@ -37,11 +37,11 @@ export class UsersListComponent {
 		this.usersService.deleteUser(id);
 	}
 
-	public editUser(modalWindow: IUser) {
+	public editUser(user: IUser) {
 		this.usersService.editUser({
-			...modalWindow,
+			...user,
 			company: {
-				name: modalWindow.company.name,
+				name: user.company.name,
 			}
 		});
 	}

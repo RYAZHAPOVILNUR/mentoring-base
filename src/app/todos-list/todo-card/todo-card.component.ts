@@ -35,13 +35,8 @@ export class TodoCardComponent {
         dialogRef.afterClosed().subscribe((editResult: ITodo | undefined) => {
             if (editResult) {
                 const success = this.todosService.editTodo(editResult);
-
-                if (success) {
-                    this.notification.edit('Задача успешно обновлена!');
-                    this.editTodo.emit(editResult);
-                } else {
-                    this.notification.error('Задача не найдена!');
-                }
+                this.notification.edit('Задача успешно обновлена!');
+                this.editTodo.emit(editResult);
             }
         });
     }
@@ -53,16 +48,11 @@ export class TodoCardComponent {
 
         dialogRef.afterClosed().subscribe((deleteConfirmed: boolean | undefined) => {
             if (deleteConfirmed) {
-                const success = this.todosService.deleteTodo(this.todo.id);
-
-                if (success) {
-                    this.notification.delete('Задача успешно удалена!');
-                    this.deleteTodo.emit(this.todo.id);
-                } else {
-                    this.notification.error('Задача не найдена!');
-                }
+                this.todosService.deleteTodo(this.todo.id);
+                this.notification.delete('Задача успешно удалена!');
+                this.deleteTodo.emit(this.todo.id);
             } else {
-                this.notification.cancel();
+                this.notification.cancel('Удаление отменено');
             }
         });
     }

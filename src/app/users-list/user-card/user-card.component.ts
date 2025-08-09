@@ -36,17 +36,11 @@ export class UserCardComponent {
         dialogRef.afterClosed().subscribe((editResult: IUser | undefined) => {
             if (editResult) {
                 const success = this.usersService.editUser(editResult);
-
-                if (success) {
-                    this.notification.edit('Пользователь успешно обновлён!');
-                    this.editUser.emit(editResult);
-                } else {
-                    this.notification.error('Пользователь не найден!');
-                }
+                this.notification.edit('Пользователь успешно обновлён!');
+                this.editUser.emit(editResult);
             }
         });
     }
-
 
     public openDeleteDialog(): void {
         const dialogRef = this.dialog.open(DeleteUserDialogComponent, {
@@ -55,16 +49,11 @@ export class UserCardComponent {
 
         dialogRef.afterClosed().subscribe((deleteConfirmed: boolean | undefined) => {
             if (deleteConfirmed) {
-                const success = this.usersService.deleteUser(this.user.id);
-
-                if (success) {
-                    this.notification.delete('Пользователь успешно удалён!');
-                    this.deleteUser.emit(this.user.id);
-                } else {
-                    this.notification.error('Пользователь не найден!');
-                }
+                this.usersService.deleteUser(this.user.id);
+                this.notification.delete('Пользователь успешно удалён!');
+                this.deleteUser.emit(this.user.id);
             } else {
-                this.notification.cancel();
+                this.notification.cancel('Удаление отменено');
             }
         });
     }

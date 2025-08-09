@@ -11,7 +11,7 @@
     </button>
 
 <section class="todos-list-block">
-    <div class="todos-info" *ngFor="let todo of todosService.todosObservable$ | async">
+    <div class="todos-info" *ngFor="let todo of todosService.todos$ | async">
         <app-todo-card [todo]="todo" (deleteTodo)="deleteTodo($event)"></app-todo-card>
     </div>
 </section>
