@@ -57,7 +57,7 @@ export class CreateUserFormComponent {
 	});
 
 	public submitForm(): void {
-		this.createUser.emit(this.form.value as unknown as ICreateUser);
+		this.createUser.emit(this.form.value as ICreateUser);
 		this.form.reset();
 	};
 };
