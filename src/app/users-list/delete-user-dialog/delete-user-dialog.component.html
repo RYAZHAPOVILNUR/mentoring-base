@@ -1,0 +1,10 @@
+<h2 class="delete-user-title" mat-dialog-title>Удалить пользователя </h2>
+<div class="delete-user-conteiner">
+	<mat-dialog-content>
+		<p>Вы действительно хотите удалить пользователя {{ deleteDialogData.user.name }}?</p>
+	</mat-dialog-content>
+	<mat-dialog-actions class="delete-user-button">
+		<button matButton mat-dialog-close>ОТМЕНА</button>
+		<button matButton [mat-dialog-close]="true" cdkFocusInitial>УДАЛИТЬ</button>
+	</mat-dialog-actions>
+</div>

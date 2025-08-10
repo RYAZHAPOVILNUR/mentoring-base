@@ -1,0 +1,71 @@
+<section class="header">
+	<div class="content-container-header">
+		<div class="header-left">
+			<div class="header-logo">
+				<img src="/assets/logo.svg" alt="логотип сайта" />
+			</div>
+			<nav class="header-nav">
+				<a class="header-nav-item" href="/home">{{ headeritem1 }}</a>
+				<a class="header-nav-item">{{ aboutCompany }}</a>
+				<a class="header-nav-item" *ngIf="isShowCatalog">{{ headeritem3 }}</a>
+			</nav>
+			<button class="button1" (click)="isShowCatalog = !isShowCatalog">Скрыть каталог</button>
+			<button class="button2" (click)="changeMenuText()">Изменить текст</button>
+			<button class="button3" routerLink="/users" routerLinkActive="active">Users</button>
+			<button class="button4" routerLink="/todos" routerLinkActive="active">Todos</button>
+		</div>
+		<div class="header-right">
+			<div class="icon-phone">
+				<img src="/assets/icon-phone.svg" alt="значок трубка телефона" />
+			</div>
+			<div class="phone-number" href="tel:+79650842929"> {{ '+7 (965) 084-29-29' | onlyDigits }} </div>
+			<div class="icon-heart">
+				<img src="/assets/icon-heart.svg" alt="значок нравится" />
+			</div>
+			<button class="button-basket" type="button">
+				<img src="/assets/icon-basket.svg" alt="значок корзина" />
+				<span class="empty">Пусто</span>
+			</button>
+		</div>
+	</div>
+</section>
+
+<section class="header-buttom">
+	<div class="content-container2">
+		<div class="header-buttom-left">
+			<button class="icon-catalog" type="button">
+				<img src="/assets/catalogg.svg" alt="Каталог" />
+			</button>
+			<button class="buttom-catalog">{{ menuItems[0] }}</button>
+			<div class="left-buttom-buttons">
+				<button class="left-buttom-button" type="button">
+					{{ menuItems[1] }}
+				</button>
+				<button class="left-buttom-button" type="button">
+					{{ menuItems[2] }}
+				</button>
+				<button class="left-buttom-button" type="button">
+					{{ menuItems[3] }}
+				</button>
+				<button class="left-buttom-button" type="button">
+					{{ menuItems[4] }}
+				</button>
+                
+			</div>		
+			
+		</div>
+		<div class="header-buttom-right">
+			<div class="date-text">{{ '' | currentDate:'medium' }}</div>
+			<div class="search-bar">
+				<form class="search-input" action="#" method="get">
+					<input type="text" placeholder="Поиск, например Круг зачистной " />
+					<img src="/assets/icon-search.svg" alt="значок поиск лупа" />
+				</form>
+			</div>
+			<div class="icon-map">
+				<img src="/assets/icon-map.svg" alt="значок карты" />
+			</div>
+			<span class="location">Москва</span>
+		</div>
+	</div>
+</section>

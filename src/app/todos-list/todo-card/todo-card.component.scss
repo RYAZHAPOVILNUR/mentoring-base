@@ -1,0 +1,29 @@
+.todos-info-conteiner {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.text-todo {
+    margin-top: 20px;
+}
+
+.todos-info-conteiner__button1 {
+    margin: auto;
+    width: 150px;
+    border-radius: 15px;
+    border: 1px solid orange;
+    background-color: #f5d9a4;
+    padding: 5px 5px;
+    margin-top: 60px;
+}
+
+.todos-info-conteiner__button2 {
+    margin: auto;
+    width: 170px;
+    border-radius: 15px;
+    border: 1px solid rgb(135, 92, 11);
+    background-color: #e3c182;
+    padding: 5px 5px;
+    margin-top: 10px;
+}
