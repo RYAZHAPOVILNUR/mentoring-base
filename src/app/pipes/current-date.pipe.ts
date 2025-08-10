@@ -3,7 +3,8 @@ import { Pipe, PipeTransform } from '@angular/core';
 
 @Pipe({
 	name: 'currentDate',
-	standalone: true
+	standalone: true,
+	pure: true,
 })
 export class CurrentDatePipe implements PipeTransform {
 

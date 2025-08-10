@@ -2,7 +2,8 @@ import { Pipe, PipeTransform } from '@angular/core';
 
 @Pipe({
 	name: 'onlyDigits',
-	standalone: true
+	standalone: true,
+	pure: true,
 })
 export class OnlyDigitsPipe implements PipeTransform {
 
