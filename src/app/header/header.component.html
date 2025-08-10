@@ -18,7 +18,7 @@
 			<div class="icon-phone">
 				<img src="/assets/icon-phone.svg" alt="значок трубка телефона" />
 			</div>
-			<div class="phone-number" href="tel:+79650842929">+7 (965) 084-29-29</div>
+			<div class="phone-number" href="tel:+79650842929"> {{ '+7 (965) 084-29-29' | onlyDigits }} </div>
 			<div class="icon-heart">
 				<img src="/assets/icon-heart.svg" alt="значок нравится" />
 			</div>
@@ -49,10 +49,13 @@
 				</button>
 				<button class="left-buttom-button" type="button">
 					{{ menuItems[4] }}
-				</button>			
+				</button>
+                
 			</div>		
+			
 		</div>
 		<div class="header-buttom-right">
+			<div class="date-text">{{ '' | currentDate:'medium' }}</div>
 			<div class="search-bar">
 				<form class="search-input" action="#" method="get">
 					<input type="text" placeholder="Поиск, например Круг зачистной " />

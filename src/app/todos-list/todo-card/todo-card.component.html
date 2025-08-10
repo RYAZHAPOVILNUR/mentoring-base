@@ -1,6 +1,6 @@
 <div class="todos-info-conteiner">
     <p class="text-todo">ТЕКСТ ЗАДАЧИ</p>
-    <div>{{ todo.title }}</div>
+    <div>{{ todo.title | titleCharacterLimit | upperCase}}</div>
 
     <p>АВТОР ЗАДАЧИ</p>
     <div>{{ todo.userId }}</div>
