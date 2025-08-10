@@ -2,7 +2,8 @@ import { Pipe, PipeTransform } from '@angular/core';
 
 @Pipe({
 	name: 'upperCase',
-	standalone: true
+	standalone: true,
+	pure: true,
 })
 export class UpperCasePipe implements PipeTransform {
 
