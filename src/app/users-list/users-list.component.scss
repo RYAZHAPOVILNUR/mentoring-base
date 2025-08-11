@@ -1,0 +1,28 @@
+.title {
+    width: 1320px;
+    margin: auto;
+    padding: 10px 0px;
+}
+
+.user-form {
+   width: 1320px;
+   margin: auto;
+   padding: 10px 0px; 
+}
+
+.users-list-block {
+    width: 1320px;
+    margin: auto;
+    display: flex;
+    flex-wrap: wrap;
+    
+    .users-info {
+        width: 250px; 
+        height: 575px;
+        border: 1px solid #000000;
+        box-shadow: 0px 20px 50px 0px #3C3C3B12;
+        margin: 5px;
+        padding: 10px;
+        background-color: #ECFAE5;
+    }
+}
