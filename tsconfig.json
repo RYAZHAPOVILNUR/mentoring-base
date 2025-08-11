@@ -28,6 +28,7 @@
       "@interfaces/*": ["app/interfaces/*"],
       "@notifications/*": ["app/notifications/*"],
       "@components/*": ["app/components/*"],
+      "@pipes/*": ["app/pipes/*"],
     }
   },
   "angularCompilerOptions": {

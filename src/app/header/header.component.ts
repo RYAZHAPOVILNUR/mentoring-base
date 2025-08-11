@@ -1,8 +1,8 @@
 import { NgIf } from "@angular/common";
 import { Component } from "@angular/core";
 import { RouterLink, RouterLinkActive } from "@angular/router";
-import { CurrentDatePipe } from "app/pipes/current-date.pipe";
-import { OnlyDigitsPipe } from "app/pipes/only-digits.pipe";
+import { CurrentDatePipe } from "@pipes/current-date.pipe";
+import { OnlyDigitsPipe } from "@pipes/only-digits.pipe";
 
 const getMenuItem = (name: string) => { return name; };
 
