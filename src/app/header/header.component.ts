@@ -1,6 +1,7 @@
 import { NgIf } from "@angular/common";
 import { Component } from "@angular/core";
 import { RouterLink, RouterLinkActive } from "@angular/router";
+import { BasketColorDirective } from "@directives/basket-color.directive";
 import { CurrentDatePipe } from "@pipes/current-date.pipe";
 import { OnlyDigitsPipe } from "@pipes/only-digits.pipe";
 
@@ -14,7 +15,7 @@ const menuItems: string[] = ['Каталог', 'Стройматериалы', '
 
 @Component({
 	selector: 'app-header',
-	imports: [NgIf, RouterLink, RouterLinkActive, CurrentDatePipe, OnlyDigitsPipe],
+	imports: [NgIf, RouterLink, RouterLinkActive, CurrentDatePipe, OnlyDigitsPipe, BasketColorDirective],
 	standalone: true,
 	templateUrl: './header.component.html',
 	styleUrl: './header.component.scss',

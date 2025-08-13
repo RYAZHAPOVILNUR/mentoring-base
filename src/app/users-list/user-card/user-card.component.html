@@ -1,19 +1,33 @@
-<div class="users-info-container">
+<div class="users-info-container" appHoverShadow>
     <p>{{ user.id }}</p>
-    <h3 class="users-info-name">{{ user.name }}</h3>
+    <h3 class="users-info-name" DeepSkyBlue>{{ user.name }}</h3>
     <h6 class="users-info-username">{{ user.username }}</h6>
-    <p>{{ user.email }}</p>
-    <p>{{ user.address?.street }}</p>
-    <p>{{ user.address?.suite }}</p>
-    <p>{{ user.address?.city }}</p>
-    <p>{{ user.address?.zipcode }}</p>
-    <p>{{ user.address?.geo?.lat }}</p>
-    <p>{{ user.address?.geo?.lng }}</p>
-    <p>{{ user.phone }}</p>
-    <p>{{ user.website }}</p>
-    <p>{{ user.company.name }}</p>
-    <p>{{ user.company.catchPhrase }}</p>
-    <p>{{ user.company.bs }}</p>
-    <button class="users-info-button1" (click)=openEditDialog() cdkFocusInitial>РЕДАКТИРОВАТЬ</button>
-    <button class="users-info-button2" (click)=openDeleteDialog()>УДАЛИТЬ ЮЗЕРА</button>
+    <p LightGreen>{{ user.email }}</p>
+    <p Yellow>{{ user.address?.street }}</p>
+    <p Lavender>{{ user.address?.suite }}</p>
+    <p PeachPuff>{{ user.address?.city }}</p>
+    <p Thistle>{{ user.address?.zipcode }}</p>
+    <p Lime>{{ user.address?.geo?.lat }}</p>
+    <p MediumTurquoise>{{ user.address?.geo?.lng }}</p>
+    <p Gold>{{ user.phone }}</p>
+    <p Yellow>{{ user.website }}</p>
+    <p Yellow>{{ user.company.name }}</p>
+    <p Yellow>{{ user.company.catchPhrase }}</p>
+    <p Yellow>{{ user.company.bs }}</p>
+    <button 
+        mat-elevated-button 
+        color="primary" 
+        class="users-info-button1" 
+        (click)="openEditDialog()" 
+        matTooltip="Редактировать данные пользователя"
+        matTooltipPosition="above">
+        РЕДАКТИРОВАТЬ
+    </button>
+     <button 
+        mat-elevated-button 
+        color="primary" 
+        class="users-info-button2" 
+        (click)="openDeleteDialog()">
+        УДАЛИТЬ
+    </button>
 </div>

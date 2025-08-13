@@ -6,10 +6,14 @@ import { DeleteUserDialogComponent } from "../delete-user-dialog/delete-user-dia
 import { MatDialogModule } from '@angular/material/dialog';
 import { NotificationService } from "@notifications/notification.service";
 import { UsersService } from "@services/users.service";
+import { ColorDirective } from "@directives/card-color.directive";
+import { MatButtonModule } from '@angular/material/button';
+import { HoverShadowDirective } from "@directives/hover-shadow.directive";
+import { MatTooltipModule } from '@angular/material/tooltip';
 
 @Component({
     selector: 'app-user-card',
-    imports: [MatDialogModule],
+    imports: [MatDialogModule, ColorDirective, MatButtonModule, HoverShadowDirective, MatTooltipModule],
     standalone: true,
     templateUrl: './user-card.component.html',
     styleUrl: './user-card.component.scss'
@@ -35,7 +39,6 @@ export class UserCardComponent {
 
         dialogRef.afterClosed().subscribe((editResult: IUser | undefined) => {
             if (editResult) {
-                const success = this.usersService.editUser(editResult);
                 this.notification.edit('Пользователь успешно обновлён!');
                 this.editUser.emit(editResult);
             }

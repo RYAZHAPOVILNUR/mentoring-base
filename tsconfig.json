@@ -29,6 +29,8 @@
       "@notifications/*": ["app/notifications/*"],
       "@components/*": ["app/components/*"],
       "@pipes/*": ["app/pipes/*"],
+      "@directives/*": ["app/directives/*"],
+      "@guards/*": ["app/guards/*"],
     }
   },
   "angularCompilerOptions": {
