@@ -1,0 +1,24 @@
+.delete-todo-title {
+    background-color: rgb(24, 225, 225) ;
+    color: #000;
+    margin: 0px;
+    text-align: center;
+}
+
+.delete-todo-notification {
+    color: #000;
+}
+
+.delete-todo-conteiner {
+    background-color: rgb(149, 246, 246);
+}
+
+.delete-todo-button-conteiner {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.delete-todo-button {
+    background-color: aqua;
+}

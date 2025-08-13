@@ -1,0 +1,12 @@
+<h1 class="users-title">USERS LIST</h1>
+
+<section class="users-list-block">
+    <div class="users-info" *ngFor="let user of usersService.users$ | async">
+        <app-user-card [user]="user" (deleteUser)="deleteUser($event)" (editUser)="editUser($event)">
+        </app-user-card>
+    </div>
+
+    <button mat-mini-fab color="accent" class="create-user-button" (click)="openCreateUserDialog()">
+        <mat-icon>add</mat-icon>
+    </button>
+</section>

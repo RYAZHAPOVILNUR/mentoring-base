@@ -1,0 +1,19 @@
+.delete-user-title {
+  margin: 0px;
+  text-align: center;
+}
+
+.delete-user-conteiner {
+  width: 650px;
+  background-color: azure !important;
+}
+::ng-deep .mat-mdc-dialog-container .mdc-dialog__content {
+  color: black;
+}
+
+.delete-user-button {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  background-color: burlywood;
+}

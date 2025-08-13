@@ -1,0 +1,31 @@
+<div class="edit-todo">
+    <form class="edit-todo__inputs" [formGroup]="editTodoForm">
+        <mat-form-field class="edit-todo__inputs-field">
+            <mat-label>текст задачи</mat-label>
+            <input matInput placeholder="опишите задачу" formControlName="title">
+            <mat-icon matSuffix>assignment</mat-icon>
+        </mat-form-field>
+
+        <mat-form-field class="edit-todo__inputs-field">
+            <mat-label>автор задачи</mat-label>
+            <input matInput placeholder="Имя автора" formControlName="userId">
+            <mat-icon matSuffix>person</mat-icon>
+        </mat-form-field>
+
+        <mat-form-field class="edit-todo__inputs-field">
+            <mat-label>задача завершена?</mat-label>
+            <input matInput placeholder="да/нет" formControlName="completed">
+            <mat-icon matSuffix>check_circle</mat-icon>
+        </mat-form-field>
+
+        <button 
+            class="edit-todo__inputs-button"
+            mat-raised-button
+            [mat-dialog-close]="userWithUpdatedFields"
+            [disabled]="editTodoForm.invalid || !editTodoForm.dirty"
+            cdkFocusInitial>
+            Редактировать
+        </button>
+    </form>
+</div>
+
