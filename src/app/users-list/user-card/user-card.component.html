@@ -14,20 +14,11 @@
     <p Yellow>{{ user.company.name }}</p>
     <p Yellow>{{ user.company.catchPhrase }}</p>
     <p Yellow>{{ user.company.bs }}</p>
-    <button 
-        mat-elevated-button 
-        color="primary" 
-        class="users-info-button1" 
-        (click)="openEditDialog()" 
-        matTooltip="Редактировать данные пользователя"
-        matTooltipPosition="above">
+    <button mat-elevated-button color="primary" class="users-info-button1" (click)="openEditDialog()"
+        matTooltip="Редактировать данные пользователя" matTooltipPosition="above">
         РЕДАКТИРОВАТЬ
     </button>
-     <button 
-        mat-elevated-button 
-        color="primary" 
-        class="users-info-button2" 
-        (click)="openDeleteDialog()">
+    <button mat-elevated-button color="primary" class="users-info-button2" (click)="openDeleteDialog()">
         УДАЛИТЬ
     </button>
 </div>

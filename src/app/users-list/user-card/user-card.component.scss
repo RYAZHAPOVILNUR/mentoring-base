@@ -15,17 +15,26 @@
     color: #a1a0a0;
   }
 
-  // .users-info-button1 {
-  //   width: 150px;
-  //   font-size: 14px;
-  //   margin: auto;
-  //   border: 2px solid #f0ba4e;
-  //   background-color: #f08db6;
-  //   border-radius: 50px;
-  //   border-width: 2px;
-  //   padding: 10px 0px;
-  //   margin-top: 10px;
-  // }
+  .users-info-button1 {
+    width: 150px;
+    font-size: 14px;
+    padding: 10px 0;
+    margin: 10px auto 0;
+    border-radius: 50px;
+    background-color: #f08db6;
+    color: white;
+    border: none;
+
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2), 0 2px 4px rgba(0, 0, 0, 0.14),
+      0 1px 3px rgba(0, 0, 0, 0.12);
+
+    transition: box-shadow 0.2s ease, background-color 0.2s ease;
+  }
+
+  .users-info-button1:hover {
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.25), 0 3px 6px rgba(0, 0, 0, 0.2),
+      0 1px 4px rgba(0, 0, 0, 0.15);
+    background-color: darken(#f08db6, 5%);
   }
 
   .users-info-button2 {
@@ -38,56 +47,16 @@
     padding: 10px 20px;
     margin: auto;
     margin-top: 15px;
-    
-    box-shadow:
-    0 4px 6px rgba(0,0,0,0.2),   /* нижняя тень */
-    0 2px 4px rgba(0,0,0,0.14),  /* дополнительная мягкая тень */
-    0 1px 3px rgba(0,0,0,0.12);  /* лёгкая верхняя */
-  
-  transition: box-shadow 0.2s ease, background-color 0.2s ease;
-}
-  
+
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2), 0 2px 4px rgba(0, 0, 0, 0.14),
+      0 1px 3px rgba(0, 0, 0, 0.12);
+
+    transition: box-shadow 0.2s ease, background-color 0.2s ease;
+  }
+
   .users-info-button2:hover {
-  /* немного усиливаем тень при наведении */
-  box-shadow:
-    0 6px 8px rgba(0,0,0,0.25),
-    0 3px 6px rgba(0,0,0,0.2),
-    0 1px 4px rgba(0,0,0,0.15);
-  background-color: darken(#f08db6, 5%);
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.25), 0 3px 6px rgba(0, 0, 0, 0.2),
+      0 1px 4px rgba(0, 0, 0, 0.15);
+    background-color: darken(#f08db6, 5%);
+  }
 }
-
-  .users-info-button1 {
-  width: 150px;
-  font-size: 14px;
-  padding: 10px 0;
-  margin: 10px auto 0;
-  border-radius: 50px;
-  background-color: #f08db6;
-  color: white;
-  border: none;
-
-  /* тень для выпуклости */
-  box-shadow:
-    0 4px 6px rgba(0,0,0,0.2),   /* нижняя тень */
-    0 2px 4px rgba(0,0,0,0.14),  /* дополнительная мягкая тень */
-    0 1px 3px rgba(0,0,0,0.12);  /* лёгкая верхняя */
-  
-  transition: box-shadow 0.2s ease, background-color 0.2s ease;
-}
-
-.users-info-button1:hover {
-  /* немного усиливаем тень при наведении */
-  box-shadow:
-    0 6px 8px rgba(0,0,0,0.25),
-    0 3px 6px rgba(0,0,0,0.2),
-    0 1px 4px rgba(0,0,0,0.15);
-  background-color: darken(#f08db6, 5%);
-}
-
-  
-  
-  
-
-
-
-

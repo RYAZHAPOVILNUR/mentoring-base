@@ -8,7 +8,7 @@ export class HoverShadowDirective {
 
 	@HostBinding('style.boxShadow')
 	boxShadow = 'none';
-	
+
 	@HostBinding('style.transition')
 	transition = 'box-shadow 0.3s ease';
 

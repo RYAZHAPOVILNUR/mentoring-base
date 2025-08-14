@@ -13,7 +13,13 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 
 @Component({
     selector: 'app-user-card',
-    imports: [MatDialogModule, ColorDirective, MatButtonModule, HoverShadowDirective, MatTooltipModule],
+    imports: [
+        MatDialogModule,
+        ColorDirective,
+        MatButtonModule,
+        HoverShadowDirective,
+        MatTooltipModule
+    ],
     standalone: true,
     templateUrl: './user-card.component.html',
     styleUrl: './user-card.component.scss'

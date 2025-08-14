@@ -44,7 +44,6 @@ export class HeaderComponent {
 
 	header2item5: string = 'Интерьер и одежда';
 
-
 	menuItems: string[] = menuItems;
 
 	changeMenuText(): void {
