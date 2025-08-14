@@ -23,19 +23,25 @@
 				<nav class="header__nav">
 					<div class="header__nav-item">
 						<a class="header__nav-link link__duplicate" href="#">
-							<span>Главная</span>
+							<span>{{headerNavA1}}</span>
 						</a>
 					</div>
 					<div class="header__nav-item">
 						<a class="header__nav-link link__duplicate" href="#">
-							<span>О компании</span>
+							<span>{{aboutCompany}}</span>
 						</a>
 					</div>
 					<div class="header__nav-item">
-						<a class="header__nav-link link__duplicate" href="#">
-							<span>Каталог</span>
+						<a class="header__nav-link link__duplicate" href="#" *ngIf="isShowCotalog">
+							<span>{{headerNavA3}}</span>
 						</a>
 					</div>
+					<button class="glow-on-hover" type="button" (click)="isShowCotalog = !isShowCotalog">
+						Скрыть/Показать каталог
+					</button>
+					<button class="glow-on-hover" type="button" (click)="changeMenuText()">
+						Изменить текст
+					</button>
 				</nav>
 			</div>
 
@@ -73,24 +79,35 @@
 				<div class="header__line-catalog">
 					<div class="header__line-light">
 						<a href="#" class="link__duplicate"><img class="header__line-img-light" src="../assets/image/light.svg"
-								alt="light"></a>
+								alt="light">
+						</a>
 					</div>
 					<div class="header__line-nav">
 						<div class="header__line-nav-item">
-							<button type="button" href="#" class="button header__line-nav-button">Каталог</button>
+							<button type="button" href="#" class="button header__line-nav-button" *ngFor="let item of menuItems">
+								{{item}}
+							</button>
+						</div>
+						<!-- <div class="header__line-nav-item">
+							<button type="button" href="#" class="button header__line-nav-button">
+								{{headerIineNavButton2}}
+							</button>
 						</div>
 						<div class="header__line-nav-item">
-							<button type="button" href="#" class="button header__line-nav-button">Стройматериалы</button>
+							<button type="button" href="#" class="button header__line-nav-button">
+								{{headerIineNavButton3}}
+							</button>
 						</div>
 						<div class="header__line-nav-item">
-							<button type="button" href="#" class="button header__line-nav-button">Инструменты</button>
+							<button type="button" href="#" class="button header__line-nav-button">
+								{{headerIineNavButton4}}
+							</button>
 						</div>
 						<div class="header__line-nav-item">
-							<button type="button" href="#" class="button header__line-nav-button">Электрика</button>
-						</div>
-						<div class="header__line-nav-item">
-							<button type="button" href="#" class="button header__line-nav-button">Интерьер и одежда</button>
-						</div>
+							<button type="button" href="#" class="button header__line-nav-button">
+								{{headerIineNavButton5}}
+							</button>
+						</div> -->
 					</div>
 				</div>
 				<div class="header__line-search">
@@ -115,8 +132,11 @@
 			</div>
 		</div>
 
+		<button class="glow-on-hover" type="button" (click)="isShowBanner = !isShowBanner">
+			Скрыть/Показать банер
+		</button>
 		<div class="header__banner">
-			<img src="../assets/image/Banner.svg" alt="Banner">
+			<img src="../assets/image/Banner.svg" alt="Banner" *ngIf="isShowBanner">
 		</div>
 	</div>
 
@@ -159,11 +179,17 @@
 		<div class="item-cards">
 			<div class="container-4">
 				<div class="item-cards__pagination">
-					<button class="button item-cards__pagination-button">1</button>
-					<button class="button item-cards__pagination-button">2</button>
-					<button class="button item-cards__pagination-button">3</button>
-					<button class="button item-cards__pagination-button">4</button>
-					<button class="button item-cards__pagination-button">5</button>
+					<button class="button item-cards__pagination-button" *ngFor="let item of newPages">
+						{{item}}
+					</button>
+					<!-- <button class="button item-cards__pagination-button">{{item}}
+					</button>
+					<button class="button item-cards__pagination-button">{{item}}
+					</button>
+					<button class="button item-cards__pagination-button">{{item}}
+					</button>
+					<button class="button item-cards__pagination-button">{{item}}
+					</button> -->
 				</div>
 				<div class="item-cards__grid">
 					<div class="item-cards__grid-left">
