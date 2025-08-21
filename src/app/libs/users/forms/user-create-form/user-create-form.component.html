@@ -1,0 +1,29 @@
+<h1 class="form-user__title">Создание пользователя</h1>
+
+<form class="form-user" [formGroup]="form" (ngSubmit)="onSubmit()">
+  <mat-form-field class="form-user__group">
+    <mat-label class="form-user__label" for="name">Имя</mat-label>
+    <input matInput class="form-user__input" id="name" type="text" formControlName="name" />
+    <mat-error>Имя введено неправильно</mat-error>
+  </mat-form-field>
+
+  <mat-form-field class="form-user__group">
+    <mat-label class="form-user__label" for="email">Email</mat-label>
+    <input matInput class="form-user__input" id="email" type="text" formControlName="email" />
+    <mat-error>Email введен неправильно</mat-error>
+  </mat-form-field>
+
+  <mat-form-field class="form-user__group">
+    <mat-label class="form-user__label" for="website">Сайт</mat-label>
+    <input matInput class="form-user__input" id="website" type="text" formControlName="website" />
+    <mat-error>Website введен неправильно</mat-error>
+  </mat-form-field>
+
+  <mat-form-field class="form-user__group" formGroupName="company">
+    <mat-label class="form-user__label" for="companyName">Компания</mat-label>
+    <input matInput class="form-user__input" id="companyName" type="text" formControlName="name" />
+    <mat-error>Company Name введен неправильно</mat-error>
+  </mat-form-field>
+
+  <button class="form-user__button" type="submit" [disabled]="!form.valid">Создать</button>
+</form>
