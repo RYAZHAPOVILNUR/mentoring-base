@@ -1,9 +1,12 @@
-import { NgIf } from "@angular/common";
-import { Component } from "@angular/core";
+import { AsyncPipe, NgIf } from "@angular/common";
+import { Component, inject } from "@angular/core";
+import { MatDialog } from "@angular/material/dialog";
 import { RouterLink, RouterLinkActive } from "@angular/router";
 import { BasketColorDirective } from "@directives/basket-color.directive";
 import { CurrentDatePipe } from "@pipes/current-date.pipe";
 import { OnlyDigitsPipe } from "@pipes/only-digits.pipe";
+import { UserService } from "@services/user.service";
+import { AuthComponent } from "app/auth/auth.component";
 
 const getMenuItem = (name: string) => { return name; };
 
@@ -15,12 +18,24 @@ const menuItems: string[] = ['Каталог', 'Стройматериалы', '
 
 @Component({
 	selector: 'app-header',
-	imports: [NgIf, RouterLink, RouterLinkActive, CurrentDatePipe, OnlyDigitsPipe, BasketColorDirective],
+	imports: [
+		NgIf,
+		RouterLink,
+		RouterLinkActive,
+		CurrentDatePipe,
+		OnlyDigitsPipe,
+		BasketColorDirective,
+		AsyncPipe,
+		NgIf
+	],
 	standalone: true,
 	templateUrl: './header.component.html',
 	styleUrl: './header.component.scss',
 })
 export class HeaderComponent {
+	public readonly userService = inject(UserService);
+	public readonly dialog = inject(MatDialog);
+
 
 	isUpperCase: boolean = false;
 
@@ -46,10 +61,36 @@ export class HeaderComponent {
 
 	menuItems: string[] = menuItems;
 
-	changeMenuText(): void {
+	public changeMenuText(): void {
 		this.menuItems = this.menuItems.map(
 			(item: string) => this.isUpperCase ? item.toLowerCase() : item.toUpperCase()
 		);
 		this.isUpperCase = !this.isUpperCase;
+	}
+	public openDialog(): void {
+		const dialogRef = this.dialog.open(AuthComponent, {
+			width: '400px',
+			height: '200px',
+			data: {
+				title: 'Авторизация',
+				message: 'Пожалуйста, войдите в систему.'
+			}
+		});
+
+		dialogRef.afterClosed().subscribe((result: string) => {
+			if (result === 'admin') {
+				this.userService.loginAsAdmin();
+			} else if (result === 'user') {
+				this.userService.loginAsUser();
+			} else return undefined
+		});
+	}
+
+	public logout() {
+		if (confirm('Вы уверены, что хотите выйти из системы?')) {
+			return this.userService.logout();
+		} else {
+			return false;
+		}
 	}
 }

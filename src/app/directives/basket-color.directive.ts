@@ -5,7 +5,7 @@ import { Directive, HostBinding, HostListener } from '@angular/core';
 	standalone: true
 })
 export class BasketColorDirective {
-	basketColor = 'yellow';
+	basketColor = '#f0ba4e';
 	textColor = 'black';
 
 	@HostBinding('style.backgroundColor')
@@ -20,7 +20,7 @@ export class BasketColorDirective {
 
 	@HostListener('mouseenter')
 	enter() {
-		this.basketColor = 'yellow';
+		this.basketColor = '#f0ba4e';
 		this.textColor = 'black';
 	}
 

@@ -1,0 +1,33 @@
+.auth-container {
+  background-color: #FFFFFF;
+}
+::ng-deep .mat-mdc-dialog-container .mdc-dialog__surface {
+  background-color: #FFFFFF !important;
+}
+
+.auth-title {
+	text-align: center;
+	font-weight: bold;
+  margin-top: 10px;
+}
+
+.auth-buttons {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+}
+
+.auth-button1 {
+	color: #000 !important;
+  width: 200px;
+  margin-left: 100px;
+  background-color: antiquewhite !important;
+}
+
+.auth-button2 {
+	color: #000 !important;
+  width: 200px;
+  margin-left: 100px;
+   background-color: antiquewhite !important;
+}

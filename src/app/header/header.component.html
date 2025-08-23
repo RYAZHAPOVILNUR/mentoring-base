@@ -13,15 +13,30 @@
 			<button class="button2" (click)="changeMenuText()">Изменить текст</button>
 			<button class="button3" routerLink="/users" routerLinkActive="active">Users</button>
 			<button class="button4" routerLink="/todos" routerLinkActive="active">Todos</button>
+			<button class="admin-button" routerLink="/admin">Админка</button>
+			<div class="auth-buttons">
+				<button 
+					class="auth-button" 
+					(click)="openDialog()" 
+					*ngIf="(userService.user$ | async) === null">
+					войти
+				</button>
+				<button 
+					class="auth-button" 
+					(click)="logout()"
+					*ngIf="(userService.user$ | async) !== null">
+					выйти
+				</button>
+			</div>
 		</div>
 		<div class="header-right">
 			<div class="icon-phone">
 				<img src="/assets/icon-phone.svg" alt="значок трубка телефона" />
 			</div>
 			<div class="phone-number" href="tel:+79650842929"> {{ '+7 (965) 084-29-29' | onlyDigits }} </div>
-			<div class="icon-heart">
+			<!-- <div class="icon-heart">
 				<img src="/assets/icon-heart.svg" alt="значок нравится" />
-			</div>
+			</div> -->
 			<button class="button-basket" type="button" yellow>
 				<img src="/assets/icon-basket.svg" alt="значок корзина" />
 				<span class="empty">Пусто</span>
@@ -50,9 +65,7 @@
 				<button class="left-buttom-button" type="button">
 					{{ menuItems[4] }}
 				</button>
-                
-			</div>		
-			
+			</div>
 		</div>
 		<div class="header-buttom-right">
 			<div class="date-text">{{ '' | currentDate:'medium' }}</div>
