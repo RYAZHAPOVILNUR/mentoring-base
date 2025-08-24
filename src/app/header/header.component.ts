@@ -87,10 +87,10 @@ export class HeaderComponent {
 	}
 
 	public logout() {
-		if (confirm('Вы уверены, что хотите выйти из системы?')) {
-			return this.userService.logout();
-		} else {
-			return false;
-		}
+		const isConfirmed = confirm('Вы уверены, что хотите выйти из системы?');
+
+		return isConfirmed
+			? this.userService.logout()
+			: false;
 	}
 }

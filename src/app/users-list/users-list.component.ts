@@ -62,3 +62,5 @@ export class UsersListComponent {
 	}
 }
 
+
+export { IUser };

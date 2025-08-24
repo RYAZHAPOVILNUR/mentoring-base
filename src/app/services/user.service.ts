@@ -1,23 +1,23 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
 
-export interface IUserWithRole {
+export interface IAuthUser {
 	name: string;
 	email: string;
-	isAdmin: boolean | null;	
+	isAdmin: boolean;	
 }
 
 @Injectable({
 	providedIn: 'root'
 })
 export class UserService {
-	private readonly userSubject$ = new BehaviorSubject<IUserWithRole | null>(null);
+	private readonly userSubject$ = new BehaviorSubject<IAuthUser | null>(null);
 	public readonly user$ = this.userSubject$.asObservable();
 
-	private user: IUserWithRole = {
+	private user: IAuthUser = {
 		name: 'Muhammad',
 		email: 'User-Role@gmail.com',
-		isAdmin: null,
+		isAdmin: false,
 	}
 
 	loginAsAdmin() {

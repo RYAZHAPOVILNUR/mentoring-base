@@ -1,4 +1,4 @@
-import { Component, Inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialogModule, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
@@ -11,7 +11,7 @@ import { MatIconModule } from '@angular/material/icon';
 	styleUrl: './auth.component.scss',
 })
 export class AuthComponent {
-	constructor(@Inject(MAT_DIALOG_DATA) public data: { title: string; message: string }) {}
+	public readonly data = inject<{ title: string; message: string }>(MAT_DIALOG_DATA);
 }
 
 
