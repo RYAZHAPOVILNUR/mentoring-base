@@ -70,7 +70,7 @@ export class HeaderComponent {
 	public openDialog(): void {
 		const dialogRef = this.dialog.open(AuthComponent, {
 			width: '400px',
-			height: '200px',
+			height: '250px',
 			data: {
 				title: 'Авторизация',
 				message: 'Пожалуйста, войдите в систему.'

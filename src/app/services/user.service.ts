@@ -34,6 +34,5 @@ export class UserService {
 	
 	logout() {
 		this.userSubject$.next(null);
-		console.log(this.userSubject$)
 	}
 }
