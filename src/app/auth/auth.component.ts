@@ -13,6 +13,3 @@ import { MatIconModule } from '@angular/material/icon';
 export class AuthComponent {
 	public readonly data = inject<{ title: string; message: string }>(MAT_DIALOG_DATA);
 }
-
-
-
