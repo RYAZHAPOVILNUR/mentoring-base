@@ -15,16 +15,10 @@
 			<button class="button4" routerLink="/todos" routerLinkActive="active">Todos</button>
 			<button class="admin-button" routerLink="/admin">Админка</button>
 			<div class="auth-buttons">
-				<button 
-					class="auth-button" 
-					(click)="openDialog()" 
-					*ngIf="(userService.user$ | async) === null">
+				<button class="auth-button" (click)="openDialog()" *ngIf="(userService.user$ | async) === null">
 					войти
 				</button>
-				<button 
-					class="auth-button" 
-					(click)="logout()"
-					*ngIf="(userService.user$ | async) !== null">
+				<button class="auth-button" (click)="logout()" *ngIf="(userService.user$ | async) !== null">
 					выйти
 				</button>
 			</div>
@@ -34,9 +28,6 @@
 				<img src="/assets/icon-phone.svg" alt="значок трубка телефона" />
 			</div>
 			<div class="phone-number" href="tel:+79650842929"> {{ '+7 (965) 084-29-29' | onlyDigits }} </div>
-			<!-- <div class="icon-heart">
-				<img src="/assets/icon-heart.svg" alt="значок нравится" />
-			</div> -->
 			<button class="button-basket" type="button" yellow>
 				<img src="/assets/icon-basket.svg" alt="значок корзина" />
 				<span class="empty">Пусто</span>

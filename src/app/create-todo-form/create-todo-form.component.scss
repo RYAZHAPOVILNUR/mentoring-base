@@ -12,7 +12,7 @@
 
 .todo-form__inputs-field {
   width: 300px;
-  
+
   --mdc-filled-text-field-input-text-placeholder-color: #ba0f4e;
 
   .mdc-text-field--filled:not(.mdc-text-field--disabled)
@@ -21,11 +21,12 @@
     .mdc-floating-label--float-above {
     color: rgba(214, 125, 8, 0.871);
   }
-  
+
   .mdc-text-field--filled:not(.mdc-text-field--disabled) .mdc-floating-label,
-	.mdc-text-field--filled:not(.mdc-text-field--disabled) .mdc-floating-label--float-above {
-		color: rgb(109, 186, 109);
-	}
+  .mdc-text-field--filled:not(.mdc-text-field--disabled)
+    .mdc-floating-label--float-above {
+    color: rgb(109, 186, 109);
+  }
 
   .mdc-text-field--filled:not(.mdc-text-field--disabled)
     .mdc-text-field__input {

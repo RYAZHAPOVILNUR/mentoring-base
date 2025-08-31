@@ -21,18 +21,14 @@
             <mat-error>Incorrect website</mat-error>
         </mat-form-field>
 
-            <mat-form-field class="user-form__inputs-field" formGroupName="company">
-                <mat-label>company name</mat-label>
-                <input matInput placeholder="enter company name" formControlName="name">
-                <mat-icon matSuffix>mode_edite</mat-icon>
-                <mat-error>Incorrect company name</mat-error>
-            </mat-form-field>
-            
-        <button 
-            class="user-form__inputs-button" 
-            type="submit" 
-            (click)="submitForm()" 
-            mat-raised-button
+        <mat-form-field class="user-form__inputs-field" formGroupName="company">
+            <mat-label>company name</mat-label>
+            <input matInput placeholder="enter company name" formControlName="name">
+            <mat-icon matSuffix>mode_edite</mat-icon>
+            <mat-error>Incorrect company name</mat-error>
+        </mat-form-field>
+
+        <button class="user-form__inputs-button" type="submit" (click)="submitForm()" mat-raised-button
             [disabled]="form.invalid">
             add User
             <mat-icon>add</mat-icon>

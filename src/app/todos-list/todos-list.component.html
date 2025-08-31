@@ -1,17 +1,12 @@
 <h1 class="title">TODO-LIST</h1>
 
-<!-- <app-create-todo-form (createTodo)="createTodo($event)"></app-create-todo-form> -->
-
-    <button 
-        mat-mini-fab 
-        color="primary" 
-        class="create-todo-button" 
-        (click)="openCreateTodoDialog()">
-        <mat-icon>add</mat-icon>
-    </button>
+<button mat-mini-fab color="primary" class="create-todo-button" (click)="openCreateTodoDialog()">
+    <mat-icon>add</mat-icon>
+</button>
 
 <section class="todos-list-block">
-    <div class="todos-info" *ngFor="let todo of todosService.todos$ | async">
-        <app-todo-card [todo]="todo" (deleteTodo)="deleteTodo($event)"></app-todo-card>
+    <div class="todos-info" *ngFor="let todo of todos$ | async">
+        <app-todo-card [todo]="todo" (deleteTodo)="deleteTodo($event)" (editTodo)="editTodo($event)">
+        </app-todo-card>
     </div>
 </section>

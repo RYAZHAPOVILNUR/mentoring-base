@@ -1,7 +1,7 @@
 import { AsyncPipe, NgIf } from "@angular/common";
 import { Component, inject } from "@angular/core";
 import { MatDialog } from "@angular/material/dialog";
-import { RouterLink, RouterLinkActive } from "@angular/router";
+import { Router, RouterLink, RouterLinkActive } from "@angular/router";
 import { BasketColorDirective } from "@directives/basket-color.directive";
 import { CurrentDatePipe } from "@pipes/current-date.pipe";
 import { OnlyDigitsPipe } from "@pipes/only-digits.pipe";
@@ -86,11 +86,14 @@ export class HeaderComponent {
 		});
 	}
 
-	public logout() {
+	constructor(
+		private router: Router
+	) { }
+
+	public logout(): void {
 		if (confirm('Вы уверены, что хотите выйти из системы?')) {
-			return this.userService.logout();
-		} else {
-			return false;
+			this.userService.logout();
+			this.router.navigate(['/home']);
 		}
 	}
 }

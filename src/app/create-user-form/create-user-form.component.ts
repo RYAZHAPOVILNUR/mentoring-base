@@ -35,14 +35,14 @@ export class CreateUserFormComponent {
 	createUser = new EventEmitter<ICreateUser>();
 
 	public form = new FormGroup({
-		id: new FormControl(),		
+		id: new FormControl(),
 		name: new FormControl<string>('', [
 			Validators.required,
 			Validators.minLength(2),
 		]),
 		email: new FormControl<string>('', [
 			Validators.required,
-			 Validators.email
+			Validators.email
 		]),
 		website: new FormControl<string>('', [
 			Validators.required,
@@ -52,7 +52,7 @@ export class CreateUserFormComponent {
 			name: new FormControl<string>('', [
 				Validators.required,
 				Validators.minLength(2),
-			]),	
+			]),
 		})
 	});
 

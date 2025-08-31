@@ -5,7 +5,6 @@ import { EditUserDialogComponent } from "../edit-user-dialog/edit-user-dialog.co
 import { DeleteUserDialogComponent } from "../delete-user-dialog/delete-user-dialog.component";
 import { MatDialogModule } from '@angular/material/dialog';
 import { NotificationService } from "@notifications/notification.service";
-import { UsersService } from "@services/users.service";
 import { ColorDirective } from "@directives/card-color.directive";
 import { MatButtonModule } from '@angular/material/button';
 import { HoverShadowDirective } from "@directives/hover-shadow.directive";
@@ -27,7 +26,6 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 export class UserCardComponent {
     public readonly notification = inject(NotificationService);
     public readonly dialog = inject(MatDialog);
-    public readonly usersService = inject(UsersService);
 
     @Input()
     public user!: IUser;
@@ -58,7 +56,6 @@ export class UserCardComponent {
 
         dialogRef.afterClosed().subscribe((deleteConfirmed: boolean | undefined) => {
             if (deleteConfirmed) {
-                this.usersService.deleteUser(this.user.id);
                 this.notification.delete('Пользователь успешно удалён!');
                 this.deleteUser.emit(this.user.id);
             } else {

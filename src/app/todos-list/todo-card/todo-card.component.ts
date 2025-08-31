@@ -4,7 +4,7 @@ import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { DeleteTodoDialogComponent } from '../delete-todo-dialog/delete-todo-dialog.component';
 import { NotificationService } from '@notifications/notification.service';
 import { EditTodoDialogComponent } from '../edit-todo-dialog/edit-todo-dialog.component';
-import { TodosService } from '@services/todos.service';
+// import { TodosService } from '@services/todos.service';
 import { UpperCasePipe } from "@pipes/upper-case.pipe";
 import { TitleCharacterLimitPipe } from '@pipes/title-character-limit.pipe';
 
@@ -19,7 +19,7 @@ import { TitleCharacterLimitPipe } from '@pipes/title-character-limit.pipe';
 export class TodoCardComponent {
     public readonly notification = inject(NotificationService);
     public readonly dialog = inject(MatDialog);
-    public readonly todosService = inject(TodosService);
+    // public readonly todosService = inject(TodosService);
 
     @Input()
     public todo!: ITodo;
@@ -37,7 +37,7 @@ export class TodoCardComponent {
 
         dialogRef.afterClosed().subscribe((editResult: ITodo | undefined) => {
             if (editResult) {
-                const success = this.todosService.editTodo(editResult);
+                // const success = this.todosService.editTodo(editResult);
                 this.notification.edit('Задача успешно обновлена!');
                 this.editTodo.emit(editResult);
             }
@@ -51,7 +51,7 @@ export class TodoCardComponent {
 
         dialogRef.afterClosed().subscribe((deleteConfirmed: boolean | undefined) => {
             if (deleteConfirmed) {
-                this.todosService.deleteTodo(this.todo.id);
+                // this.todosService.deleteTodo(this.todo.id);
                 this.notification.delete('Задача успешно удалена!');
                 this.deleteTodo.emit(this.todo.id);
             } else {
@@ -60,5 +60,3 @@ export class TodoCardComponent {
         });
     }
 }
-
-

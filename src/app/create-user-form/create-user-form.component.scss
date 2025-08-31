@@ -1,43 +1,45 @@
 .user-form {
-	margin: 20px 20px 0px 0px;
+  margin: 20px 20px 0px 0px;
 }
 
 .user-form__inputs {
-	display: flex;
-	flex-direction: column;
-	gap: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .user-form__inputs-field {
-	width: 300px;
+  width: 300px;
 
-	.mdc-text-field--filled:not(.mdc-text-field--disabled) .mdc-floating-label,
-	.mdc-text-field--filled:not(.mdc-text-field--disabled) .mdc-floating-label--float-above {
-		color: green;
-	}
+  .mdc-text-field--filled:not(.mdc-text-field--disabled) .mdc-floating-label,
+  .mdc-text-field--filled:not(.mdc-text-field--disabled)
+    .mdc-floating-label--float-above {
+    color: green;
+  }
 
-	.mdc-text-field--filled:not(.mdc-text-field--disabled) .mdc-text-field__input {
-		color: black;
-	}
+  .mdc-text-field--filled:not(.mdc-text-field--disabled)
+    .mdc-text-field__input {
+    color: black;
+  }
 
-	--mdc-filled-text-field-input-text-placeholder-color: #2196f3;
-	--mdc-filled-text-field-focus-label-text-color: #ffb02e;
-	--mdc-filled-text-field-caret-color: #00ff00;
+  --mdc-filled-text-field-input-text-placeholder-color: #2196f3;
+  --mdc-filled-text-field-focus-label-text-color: #ffb02e;
+  --mdc-filled-text-field-caret-color: #00ff00;
 }
 
 app-create-user-form .mat-mdc-form-field .mdc-text-field--filled {
-	background-color: #f5f5f5;
-	border: 1px solid #ddd;
+  background-color: #f5f5f5;
+  border: 1px solid #ddd;
 }
 
 app-create-user-form .mat-mdc-form-field .mdc-text-field--filled {
-	color: brown;
+  color: brown;
 }
 
 .user-form__inputs-button {
-	width: 300px;
-	margin: 10px 0px 30px 0px;
-	background-color: #abcdef !important;
-	color: purple !important;
-	font-weight: bold;
+  width: 300px;
+  margin: 10px 0px 30px 0px;
+  background-color: #abcdef !important;
+  color: purple !important;
+  font-weight: bold;
 }
