@@ -59,7 +59,7 @@ export class TodosListComponent {
 	public openCreateTodoDialog(): void {
 		const dialogRef = this.dialog.open(CreateTodoDialogComponent);
 
-		dialogRef.afterClosed().subscribe(todoResult => {
+		dialogRef.afterClosed().subscribe((todoResult: ITodo) => {
 			if (todoResult) {
 				this.createTodo(todoResult);
 			}

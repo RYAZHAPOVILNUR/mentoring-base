@@ -2,7 +2,11 @@ import { createReducer, on } from '@ngrx/store';
 import { TodosActions } from './todos.actions';
 import { ITodo } from '@interfaces/todo.interface';
 
-const initialState: { todos: ITodo[] } = {
+export interface ITodosState {
+    todos: ITodo[];
+}
+
+const initialState: ITodosState = {
     todos: [],
 };
 
@@ -14,7 +18,7 @@ export const todosReducer = createReducer(
     })),
     on(TodosActions.edit, (state, { todo }) => ({
         ...state,
-        todos: state.todos.map(u => (u.id === todo.id ? todo : u)),
+        todos: state.todos.map((u: ITodo) => (u.id === todo.id ? todo : u)),
     })),
     on(TodosActions.create, (state, { todo }) => ({
         ...state,
@@ -22,7 +26,7 @@ export const todosReducer = createReducer(
     })),
     on(TodosActions.delete, (state, { id }) => ({
         ...state,
-        todos: state.todos.filter(todo => todo.id !== id),
+        todos: state.todos.filter((todo: ITodo) => todo.id !== id),
     })),
 );
 
