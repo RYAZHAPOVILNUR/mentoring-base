@@ -19,6 +19,8 @@
 }
 .header-nav-item{
     margin-right: 20px;
+    color: white;
+    text-decoration: none;
 }
 .header-right {
   display: flex;
@@ -58,6 +60,10 @@
 .header-bottom {
   background-color: #fec748;
   padding: 12px 0;
+  button.category {
+  border: none;
+  background: none;
+}
 
   .container {
     max-width: 1200px;
@@ -88,7 +94,7 @@
     gap: 12px;
     
 
-    input {
+    .header-input {
       padding: 8px 16px;
       border: none;
       width: 320px;
