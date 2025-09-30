@@ -1,0 +1,19 @@
+.form{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 400px;
+    margin: auto;
+
+    .mat-form-field{
+        width: 100%;
+        margin-bottom: 16px;
+    }
+
+    .error{
+        color: red;
+        font-size: 12px;
+        margin-top: -15px;
+    }
+
+}

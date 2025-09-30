@@ -1,0 +1,11 @@
+<div class="wrapper">
+    <app-create-todo-form (createTodo)="createTodo($event)" ></app-create-todo-form>
+        <h1>TODOS LIST</h1>
+        <hr>
+        <br>
+    <div class="todos-list">
+        <div *ngFor="let todo of todosService.todos$ | async" class="todo-card">
+            <app-todo-card [todo]="todo" (deleteTodo)="deleteTodo($event)"></app-todo-card>
+        </div>
+    </div>  
+</div>
