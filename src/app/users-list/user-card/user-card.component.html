@@ -1,0 +1,10 @@
+<div  class="user-block__item">
+    <p>{{ user.name }}</p>
+    <p>{{ user.email }}</p>
+    <p>{{ user.website }}</p>
+    <p>{{ user.company.name }}</p>
+    <p>{{ user.phone | dashPipe }}</p>
+    
+    <button (click)=onDeleteUser(user.id) class="delete-user" shadow-btn>Удалить юзера</button>
+    <button mat-button="elevated" class="create-button" (click)="openDialog()" shadow-btn>Редактировать юзера</button>
+</div>
