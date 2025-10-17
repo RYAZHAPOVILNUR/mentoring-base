@@ -1,0 +1,16 @@
+.user-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 20px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.create-user-btn {
+  display: block;
+  margin: 20px;
+  margin-left: auto;
+  margin-right: auto;
+}
