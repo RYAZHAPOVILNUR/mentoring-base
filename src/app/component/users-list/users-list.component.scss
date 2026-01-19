@@ -1,0 +1,36 @@
+.users {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+  background-color: #fbfbfb;
+  margin-top: 50px;
+  margin-bottom: 20px;
+}
+
+.users-list {
+  width: 220px;
+  height: 200px;
+  margin: 5px;
+  background-color: #ffffff;
+  box-shadow: 0px 20px 50px 0px rgba(60, 60, 59, 0.0705882353);
+  color: #3c3c3b;
+}
+
+.users__actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 50px;
+  .users__create-button {
+    max-width: 205px;
+    padding: 15px 20px 15px 20px;
+    width: 100%;
+    font-weight: 600;
+  }
+}
+
+.button-add {
+  position: fixed;
+  bottom: 3%;
+  right: 3%;
+  scale: 1.5;
+}
