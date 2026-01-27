@@ -1,0 +1,7 @@
+<p class="user-info">{{ user.name | uppercase }}</p>
+<p class="user-info">{{ user.email | uppercase }}</p>
+<p class="user-info">{{ user.phone | removeDashes }}</p>
+<p class="user-info">{{ user.website | uppercase }}</p>
+<p class="user-info">{{ user.company.name | uppercase }}</p>
+<button class="users-list__button" (click)="openDeleteDialog()">DELETE USER</button>
+<button class="users-list__button" (click)="openDialog()">EDIT USER</button>
