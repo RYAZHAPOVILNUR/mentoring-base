@@ -1,0 +1,37 @@
+<h2 class="dialog-title" mat-dialog-title>Редактировать пользователя</h2>
+<mat-dialog-content class="edit-user">
+    <form class="edit-user__inputs" [formGroup]="editForm">
+        <mat-form-field class="edit-user__inputs-field inputs-field-1">
+            <mat-label>name</mat-label>
+            <input matInput placeholder="edit your name" formControlName="name">
+            <mat-icon matSuffix>mode_edit</mat-icon>
+            <mat-error></mat-error>
+        </mat-form-field>
+
+        <mat-form-field class="edit-user__inputs-field">
+            <mat-label>email</mat-label>
+            <input matInput placeholder="Ex. pat@example.com" formControlName="email">
+            <mat-icon matSuffix>mode_edite</mat-icon>
+            <mat-error></mat-error>
+        </mat-form-field>
+
+        <mat-form-field class="edit-user__inputs-field">
+            <mat-label>website</mat-label>
+            <input matInput placeholder="edit website" formControlName="website">
+            <mat-icon matSuffix>mode_edite</mat-icon>
+            <mat-error></mat-error>
+        </mat-form-field>
+
+        <mat-form-field class="edit-user__inputs-field" formGroupName="company">
+            <mat-label>company name</mat-label>
+            <input matInput placeholder="edit company name" formControlName="name">
+            <mat-icon matSuffix>mode_edite</mat-icon>
+            <mat-error></mat-error>
+        </mat-form-field>
+
+        <button class="edit-user__inputs-button" mat-raised-button [mat-dialog-close]="userWithUpdatedFields"
+            [disabled]="editForm.invalid || !editForm.dirty" cdkFocusInitial>
+            Редактировать
+        </button>
+    </form>
+</mat-dialog-content>

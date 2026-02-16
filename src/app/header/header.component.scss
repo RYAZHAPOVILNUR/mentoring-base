@@ -1,0 +1,254 @@
+.header {
+  background-color: #4b565e;
+
+  .content-container-header {
+    display: flex;
+    color: #ffffff;
+    height: 80px;
+    justify-content: space-between;
+    align-items: center;
+    width: 1320px;
+    margin: auto;
+  }
+
+  .header-left {
+    display: flex;
+    align-items: center;
+
+    .header-logo {
+      margin-right: 35px;
+    }
+
+    .header-nav {
+      display: flex;
+
+      .header-nav-item {
+        margin-right: 25px;
+        color: #ffffff;
+      }
+
+      .header-nav-item:hover {
+        background-color: #f0ba4e;
+      }
+    }
+
+    .button1 {
+      border-radius: 50px;
+      background-color: #bcccdc;
+      padding: 3px;
+      cursor: pointer;
+    }
+
+    .button1:hover {
+      background-color: #f0ba4e;
+    }
+
+    .button2 {
+      border-radius: 50px;
+      background-color: #bcccdc;
+      padding: 3px;
+      cursor: pointer;
+    }
+
+    .button2:hover {
+      background-color: #f0ba4e;
+    }
+
+    .button3 {
+      border-radius: 50px;
+      background-color: #bcccdc;
+      padding: 3px;
+      cursor: pointer;
+    }
+
+    .button3:hover {
+      background-color: #f0ba4e;
+    }
+
+    .button4 {
+      border-radius: 50px;
+      background-color: #bcccdc;
+      padding: 3px;
+      cursor: pointer;
+    }
+
+    .button4:hover {
+      background-color: #f0ba4e;
+    }
+
+    .admin-button {
+      background-color: #0db2ee;
+      color: #ffffff;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 14px;
+      margin-left: 20px;
+    }
+    
+    .admin-button:hover {
+      background-color: #0681ad;
+    }
+
+    .auth-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      margin-left: 2px;
+    }
+
+    .auth-button {
+      background-color: #0db2ee;
+      color: #ffffff;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    
+    .auth-button:hover {
+      background-color: #0681ad;
+    }
+
+    .active {
+      font-weight: bold;
+    }
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+
+    .icon-phone {
+      display: flex;
+      align-items: center;
+      margin-right: 20px;
+    }
+
+    .phone-number {
+      margin-right: 20px;
+    }
+
+    .icon-heart {
+      display: flex;
+      align-items: center;
+      margin: 20px;
+    }
+
+    .button-basket {
+      display: flex;
+      align-items: center;
+      border: 2px solid #f0ba4e;
+      margin-left: 20px;
+      width: 126px;
+      height: 48px;
+      gap: 10px;
+      padding-top: 10px;
+      padding-right: 20px;
+      padding-bottom: 10px;
+      padding-left: 20px;
+      border-width: 1px;
+      border-radius: 50px;
+      background-color: #4b565e;
+      color: #ffffff;
+    }
+  }
+}
+
+.header-buttom {
+  background-color: #f0ba4e;
+
+  .content-container2 {
+    display: flex;
+    height: 48px;
+    justify-content: space-between;
+    align-items: center;
+    width: 1320px;
+    margin: auto;
+    background: #f0ba4e;
+
+    .header-buttom-left {
+      display: flex;
+      width: 696px;
+      height: 17px;
+      align-items: center;
+      font-size: 14px;
+
+      .icon-catalog {
+        background-color: #f0ba4e;
+        border: none;
+        margin-top: 5px;
+      }
+
+      .buttom-catalog {
+        background-color: #f0ba4e;
+        border: none;
+        margin-right: 0px;
+      }
+
+      .left-buttom-buttons {
+        display: flex;
+        font-size: 14px;
+
+        .left-buttom-button {
+          margin-right: 10px;
+          background-color: #f0ba4e;
+          border: none;
+          outline: none;
+        }
+      }
+    }
+
+    .header-buttom-right {
+      display: flex;
+      align-items: center;
+      margin: 20px 0px 20px 0px;
+
+      .date-text {
+        margin-right: 10px;
+        font-size: 14px;
+        color: #9c06be;
+        font-weight: bold;
+      }
+
+      .search-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background-color: #f0ba4e;
+        border-bottom: 1px solid #3c3c3b;
+
+        .search-input {
+          flex: 1;
+          display: flex;
+          align-items: center;
+          gap: 10px;
+        }
+
+        .search-input input {
+          width: 400px;
+          height: 28px;
+          border: none;
+          outline: none;
+          background: transparent;
+        }
+
+        .search-input input::placeholder {
+          color: #4b565e99;
+        }
+      }
+
+      .icon-map {
+        margin-left: 20px;
+      }
+
+      .location {
+        margin-left: 5px;
+        font-size: 14px;
+        color: #ffffff;
+      }
+    }
+  }
+}

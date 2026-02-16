@@ -1,0 +1,11 @@
+<h2 class="delete-todo-title" mat-dialog-title>УДАЛИТЬ ЗАДАЧУ </h2>
+<div class="delete-todo-conteiner">
+  <mat-dialog-content class="delete-todo-notification">
+    <p>Вы действительно хотите удалить задачу {{ deleteTodoData.todo.title }}?</p>
+  </mat-dialog-content>
+  <mat-dialog-actions class="delete-todo-button-conteiner">
+    <button class="delete-todo-button" matButton mat-dialog-close>ОТМЕНА</button>
+    <button class="delete-todo-button" matButton [mat-dialog-close]="true" cdkFocusInitial >УДАЛИТЬ</button>
+  </mat-dialog-actions>
+</div>
+

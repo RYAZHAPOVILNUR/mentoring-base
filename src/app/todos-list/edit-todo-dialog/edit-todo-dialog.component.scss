@@ -1,0 +1,65 @@
+.edit-todo {
+  width: 540px;
+  height: 450px;
+  margin: auto;
+  background-color: #f5f5f5;
+}
+
+.edit-todo__inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 30px 0px;
+}
+
+.edit-todo__inputs-field {
+  width: 480px !important;
+  margin: auto;
+
+  --mdc-filled-text-field-input-text-placeholder-color: #ba0f4e;
+
+  ::ng-deep .mdc-text-field--filled:not(.mdc-text-field--disabled) {
+    background-color: wheat !important;
+  }
+
+  ::ng-deep
+    .mdc-text-field--filled:not(.mdc-text-field--disabled)
+    .mdc-floating-label,
+  ::ng-deep
+    .mdc-text-field--filled:not(.mdc-text-field--disabled)
+    .mdc-floating-label--float-above {
+    color: black !important;
+  }
+
+  ::ng-deep
+    .mdc-text-field--filled:not(.mdc-text-field--disabled)
+    .mdc-text-field__input {
+    color: #000 !important;
+  }
+
+  mat-icon,
+  mat-icon.mat-primary,
+  mat-icon.mat-accent,
+  mat-icon.mat-warn {
+    color: #1065ed !important;
+  }
+}
+
+.edit-todo__inputs-button {
+  width: 380px;
+  height: 60px;
+  margin: auto;
+  margin-top: 60px;
+  border-radius: 50px;
+  border: 2px solid #c1876b !important;
+  background-color: #c1876b !important;
+  color: #000000;
+  padding: 8px 16px;
+  font-size: 20px;
+}
+
+.edit-todo__inputs-button:hover {
+  background-color: #79553d !important;
+  /* Более тёмный цвет при наведении */
+  border-color: #79553d !important;
+}

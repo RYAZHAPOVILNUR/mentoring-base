@@ -1,0 +1,33 @@
+<div class="create-todo-dialog">
+    <form class="create-todo__inputs" [formGroup]="formTodo" (ngSubmit)="submitForm()">
+        <mat-form-field class="create-todo__inputs-field">
+            <mat-label>текст задачи</mat-label>
+            <input matInput placeholder="опишите задачу" formControlName="title">
+            <mat-icon matSuffix>assignment</mat-icon>
+        </mat-form-field>
+
+        <mat-form-field class="create-todo__inputs-field">
+            <mat-label>автор задачи</mat-label>
+            <input matInput placeholder="Имя автора" formControlName="userId">
+            <mat-icon matSuffix>person</mat-icon>
+        </mat-form-field>
+
+        <mat-form-field class="create-todo__inputs-field">
+            <mat-label>задача завершена?</mat-label>
+            <input matInput placeholder="да/нет" formControlName="completed">
+            <mat-icon matSuffix>check_circle</mat-icon>
+        </mat-form-field>
+
+        <button 
+            class="create-todo__inputs-button"
+            mat-raised-button
+            type="submit"
+            (click)="submitForm()"
+            [disabled]="formTodo.invalid">
+            Добавить задачу
+            <mat-icon>add</mat-icon>
+        </button>
+    </form>
+</div>
+
+
