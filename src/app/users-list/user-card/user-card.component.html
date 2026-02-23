@@ -1,0 +1,7 @@
+<div class="user__card">
+    <p class="txt">{{$any(user).name}}</p>
+    <p class="txt">{{$any(user).email}}</p>
+    <p class="txt">{{$any(user).website}}</p>
+    <p class="txt">{{$any(user).company.name}}</p>
+    <button (click)="onDeleteUser(user)" class="btn">DELETE USER</button>
+</div>
